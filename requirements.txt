@@ -1,0 +1,26 @@
+# --- API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+python-multipart>=0.0.9      # file upload for /ingest
+httpx>=0.27
+
+# --- orchestration, LLM, monitoring ---
+langgraph>=1.0
+langchain-core>=1.0
+langchain-groq>=1.0
+langsmith>=0.4
+
+# --- retrieval ---
+numpy>=1.26                  # local vector index + semantic cache
+pinecone>=5.0                # tested with 10.x
+rank-bm25>=0.2.2
+sentence-transformers>=3.0   # embeddings + cross-encoder re-ranker (pulls in torch, large download)
+
+# --- ingestion ---
+pdfplumber>=0.11
+
+# --- evaluation ---
+ragas==0.4.4

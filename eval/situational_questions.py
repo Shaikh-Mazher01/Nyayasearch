@@ -1,0 +1,48 @@
+"""Hand-written situational questions (real-life wording, no legal keywords).
+gold_ids = sections that correctly answer it. Retrieval counts as a hit if ANY gold id is found.
+Every id below was checked against the parsed Acts (see eval/build_golden.py, which asserts they exist)."""
+
+SITUATIONAL = [
+    # ---- English (32) ----
+    ("someone cheated me online and took my money", "en", ["BNS-318", "ITA-66D", "BNS-319"]),
+    ("a stranger is using my password and identity to take loans in my name", "en", ["ITA-66C"]),
+    ("a man keeps following me and messaging me even after I told him to stop", "en", ["BNS-78"]),
+    ("someone took my private photos without my knowledge and posted them online", "en", ["BNS-77", "ITA-66E"]),
+    ("a man on a bike pulled my phone out of my hand and rode away", "en", ["BNS-304"]),
+    ("someone broke into my house at night and stole jewellery", "en", ["BNS-305", "BNS-331", "BNS-303"]),
+    ("my employee kept the money I had trusted him with", "en", ["BNS-316", "BNS-306"]),
+    ("my landlord is not returning my security deposit", "en", ["MTA-11", "MTA-24"]),
+    ("landlord is trying to throw me out in the middle of my agreement", "en", ["MTA-21"]),
+    ("my landlord cut off the water and electricity to force me out", "en", ["MTA-20"]),
+    ("my landlord walks into my flat whenever he wants without telling me", "en", ["MTA-17"]),
+    ("landlord refuses to take my rent, what do I do", "en", ["MTA-14"]),
+    ("who pays for repairs in a rented house, tenant or landlord", "en", ["MTA-15"]),
+    ("how many months of rent can a landlord ask as advance deposit", "en", ["MTA-11"]),
+    ("the shop sold me a defective phone and refuses to refund", "en", ["CPA-39", "CPA-35", "CPA-34"]),
+    ("a company is showing a misleading advertisement to sell its product", "en", ["CPA-89", "CPA-21"]),
+    ("how do I file a complaint against a seller in consumer court", "en", ["CPA-35", "CPA-34"]),
+    ("how long do I have to file a consumer complaint", "en", ["CPA-69"]),
+    ("how do I ask a government office for information", "en", ["RTI-6"]),
+    ("how many days does a government office have to reply to my RTI application", "en", ["RTI-7"]),
+    ("the government office refused to give me information, can I appeal", "en", ["RTI-19"]),
+    ("the information officer ignored my RTI request, is there any penalty", "en", ["RTI-20"]),
+    ("which information is exempt from disclosure under RTI", "en", ["RTI-8"]),
+    ("someone is threatening to kill me over the phone", "en", ["BNS-351"]),
+    ("someone is spreading false stories about me to damage my reputation", "en", ["BNS-356"]),
+    ("a colleague keeps making sexual remarks at me at work", "en", ["BNS-75"]),
+    ("a man robbed me at knife point and took my wallet", "en", ["BNS-309"]),
+    ("a driver was driving rashly and caused a death", "en", ["BNS-106"]),
+    ("police are refusing to register my complaint", "en", ["BNSS-173"]),
+    ("how can I get bail when the offence is non-bailable", "en", ["BNSS-480"]),
+    ("when can the police arrest a person without a warrant", "en", ["BNSS-35"]),
+    ("wife wants monthly maintenance from her husband", "en", ["BNSS-144"]),
+    # ---- Hinglish (8) ----
+    ("mera landlord deposit wapas nahi de raha", "hinglish", ["MTA-11", "MTA-24"]),
+    ("kisi ne online mujhse paise thag liye", "hinglish", ["BNS-318", "ITA-66D", "BNS-319"]),
+    ("ek ladka mera peecha karta hai aur baar baar message karta hai", "hinglish", ["BNS-78"]),
+    ("bike wale ne mera phone chheen liya", "hinglish", ["BNS-304"]),
+    ("sarkari office RTI ka jawab nahi de raha, kya karun", "hinglish", ["RTI-19", "RTI-20"]),
+    ("kisi ne phone par mujhe jaan se maarne ki dhamki di", "hinglish", ["BNS-351"]),
+    ("police meri FIR likh nahi rahi", "hinglish", ["BNSS-173"]),
+    ("sasural wale dahej ke liye meri behen ko pareshan kar rahe hain", "hinglish", ["BNS-85", "BNS-80"]),
+]

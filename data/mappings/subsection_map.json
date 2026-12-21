@@ -1,0 +1,173 @@
+{
+  "_meta": {
+    "note": "Subsection-level old-law -> new-law map (v1.3). Layered on top of section_map.json: section_map answers 'which section', this file answers 'which subsection, and what changed'. EVERY entry is verified:false. The subsection numbers, punishments and change flags were taken from secondary legal references and cross-checked against each other, NOT from the Gazette text. Check each entry against the official Act (data/raw/bns_2023.pdf etc.) with `python -m scripts.verify_subsections`, then set verified:true by hand. A flag of null means 'not reviewed', never 'no change'.",
+    "status": "draft",
+    "effective_date": "2024-07-01",
+    "fields": {
+      "new": "new-law reference, with subsection where the new Act has one, e.g. 318(4)",
+      "topic": "what the old provision deals with, in neutral words",
+      "ingredients_changed": "true / false / null (null = not reviewed). Legal ingredients of the offence or rule",
+      "mens_rea_changed": "true / false / null (null = not reviewed). Intention, knowledge, dishonesty, fraud",
+      "punishment_old": "text, or null when the provision is a definition or procedural rule",
+      "punishment_new": "text, or null",
+      "punishment_changed": "true / false / null",
+      "note": "anything a reader must know that the flags do not say",
+      "verified": "always false until a person has checked the official text"
+    },
+    "sources_consulted": [
+      "https://devgan.in/bns/section/316/",
+      "https://devgan.in/bns/index.php?a=10&q=318",
+      "https://www.drishtijudiciary.com/to-the-point/bharatiya-nyaya-sanhita-&-indian-penal-code/offence-of-cheating-under-bns",
+      "https://blog.ipleaders.in/section-420-bns-cheating-318/",
+      "https://alec.co.in/show-blog-page/bns-2023-guide-understanding-document-fraud-property-marks",
+      "https://www.mondaq.com/article/1816098/understanding-forgery-and-use-of-a-forged-document",
+      "https://blog.ipleaders.in/electronic-evidence-under-the-bsa-2023/",
+      "https://azbpartners.com/wp-content/uploads/2024/07/final-version-1.pdf"
+    ]
+  },
+
+  "IPC": {
+    "old_name": "Indian Penal Code, 1860",
+    "new_act": "BNS",
+    "map": {
+      "405": [
+        {"new": "316(1)", "topic": "Criminal breach of trust (definition)",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Entrustment or dominion over property, then dishonest misappropriation, conversion, use or disposal. Wording carried over; confirm against the official text.",
+         "verified": false}
+      ],
+      "406": [
+        {"new": "316(2)", "topic": "Punishment for criminal breach of trust",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 3 years, or fine, or both", "punishment_new": "up to 5 years, or fine, or both",
+         "punishment_changed": true, "note": "Only the maximum term changed.", "verified": false}
+      ],
+      "407": [
+        {"new": "316(3)", "topic": "Criminal breach of trust by carrier, wharfinger or warehouse-keeper",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 7 years and fine", "punishment_new": "up to 7 years and fine",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+      "408": [
+        {"new": "316(4)", "topic": "Criminal breach of trust by clerk or servant",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 7 years and fine", "punishment_new": "up to 7 years and fine",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+      "409": [
+        {"new": "316(5)", "topic": "Criminal breach of trust by public servant, banker, merchant, factor, broker, attorney or agent",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "imprisonment for life, or up to 10 years, and fine", "punishment_new": "imprisonment for life, or up to 10 years, and fine",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+
+      "415": [
+        {"new": "318(1)", "topic": "Cheating (definition)",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Deception that fraudulently or dishonestly induces delivery of property, or intentionally induces an act or omission that causes harm.",
+         "verified": false}
+      ],
+      "416": [
+        {"new": "319(1)", "topic": "Cheating by personation (definition)",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "", "verified": false}
+      ],
+      "417": [
+        {"new": "318(2)", "topic": "Punishment for cheating",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 1 year, or fine, or both", "punishment_new": "up to 3 years, or fine, or both",
+         "punishment_changed": true, "note": "Only the maximum term changed.", "verified": false}
+      ],
+      "418": [
+        {"new": "318(3)", "topic": "Cheating with knowledge that wrongful loss may ensue to a person whose interest the offender is bound to protect",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 3 years, or fine, or both", "punishment_new": "up to 5 years, or fine, or both",
+         "punishment_changed": true, "note": "Only the maximum term changed.", "verified": false}
+      ],
+      "419": [
+        {"new": "319(2)", "topic": "Punishment for cheating by personation",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": "up to 3 years, or fine, or both", "punishment_new": "up to 5 years, or fine, or both",
+         "punishment_changed": true, "note": "", "verified": false}
+      ],
+      "420": [
+        {"new": "318(4)", "topic": "Cheating and dishonestly inducing delivery of property",
+         "ingredients_changed": false, "mens_rea_changed": false,
+         "punishment_old": "up to 7 years and fine", "punishment_new": "up to 7 years and fine",
+         "punishment_changed": false, "note": "Dishonest intention at the time of the inducement is still what separates this from a plain breach of promise.",
+         "verified": false}
+      ],
+
+      "463": [
+        {"new": "336(1)", "topic": "Forgery (definition)",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "BNS 336 now holds the definition and three punishment grades in one section.", "verified": false}
+      ],
+      "464": [
+        {"new": "335", "topic": "Making a false document or false electronic record",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Definition only, no punishment. Electronic records are named expressly.", "verified": false}
+      ],
+      "465": [
+        {"new": "336(2)", "topic": "Punishment for forgery",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": "up to 2 years, or fine, or both", "punishment_new": "up to 2 years, or fine, or both",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+      "468": [
+        {"new": "336(3)", "topic": "Forgery for the purpose of cheating",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": "up to 7 years and fine", "punishment_new": "up to 7 years and fine",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+      "469": [
+        {"new": "336(4)", "topic": "Forgery for the purpose of harming reputation",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": "up to 3 years and fine", "punishment_new": "up to 3 years and fine",
+         "punishment_changed": false, "note": "", "verified": false}
+      ],
+      "470": [
+        {"new": "340(1)", "topic": "Forged document or electronic record (definition)",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "", "verified": false}
+      ],
+      "471": [
+        {"new": "340(2)", "topic": "Using as genuine a forged document or electronic record",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Punished in the same manner as if the offender had forged it.", "verified": false}
+      ]
+    }
+  },
+
+  "IEA": {
+    "old_name": "Indian Evidence Act, 1872",
+    "new_act": "BSA",
+    "map": {
+      "65A": [
+        {"new": "62", "topic": "Special provisions as to evidence relating to electronic record",
+         "ingredients_changed": null, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Directs how the contents of an electronic record are to be proved. Compare with the admissibility rule in BSA 63.", "verified": false}
+      ],
+      "65B": [
+        {"new": "63", "topic": "Admissibility of electronic records",
+         "ingredients_changed": true, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "BSA 63 carries forward the 65B framework. Secondary sources report that the certificate is now in a prescribed form with a second part from an expert; confirm against the Schedule to the BSA.", "verified": false}
+      ],
+      "65B(4)": [
+        {"new": "63(4)", "topic": "Certificate for an electronic record",
+         "ingredients_changed": true, "mens_rea_changed": null,
+         "punishment_old": null, "punishment_new": null, "punishment_changed": null,
+         "note": "Certificate requirement. See the Schedule to the BSA for the prescribed form.", "verified": false}
+      ]
+    }
+  }
+}

@@ -1,0 +1,384 @@
+﻿act,ipc,bns,decision,status,method,mirror,corpus_ok,title_sim,ipc_title,bns_title,page,read_by
+IPC,120A,57,REVIEW,conflict,carried,,,0.4,Definition of criminal conspiracy,Abetting commission of offence by the,48,text
+IPC,146,182,REVIEW,conflict,carried,,,0.14,Rioting,Making or using documents resembling,92,text
+IPC,354B,70,REVIEW,conflict,carried,,,0.14,Assault or use of criminal force to,Gang Rape,53,text
+IPC,354C,76,REVIEW,conflict,carried,,,0.23,Voyeurism,Assault or use of criminal force to,54,text
+IPC,1,1,added,new,same_row,,,0.5,Title and extent of operation of the Code,"Short title, commencement and",40,text
+IPC,103,41,added,new,same_row,,,1.0,When the right of private defence of,When right of private defence of,47,text
+IEA,116,122,added,new,table,True,True,0.83,Estoppel of tenants; and of | 152-153,Estoppel of tenant and of licensee,162,ocr
+IPC,117,57,added,new,same_row,,,1.0,Abetting commission of offence by the,Abetting commission of offence by the,48,text
+IEA,118,124,added,new,table,True,True,1.0,Who may testify,Who may testify,162,ocr
+IEA,121,127,added,new,table,False,True,1.0,"to 131, both inclusive, if the question","to 136, both inclusive, if",225,ocr
+IPC,121A,148,added,new,table,False,True,1.0,Conspiracy to commit,Conspiracy to commit,6,ocr
+IPC,125,153,added,new,table,True,True,0.0,,Waging against,7,ocr
+IPC,125,153,added,new,same_row,,,0.68,Waging war against any Asiatic,Waging war against Government of,81,text
+IPC,126,154,added,new,table,True,True,1.0,Committing,Committing depredation on,7,ocr
+IEA,126,132,added,new,table,True,True,1.0,Professional communications 153-155,Professional communications,162,ocr
+IEA,133,138,added,new,table,True,True,1.0,Accomplice,Accomplice,162,ocr
+IPC,137,165,added,new,table,True,True,1.0,Deserter concealed on,Deserter concealed on,7,ocr
+IPC,137,165,added,new,same_row,,,1.0,Deserter concealed on board merchant,Deserter concealed on board merchant,81,text
+IEA,137,142,added,new,table,True,True,0.67,Examination-in-chief,Examination of witnesses,162,ocr
+IPC,138,166,added,new,table,True,True,1.0,Abetment of act of,Abetment of act of,7,ocr
+IPC,138,166,added,new,same_row,,,1.0,Abetment of act of insubordination by,Abetment of act of insubordination by,82,text
+IPC,140,168,added,new,table,True,True,1.0,Wearing garb,Wearing garb carrying,7,ocr
+IPC,140,168,added,new,same_row,,,1.0,Wearing garb or carrying token used,Wearing garb or carrying token used,82,text
+IPC,152,195,added,new,table,True,True,1.0,Assaulting obstructing,Assaulting obstructing,8,ocr
+IPC,152,195,added,new,same_row,,,1.0,Assaulting or obstructing public servant,Assaulting or obstructing public servant,93,text
+IPC,153B,197,added,new,table,True,True,1.0,"Imputations, assertions","Imputations, assertions",8,ocr
+IPC,153B,197,added,new,same_row,,,1.0,"Imputations, assertions prejudicial to","Imputations, assertions prejudicial to",94,text
+IPC,159,194,added,new,same_row,,,1.0,Affray,Affray,92,text
+IEA,162,165,added,new,table,True,True,1.0,Production of documents,Production of documents,162,ocr
+IEA,165,168,added,new,table,True,True,1.0,Judge’s to put questions | 156-157,Judge’s to put questions,162,ocr
+IPC,170,204,added,new,table,True,True,1.0,Personating public,Personating public,8,ocr
+IPC,170,204,added,new,same_row,,,1.0,Personating a public servant,Personating a public servant,95,text
+IPC,171,205,added,new,table,True,True,1.0,Wearing garb carrying,Wearing garb carrying,8,ocr
+IPC,171,205,added,new,same_row,,,1.0,Wearing garb or carrying token used by,Wearing garb or carrying token used by,95,text
+IPC,171H,176,added,new,table,True,True,0.94,Illegal payments in,legal payments in,7,ocr
+IPC,171H,176,added,new,same_row,,,1.0,Illegal payments in connection with,Illegal payments in connection with an,82,text
+IPC,172,206,added,new,table,True,True,1.0,Absconding to avoid,Absconding to avoid],8,ocr
+IPC,172,206,added,new,same_row,,,1.0,Absconding to avoid service of,Absconding to avoid service of summons,96,text
+IPC,173,207,added,new,table,True,True,1.0,Preventing service of,Preventing service of,8,ocr
+IPC,173,207,added,new,same_row,,,1.0,Preventing service of summons or other,Preventing service of summons or other,96,text
+IPC,174,208,added,new,table,True,True,1.0,Nonattendance in,Nonattendance in,9,ocr
+IPC,174,208,added,new,same_row,,,1.0,Non-attendance in obedience to an,Nonattendance in obedience to an order,97,text
+IPC,175,210,added,new,table,True,True,1.0,Omission produce,Omission to — produce,9,ocr
+IPC,176,211,added,new,table,True,True,1.0,Omission to give notice,Omission to give notice or,9,ocr
+IPC,176,211,added,new,same_row,,,1.0,Omission to give notice or information,Omission to give notice or information,98,text
+IPC,177,212,added,new,table,True,True,1.0,Furnishing false,Furnishing false,9,ocr
+IPC,177,212,added,new,same_row,,,1.0,Furnishing false information,Furnishing false information,99,text
+IPC,178,213,added,new,table,True,True,1.0,Refusing oath,Refusing oath,9,ocr
+IPC,178,213,added,new,same_row,,,1.0,Refusing oath or affirmation when duly,Refusing oath or affirmation when duly,99,text
+IPC,179,214,added,new,table,True,True,1.0,Refusing to answer public,Refusing to answer public,9,ocr
+IPC,179,214,added,new,same_row,,,1.0,Refusing to answer public servant,Refusing to answer public servant,99,text
+IPC,180,215,added,new,table,True,True,1.0,Refusing to sign,Refusing to sign statement,9,ocr
+IPC,180,215,added,new,same_row,,,1.0,Refusing to sign statement,Refusing to sign statement,99,text
+IPC,183,218,added,new,table,True,True,0.85,Resistance to the taking,Resistance to taking of,9,ocr
+IPC,183,218,added,new,same_row,,,1.0,Resistance to the taking of property by,Resistance to taking of property by,100,text
+IPC,184,219,added,new,table,True,True,1.0,Obstructing sale of,Obstructing sale of,9,ocr
+IPC,184,219,added,new,same_row,,,1.0,Obstructing sale of property offered for,Obstructing sale of property offered for,100,text
+IPC,187,222,added,new,table,True,True,1.0,Omission to assist public,Omission to assist public,10,ocr
+IPC,187,222,added,new,same_row,,,1.0,Omission to assist public servant when,Omission to assist public servant when,101,text
+IPC,194,230,added,new,table,True,True,1.0,Giving or fabricating,Giving or fabricating false,10,ocr
+IPC,194,230,added,new,same_row,,,1.0,Giving or fabricating false evidence,Giving or fabricating false evidence with,103,text
+IPC,202,239,added,new,table,True,True,1.0,Intentional omission to,Intentional omission to give,10,ocr
+IPC,202,239,added,new,same_row,,,1.0,Intentional omission to give information,Intentional omission to give information,103,text
+IPC,204,241,added,new,table,True,True,1.0,Destruction of document,Destruction of document,10,ocr
+IPC,204,241,added,new,same_row,,,1.0,Destruction of document or electronic,Destruction of document or electronic,103,text
+IPC,206,243,added,new,table,True,True,1.0,Fraudulent removal or,Fraudulent removal or,10,ocr
+IPC,206,243,added,new,same_row,,,1.0,Fraudulent removal or concealment of,Fraudulent removal or concealment of,104,text
+IPC,21,248,added,new,table,False,True,1.0,False charge of offence,False charge of offence,20,ocr
+IPC,211,248,added,new,table,False,True,1.0,False charge of offence,False charge of offence,10,ocr
+IPC,211,248,added,new,same_row,,,1.0,False charge of offence made with intent,False charge of offence made with intent,104,text
+IPC,228,267,added,new,table,True,True,1.0,Intentional insult —,Intentional insult,10,ocr
+IPC,228,267,added,new,same_row,,,1.0,Intentional insult or interruption to,Intentional insult or interruption to,104,text
+IPC,229,268,added,new,table,True,True,0.75,Personation of a juror or,Personation of asscssor,10,ocr
+IPC,229,268,added,new,same_row,,,1.0,Personation of a juror or assessor,Personation of assessor,105,text
+IPC,230,178,added,new,table,True,True,0.0,"231, 232,","Counterfeiting coin,",7,ocr
+IPC,231,178,added,new,same_row,,,1.0,Counterfeiting coin,"Counterfeiting coin, government",83,text
+IPC,231,178,added,new,same_row,,,1.0,Explanation,Explanation 4,85,text
+IPC,233,181,added,new,same_row,,,0.87,Making or selling instrument for,Making or possessing instruments or,89,text
+IPC,235,181,added,new,table,True,True,0.0,,Making or possessing,8,ocr
+IPC,242,180,added,new,same_row,,,0.75,Possession of counterfeit coin by person,"Possession of forged or counterfeit coin,",88,text
+IPC,252,180,added,new,table,True,True,0.0,,Possession of forged or,7,ocr
+IPC,255,178,added,new,same_row,,,1.0,Explanation,Explanation 3,85,text
+IPC,272,274,added,new,table,True,True,1.0,Adulteration of food or,Adulteration of food or,10,ocr
+IPC,272,274,added,new,same_row,,,1.0,Adulteration of food or drink intended,Adulteration of food or drink intended,105,text
+IPC,273,275,added,new,table,True,True,1.0,Sale of noxious food or,Sale of noxious food or,10,ocr
+IPC,273,275,added,new,same_row,,,1.0,Sale of noxious food or drink,Sale of noxious food or drink,105,text
+IPC,274,276,added,new,table,True,True,1.0,Adulteration of drugs,Adulteration of drugs,10,ocr
+IPC,274,276,added,new,same_row,,,1.0,Adulteration of drugs,Adulteration of drugs,105,text
+IPC,275,277,added,new,table,True,True,1.0,Sale of adulterated drugs,Sale of adulterated drugs,10,ocr
+IPC,275,277,added,new,same_row,,,1.0,Sale of adulterated drugs,Sale of adulterated drugs,106,text
+IPC,276,278,added,new,table,True,True,1.0,Sale of drug as a different,Sale of drug different,11,ocr
+IPC,276,278,added,new,same_row,,,1.0,Sale of drug as a different drug or,Sale of drug as a different drug or,106,text
+IPC,277,279,added,new,table,True,True,1.0,Fouling water of public,Fouling water of public,11,ocr
+IPC,277,279,added,new,same_row,,,1.0,Fouling water of public spring or,Fouling water of public spring or,107,text
+IPC,278,280,added,new,table,True,True,1.0,Making atmosphere,Making atmosphere,11,ocr
+IPC,278,280,added,new,same_row,,,1.0,Making atmosphere noxious to health,Making atmosphere noxious to health,107,text
+IEA,28,22,added,new,table,True,True,0.18,Confession made after removal,First,160,ocr
+IPC,280,282,added,new,table,True,True,0.96,Rash navigation of vessel,Rash navigation of vesscl,11,ocr
+IPC,280,282,added,new,same_row,,,1.0,Rash navigation of vessel,Rash navigation of vessel,107,text
+IPC,281,283,added,new,table,True,True,1.0,"Exhibition of false light,","Exhibition of false light,",11,ocr
+IPC,281,283,added,new,same_row,,,1.0,"Exhibition of false light, mark or buoy","Exhibition of false light, mark or buoy",107,text
+IPC,282,284,added,new,table,True,True,1.0,Conveying person by,Conveying person by water,11,ocr
+IPC,282,284,added,new,same_row,,,1.0,Conveying person by water for hire in,Conveying person by water for hire in,107,text
+IPC,283,285,added,new,table,True,True,1.0,Danger or obstruction in,Danger or obstruction in,11,ocr
+IPC,283,285,added,new,same_row,,,1.0,Danger or obstruction in public way or,Danger or obstruction in public way or,108,text
+IPC,284,286,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,284,286,added,new,same_row,,,1.0,Negligent conduct with respect to,Negligent conduct with respect to,108,text
+IPC,285,287,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,285,287,added,new,same_row,,,1.0,Negligent conduct with respect to fire or,Negligent conduct with respect to fire or,108,text
+IPC,286,288,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,286,288,added,new,same_row,,,1.0,Negligent conduct with respect to,Negligent conduct with respect to,109,text
+IPC,287,289,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,287,289,added,new,same_row,,,1.0,Negligent conduct with respect to,Negligent conduct with respect to,109,text
+IPC,288,290,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,288,290,added,new,same_row,,,1.0,Negligent conduct with respect to,Negligent conduct with respect to,109,text
+IPC,289,291,added,new,table,True,True,1.0,Negligent conduct with,Negligent conduct with,11,ocr
+IPC,289,291,added,new,same_row,,,1.0,Negligent conduct with respect to,Negligent conduct with respect to,109,text
+IEA,29,22,added,new,table,True,True,0.0,Confession otherwise relevant,,160,ocr
+IPC,290,292,added,new,table,True,True,1.0,Punishment for public,Punishment for — public,11,ocr
+IPC,290,292,added,new,same_row,,,1.0,Punishment for public nuisance in cases,Punishment for public nuisance in,110,text
+IPC,291,293,added,new,table,True,True,1.0,Continuance of nuisance,Continuance of nuisance,11,ocr
+IPC,291,293,added,new,same_row,,,1.0,Continuance of nuisance after,Continuance of nuisance after,110,text
+IPC,293,295,added,new,table,True,True,1.0,"Sale, etc., of obscene","Sale, etc., of obscene object",12,ocr
+IPC,293,295,added,new,same_row,,,0.86,"Sale, etc., of obscene objects to young","Sale, etc., of obscene objects to child",111,text
+IPC,294,296,added,new,table,True,True,1.0,Obscene acts and songs,Obscene acts and songs,12,ocr
+IPC,294,296,added,new,same_row,,,1.0,Obscene acts and songs,Obscene acts and songs,112,text
+IPC,294A,297,added,new,table,True,True,1.0,Keeping lottery office,Keeping lottery office.,12,ocr
+IPC,294A,297,added,new,same_row,,,1.0,Keeping lottery office,Keeping lottery office,112,text
+IEA,30,24,added,new,table,True,True,1.0,Consideration of proved 121-122,Consideration of proved confession,160,ocr
+IPC,303,104,added,new,table,True,True,1.0,Punishment for murder by,Punishment for murder by,5,ocr
+IPC,303,104,added,new,same_row,,,1.0,Punishment for murder by life-convict,Punishment for murder by life-convict,57,text
+IPC,321,115,added,new,table,True,True,0.0,323,Voluntarily casuing hurt,5,ocr
+IPC,321,115,added,new,same_row,,,1.0,Voluntarily causing hurt,Voluntarily causing hurt,66,text
+IPC,322,117,added,new,table,True,True,0.0,325,Voluntarily casuing,5,ocr
+IPC,332,121,added,new,table,False,True,1.0,Voluntarily causing hurt,Voluntarily causing hurt or,6,ocr
+IPC,332,121,added,new,same_row,,,0.81,Voluntarily causing hurt to deter,Voluntarily causing hurt or grievous,69,text
+IPC,334,122,added,new,same_row,,,0.83,Voluntarily causing hurt on,Voluntarily causing hurt or grievous,70,text
+IPC,339,126,added,new,same_row,,,1.0,Wrongful restraint,Wrongful restraint,72,text
+IPC,340,127,added,new,same_row,,,1.0,Wrongful confinement,Wrongful confinement,73,text
+IPC,357,135,added,new,table,False,True,1.0,Assault or criminal force,Assault criminal force,6,ocr
+IPC,357,135,added,new,same_row,,,1.0,Assault or criminal force in attempt,Assault or criminal force in attempt to,76,text
+IPC,358,136,added,new,table,False,True,1.0,Assault or criminal force,Assault or criminal force,6,ocr
+IPC,358,136,added,new,same_row,,,1.0,Assault or criminal force on grave,Assault or criminal force on grave,76,text
+IPC,359,137,added,new,same_row,,,1.0,Kidnapping,Kidnapping,76,text
+IPC,363A,139,added,new,table,False,True,1.0,Kidnapping or maiming a,Kidnapping or maiming a,6,ocr
+IPC,363A,139,added,new,same_row,,,0.88,Kidnapping or maiming a minor for,Kidnapping or maiming a child for,77,text
+IPC,366A,96,added,new,table,True,True,0.76,Procuration of minor girl.,Procuration of Child,5,ocr
+IPC,366A,96,added,new,same_row,,,0.76,Procuration of minor girl,Procuration of child,56,text
+IPC,366B,141,added,new,table,False,True,0.88,Importation of girl from,Importation of girl or boy,6,ocr
+IPC,366B,141,added,new,same_row,,,1.0,Importation of girl from foreign,Importation of girl or boy from foreign,77,text
+IEA,37,31,added,new,table,True,True,1.0,Relevancy of,Relevancy of fact of,160,ocr
+IPC,370A,144,added,new,table,False,True,1.0,Exploitation of a,Exploitation of a trafficked,6,ocr
+IPC,370A,144,added,new,same_row,,,1.0,Exploitation of a trafficked person,Exploitation of a trafficked person,79,text
+IPC,372,98,added,new,table,True,True,0.76,Selling minor for,Selling child for,5,ocr
+IPC,372,98,added,new,same_row,,,0.8,Selling minor for purposes of,"Selling child for purposes of prostitution,",56,text
+IPC,373,99,added,new,table,True,True,0.67,Buying minor for,Buying child for purposes,5,ocr
+IPC,373,99,added,new,same_row,,,0.8,Buying minor for purposes of,"Buying child for purposes of prostitution,",57,text
+IEA,38,32,added,new,table,True,True,1.0,Relevancy of,Relevancy of,160,ocr
+IPC,401,313,added,new,table,True,True,1.0,Punishment for belonging,Punishment for belonging,12,ocr
+IPC,401,313,added,new,same_row,,,1.0,Punishment for belonging to gang of,Punishment for belonging to gang of,120,text
+IEA,41,35,added,new,table,True,True,1.0,Relevancy of certain judgments 128-129,Relevancy of certain judgments in,160,ocr
+IPC,421,320,added,new,table,True,True,1.0,Dishonest or fraudulent,Dishonest or fraudulent,12,ocr
+IPC,421,320,added,new,same_row,,,1.0,Dishonest or fraudulent removal or,Dishonest or fraudulent removal or,128,text
+IPC,423,322,added,new,table,True,True,1.0,Dishonest or fraudulent,Dishonest or fraudulent,12,ocr
+IPC,423,322,added,new,same_row,,,1.0,Dishonest or fraudulent execution of,Dishonest or fraudulent execution of,128,text
+IPC,424,323,added,new,table,True,True,1.0,Dishonest or fraudulent,Dishonest or fraudulent,12,ocr
+IPC,424,323,added,new,same_row,,,1.0,Dishonest or fraudulent removal or,Dishonest or fraudulent removal or,129,text
+IPC,428,325,added,new,table,True,True,1.0,Mischief by killing or,Mischief by killing or,12,ocr
+IPC,428,325,added,new,same_row,,,1.0,Mischief by killing or maiming animal,Mischief by killing or maiming animal,131,text
+IPC,430,326,added,new,table,True,True,0.0,to 436,"Mischief by injury,",12,ocr
+IPC,430,326,added,new,same_row,,,0.72,Mischief by injury to works of,"Mischief by injury, inundation, fire or",132,text
+IPC,437,327,added,new,table,True,True,1.0,Mischief with intent to,Mischief with intent to,13,ocr
+IPC,437,327,added,new,same_row,,,1.0,Mischief with intent to destroy or,Mischief with intent to destroy or make,133,text
+IPC,453,331,added,new,table,True,True,0.0,"456, 454,",Punishment for house-,13,ocr
+IPC,453,331,added,new,same_row,,,0.76,Punishment for lurking house-trespass,Punishment for house trespass or house,135,text
+IPC,466,337,added,new,table,True,True,1.0,Forgery of record of,Forgery of record of Court,13,ocr
+IPC,466,337,added,new,same_row,,,1.0,Forgery of record of Court or of public,Forgery of record of Court or of public,137,text
+IEA,47,41,added,new,table,True,True,1.0,"Opinion handwriting, 130-132",Opinion handwriting and,160,ocr
+IEA,48,42,added,new,table,True,True,0.81,Opinion existence of right,Opinion existence of general,160,ocr
+IPC,489E,182,added,new,table,True,True,1.0,Making using,Making using documents,8,ocr
+IPC,489E,182,added,new,same_row,,,1.0,Making or using documents,Making or using documents resembling,91,text
+IPC,498,84,added,new,table,True,True,1.0,Enticing or taking away,Enticing or taking away or,5,ocr
+IEA,50,44,added,new,table,True,True,1.0,"Opinion relationship, when 132-133","Opinion relationship, when",161,ocr
+IPC,507,351,added,new,table,True,True,1.0,| Criminal intimidation,Criminal intimidation,13,ocr
+IPC,510,355,added,new,table,True,True,1.0,Misconduct in public,Misconduct in public by,13,ocr
+IPC,510,355,added,new,same_row,,,1.0,Misconduct in public by a drunken,Misconduct in public by a drunken,139,text
+IEA,534,48,added,new,table,False,True,1.0,Evidence of character previous,Evidence of character previous,165,ocr
+IEA,53A,48,added,new,table,False,True,1.0,Evidence of character,Evidence of character previous,161,ocr
+IEA,55,50,added,new,table,False,True,1.0,Character affecting damages,Character affecting damages 133-134,165,ocr
+IEA,57,52,added,new,table,False,True,0.89,Facts of which Court must take,Facts of which Court shall take,161,ocr
+IEA,59,54,added,new,table,True,True,1.0,Proof of facts by oral evidence,Proof of facts by oral evidence,161,ocr
+IEA,60,55,added,new,table,False,True,1.0,Oral evidence be direct,Oral evidence be direct 136-137,165,ocr
+IEA,62,57,added,new,table,False,True,1.0,Primary evidence 137-139,Primary evidence,161,ocr
+IEA,62,87,added,new,table,False,True,1.0,Primary evidence,Primary evidence 137-139,165,ocr
+IEA,63,58,added,new,table,True,True,1.0,Secondary evidence 139-140,Secondary evidence,161,ocr
+IEA,64,59,added,new,table,True,True,1.0,Proof of documents by primary,Proof of documents by primary,161,ocr
+IEA,67,64,added,new,table,False,True,1.0,"section 354, section 354A, section 354B,","section 65, section 66, section",201,ocr
+IEA,69,68,added,new,table,True,True,1.0,Proof where no attesting witness,Proof where no attesting witness,161,ocr
+IEA,71,68,added,new,table,False,True,1.0,"354C, section 354D, section 376, section","section 69, section 70, section",201,ocr
+IEA,77,74,added,new,table,False,True,1.0,"section 376AB, section 376B, section","section 75, section 76, section",201,ocr
+IEA,78,77,added,new,table,True,True,1.0,Proof of other official | 146-147,Proof of other official documents,161,ocr
+IEA,79,78,added,new,table,True,True,1.0,Presumption as to genuineness,Presumption as to genuineness of,161,ocr
+IEA,81,80,added,new,table,True,True,0.96,"Presumption as to Gazcttes,| 148-149","Presumption as to Gazettes,",161,ocr
+IEA,81A,81,added,new,table,True,True,1.0,Presumption as to Gazettes in,Presumption as to Gazettes in,161,ocr
+IEA,85A,85,added,new,table,True,True,1.0,Presumption as to electronic,Presumption as to electronic,162,ocr
+IEA,86,88,added,new,table,True,True,1.0,Presumption as to certified,Presumption as to certified copies of,162,ocr
+IEA,88A,90,added,new,table,False,True,1.0,Presumption to electronic | 150-151,Presumption to electronic,162,ocr
+IEA,88A,50,added,new,table,False,True,1.0,Presumption electronic,Presumption electronic 150-151,166,ocr
+IEA,90,92,added,new,table,True,True,1.0,Presumption to documents | 151-152,Presumption to documents thirty,162,ocr
+IEA,950A,93,added,new,table,True,True,1.0,Presumption to electronic,Presumption to electronic records,162,ocr
+IPC,120B,61,kept_base,agree,carried,,,1.0,Punishment of criminal conspiracy,Criminal Conspiracy,49,text
+IPC,124A,152,kept_base,agree,table,True,True,0.35,Sedition,Act endangering,7,ocr
+IPC,124A,152,kept_base,agree,same_row,,,0.22,Sedition,"Act endangering sovereignty, unity and",80,text
+IPC,153A,196,kept_base,agree,table,True,True,1.0,Promoting enmity,Promoting enmity between,8,ocr
+IPC,153A,196,kept_base,agree,same_row,,,1.0,Promoting enmity between different,Promoting enmity between different,93,text
+IPC,160,194,kept_base,agree,carried,,,1.0,Punishment for committing affray,Affray,93,text
+IPC,182,217,kept_base,agree,same_row,,,1.0,"False information, with intent to cause","False information, with intent to cause",100,text
+IPC,186,221,kept_base,agree,table,True,True,1.0,Obstructing public,Obstructing public servant,9,ocr
+IPC,186,221,kept_base,agree,same_row,,,1.0,Obstructing public servant in discharge,Obstructing public servant in discharge,101,text
+IPC,188,223,kept_base,agree,table,True,True,1.0,Disobedience to order,Disobedience to order duly,10,ocr
+IPC,188,223,kept_base,agree,same_row,,,1.0,Disobedience to order duly promulgated,Disobedience to order duly promulgated,101,text
+IPC,193,229,kept_base,agree,table,True,True,1.0,Punishment for false,Punishment for false,10,ocr
+IPC,193,229,kept_base,agree,same_row,,,1.0,Punishment for false evidence,Punishment for false evidence,102,text
+IEA,24,22,kept_base,agree,table,True,True,1.0,Confession caused by,"Confession caused by inducement,",160,ocr
+IPC,292,294,kept_base,agree,table,True,True,1.0,"Sale, cte., of obscene","Sale, cte., of obscene",11,ocr
+IPC,292,294,kept_base,agree,same_row,,,1.0,"Sale, etc., of obscene books, etc","Sale, etc., of obscene books, etc",110,text
+IPC,302,103,kept_base,agree,table,True,True,1.0,Punishment for Murder,Punishment for Murder,5,ocr
+IPC,302,103,kept_base,agree,same_row,,,1.0,Punishment for murder,Punishment for murder,57,text
+IPC,304,105,kept_base,agree,table,True,True,1.0,Punishment for culpable,Punishment for culpable,5,ocr
+IPC,304,105,kept_base,agree,same_row,,,1.0,Punishment for culpable homicide not,Punishment for culpable homicide not,58,text
+IPC,304A,106,kept_base,agree,table,True,True,1.0,Causing death by,Causing death by,5,ocr
+IPC,304A,106,kept_base,agree,same_row,,,1.0,Causing death by negligence,Causing death by negligence,58,text
+IPC,305,107,kept_base,agree,table,True,True,1.0,Abetment of suicide of,Abetment of suicide of,5,ocr
+IPC,305,107,kept_base,agree,same_row,,,0.84,Abetment of suicide of child or insane,Abetment of suicide of child or person of,59,text
+IPC,307,109,kept_base,agree,table,True,True,1.0,Attempt to murder,Attempt to murder,5,ocr
+IPC,307,109,kept_base,agree,same_row,,,1.0,Attempt to murder,Attempt to murder,59,text
+IEA,32,26,kept_base,agree,table,False,True,1.0,Cases in which statement of,Cases in which statement of,160,ocr
+IPC,320,116,kept_base,agree,table,True,True,1.0,Grievous hurt,Grievous hurt,5,ocr
+IPC,320,116,kept_base,agree,same_row,,,1.0,Grievous hurt,Grievous hurt,66,text
+IPC,323,115,kept_base,agree,carried,,,0.67,Punishment for voluntarily causing,Voluntarily causing hurt,66,text
+IPC,324,118,kept_base,agree,table,False,True,0.0,326,Voluntarily causing hurt or,6,ocr
+IPC,324,118,kept_base,agree,same_row,,,0.85,Voluntarily causing hurt by dangerous,Voluntarily causing hurt or grievous,68,text
+IPC,325,117,kept_base,agree,carried,,,0.57,Punishment for voluntarily causing,Voluntarily causing grievous hurt,67,text
+IPC,326A,124,kept_base,agree,table,False,True,0.0,326B,Voluntarily causing,6,ocr
+IPC,326A,124,kept_base,agree,same_row,,,1.0,Voluntarily causing grievous hurt by,Voluntarily causing grievous hurt by use,70,text
+IPC,336,125,kept_base,agree,same_row,,,1.0,Act endangering life or personal,Act endangering life or personal safety,71,text
+IPC,337,125,kept_base,agree,carried,,,0.53,Causing hurt by act endangering life,Act endangering life or personal safety,72,text
+IPC,338,125,kept_base,agree,carried,,,0.36,Causing grievous hurt by act,Act endangering life or personal safety,72,text
+IPC,341,126,kept_base,agree,carried,,,1.0,Punishment for wrongful restraint,Wrongful restraint,73,text
+IPC,342,127,kept_base,agree,carried,,,1.0,Punishment for wrongful confinement,Wrongful confinement,73,text
+IPC,352,131,kept_base,agree,table,False,True,1.0,Punishment for assault or,Punishment for assault or,6,ocr
+IPC,352,131,kept_base,agree,same_row,,,1.0,Punishment for assault or criminal,Punishment for assault or criminal force,75,text
+IPC,354B,76,kept_base,agree,table,True,True,1.0,Assault or use of criminal,Assault or use of criminal,5,ocr
+IPC,354C,77,kept_base,agree,table,True,True,1.0,Voyeurism,Voyeurism,5,ocr
+IPC,363,137,kept_base,agree,carried,,,1.0,Punishment for kidnapping,Kidnapping,77,text
+IPC,370,143,kept_base,agree,table,False,True,1.0,Trafficking of person,Trafficking of person,6,ocr
+IPC,370,143,kept_base,agree,same_row,,,1.0,Trafficking of person,Trafficking of person,78,text
+IPC,375,63,kept_base,agree,same_row,,,1.0,Rape,Rape,49,text
+IPC,376D,70,kept_base,agree,table,True,True,1.0,Gang Rape,Gang Rape,5,ocr
+IPC,376D,70,kept_base,agree,same_row,,,1.0,Gang rape,Gang Rape,52,text
+IPC,378,303,kept_base,agree,same_row,,,1.0,Theft,Theft,112,text
+IPC,379,303,kept_base,agree,carried,,,1.0,Punishment for theft,Theft,116,text
+IPC,380,305,kept_base,agree,table,True,True,1.0,"Theft in dwelling house,","Theft in a dwelling house,",12,ocr
+IPC,380,305,kept_base,agree,same_row,,,0.8,"Theft in dwelling house, etc","Theft in a dwelling house, or means of",116,text
+IPC,383,308,kept_base,agree,table,True,True,0.36,to 389,Extortion,12,ocr
+IPC,383,308,kept_base,agree,same_row,,,1.0,Extortion,Extortion,117,text
+IPC,384,308,kept_base,agree,carried,,,1.0,Punishment for extortion,Extortion,118,text
+IPC,391,310,kept_base,agree,table,True,True,0.0,"395, 396,",Dacoity,12,ocr
+IPC,391,310,kept_base,agree,same_row,,,1.0,Dacoity,Dacoity,119,text
+IPC,395,310,kept_base,agree,carried,,,1.0,Punishment for dacoity,Dacoity,119,text
+IPC,403,314,kept_base,agree,table,True,True,1.0,Dishonest misappropriation,Dishonest misappropriation,12,ocr
+IPC,403,314,kept_base,agree,same_row,,,1.0,Dishonest misappropriation of,Dishonest misappropriation of property,120,text
+IPC,405,316,kept_base,agree,table,True,True,0.08,to 409,Criminal breach of trust,12,ocr
+IPC,405,316,kept_base,agree,same_row,,,1.0,Criminal breach of trust,Criminal breach of trust,121,text
+IPC,406,316,kept_base,agree,carried,,,0.75,Punishment for criminal breach of,Criminal breach of trust,123,text
+IPC,409,316,kept_base,agree,carried,,,1.0,Criminal breach of trust by public,Criminal breach of trust,123,text
+IPC,410,317,kept_base,agree,table,True,True,0.24,to 414,Stolen property,12,ocr
+IPC,410,317,kept_base,agree,same_row,,,1.0,Stolen property,Stolen Property,124,text
+IPC,411,317,kept_base,agree,carried,,,1.0,Dishonestly receiving stolen property,Stolen Property,124,text
+IPC,415,318,kept_base,agree,table,True,True,0.0,"417, 418,",Cheating,12,ocr
+IPC,415,318,kept_base,agree,same_row,,,1.0,Cheating,Cheating,125,text
+IPC,416,319,kept_base,agree,table,True,True,0.0,419,Cheating by Personification,12,ocr
+IPC,416,319,kept_base,agree,same_row,,,1.0,Cheating by personation,Cheating by personation,127,text
+IPC,419,319,kept_base,agree,carried,,,0.67,Punishment for cheating by,Cheating by personation,128,text
+IPC,420,318,kept_base,agree,carried,,,1.0,Cheating and dishonestly inducing,Cheating,127,text
+IPC,425,324,kept_base,agree,table,True,True,0.0,"426, 427,",Mischief,12,ocr
+IPC,425,324,kept_base,agree,same_row,,,1.0,Mischief,Mischief,129,text
+IPC,441,329,kept_base,agree,table,True,True,0.0,"442, 447,",Criminal trespass and,13,ocr
+IPC,441,329,kept_base,agree,same_row,,,1.0,Criminal trespass,Criminal trespass and house-,134,text
+IPC,454,331,kept_base,agree,carried,,,0.74,Lurking house-trespass or house-,Punishment for house trespass or house,135,text
+IPC,489A,178,kept_base,agree,carried,,,0.66,Counterfeiting currency-notes or,"Counterfeiting coin, government",84,text
+IPC,489A,178,kept_base,agree,same_row,,,1.0,Explanation,Explanation.1,84,text
+IPC,499,356,kept_base,agree,table,True,True,0.33,to 502,Defamation,13,ocr
+IPC,499,356,kept_base,agree,same_row,,,1.0,Defamation,Defamation,139,text
+IPC,500,356,kept_base,agree,carried,,,1.0,Punishment for defamation,Defamation,144,text
+IPC,503,351,kept_base,agree,same_row,,,1.0,Criminal intimidation,Criminal intimidation,137,text
+IPC,506,351,kept_base,agree,carried,,,1.0,Punishment for criminal intimidation,Criminal intimidation,138,text
+IEA,65B,63,kept_base,agree,table,True,True,0.84,Admissibility of electronic | 140-145,Adrissibility of electronic records,161,ocr
+IPC,121A,144,rejected,new,carried,,,0.25,Conspiracy to commit offences,Exploitation of a trafficked person,80,text
+IPC,126,153,rejected,new,carried,,,0.35,Committing depredation on,Waging war against Government of,81,text
+IPC,147,182,rejected,new,carried,,,0.38,Punishment for rioting,Making or using documents resembling,92,text
+IPC,148,182,rejected,new,carried,,,0.29,"Rioting, armed with deadly weapon",Making or using documents resembling,92,text
+IPC,21,1,rejected,new,carried,,,0.24,Public servant”,"Short title, commencement and",43,text
+IPC,232,178,rejected,new,carried,,,0.68,Counterfeiting Indian coin,"Counterfeiting coin, government",83,text
+IPC,234,181,rejected,new,carried,,,0.87,Making or selling instrument for,Making or possessing instruments or,90,text
+IPC,235,181,rejected,new,carried,,,0.61,Possession of instrument or material for,Making or possessing instruments or,90,text
+IPC,239,179,rejected,new,same_row,,,0.32,"Delivery of coin, possessed with","Using as genuine, forged or counterfeit",85,text
+IPC,240,179,rejected,new,carried,,,0.2,"Delivery of Indian coin, possessed","Using as genuine, forged or counterfeit",86,text
+IPC,241,179,rejected,new,carried,,,0.42,"Delivery of coin as genuine, which,","Using as genuine, forged or counterfeit",86,text
+IPC,243,180,rejected,new,carried,,,0.51,Possession of Indian coin by person who,"Possession of forged or counterfeit coin,",88,text
+IPC,246,178,rejected,new,same_row,,,0.32,Fraudulently or dishonestly,Explanation 5,85,text
+IPC,250,179,rejected,new,carried,,,0.32,"Delivery of coin, possessed with","Using as genuine, forged or counterfeit",86,text
+IPC,251,179,rejected,new,carried,,,0.2,"Delivery of Indian coin, possessed","Using as genuine, forged or counterfeit",87,text
+IPC,252,180,rejected,new,carried,,,0.5,Possession of coin by person who knew,"Possession of forged or counterfeit coin,",88,text
+IPC,253,180,rejected,new,carried,,,0.53,Possession of Indian coin by person,"Possession of forged or counterfeit coin,",89,text
+IPC,255,178,rejected,new,carried,,,0.82,Counterfeiting Government stamp,"Counterfeiting coin, government",83,text
+IPC,256,181,rejected,new,carried,,,0.81,Having possession of instrument or,Making or possessing instruments or,90,text
+IPC,257,181,rejected,new,carried,,,0.87,Making or selling instrument for,Making or possessing instruments or,91,text
+IPC,258,179,rejected,new,carried,,,0.5,Sale of counterfeit Government,"Using as genuine, forged or counterfeit",87,text
+IPC,259,180,rejected,new,carried,,,0.75,Having possession of counterfeit,"Possession of forged or counterfeit coin,",89,text
+IPC,260,179,rejected,new,carried,,,0.69,Using as genuine a Government,"Using as genuine, forged or counterfeit",87,text
+IPC,27,1,rejected,new,carried,,,0.3,"Property in possession of wife, clerk or","Short title, commencement and",46,text
+IPC,326,118,rejected,new,carried,,,0.8,Voluntarily causing grievous hurt by,Voluntarily causing hurt or grievous,69,text
+IPC,326B,124,rejected,new,carried,,,0.54,Voluntarily throwing or attempting,Voluntarily causing grievous hurt by use,71,text
+IPC,333,121,rejected,new,carried,,,0.8,Voluntarily causing grievous hurt to,Voluntarily causing hurt or grievous,69,text
+IPC,335,122,rejected,new,carried,,,0.8,Voluntarily causing grievous hurt on,Voluntarily causing hurt or grievous,70,text
+IPC,340,127,rejected,new,table,False,True,0.09,342 to,Wrongful confinement,6,ocr
+IPC,343,127,rejected,new,carried,,,1.0,Wrongful confinement for three or,Wrongful confinement,73,text
+IPC,344,127,rejected,new,carried,,,1.0,Wrongful confinement for ten or more,Wrongful confinement,74,text
+IPC,345,127,rejected,new,carried,,,1.0,Wrongful confinement of person for,Wrongful confinement,74,text
+IPC,346,127,rejected,new,carried,,,1.0,Wrongful confinement in secret,Wrongful confinement,74,text
+IPC,347,127,rejected,new,carried,,,1.0,Wrongful confinement to extort,Wrongful confinement,74,text
+IPC,348,127,rejected,new,carried,,,1.0,Wrongful confinement to extort,Wrongful confinement,75,text
+IPC,359,137,rejected,new,table,False,True,0.0,"360, 361,",Kidnapping,6,ocr
+IPC,360,137,rejected,new,carried,,,1.0,Kidnapping from India,Kidnapping,76,text
+IPC,361,137,rejected,new,carried,,,1.0,Kidnapping from lawful guardianship,Kidnapping,76,text
+IPC,376AB,65,rejected,new,carried,,,0.75,Punishment for rape on woman,Punishment for rape in certain cases,51,text
+IPC,376DA,70,rejected,new,carried,,,1.0,Punishment for gang rape on,Gang Rape,53,text
+IPC,376DB,70,rejected,new,carried,,,1.0,Punishment for gang rape on,Gang Rape,53,text
+IPC,385,308,rejected,new,carried,,,0.23,Putting person in fear of injury in,Extortion,118,text
+IPC,386,308,rejected,new,carried,,,1.0,Extortion by putting a person in fear of,Extortion,118,text
+IPC,387,308,rejected,new,carried,,,0.22,Putting person in fear of death or of,Extortion,118,text
+IPC,388,308,rejected,new,carried,,,1.0,Extortion by threat of accusation of an,Extortion,119,text
+IPC,389,308,rejected,new,carried,,,0.25,Putting person in fear of accusation of,Extortion,118,text
+IPC,396,310,rejected,new,carried,,,1.0,Dacoity with murder,Dacoity,119,text
+IPC,399,310,rejected,new,carried,,,0.29,Making preparation to commit,Dacoity,120,text
+IPC,400,310,rejected,new,carried,,,0.1,Punishment for belonging to gang of,Dacoity,120,text
+IPC,402,310,rejected,new,carried,,,0.23,Assembling for purpose of committing,Dacoity,120,text
+IPC,407,316,rejected,new,carried,,,1.0,"Criminal breach of trust by carrier,",Criminal breach of trust,123,text
+IPC,408,316,rejected,new,carried,,,1.0,Criminal breach of trust by clerk or,Criminal breach of trust,123,text
+IPC,412,317,rejected,new,carried,,,1.0,Dishonestly receiving property stolen,Stolen Property,124,text
+IPC,413,317,rejected,new,carried,,,1.0,Habitually dealing in stolen property,Stolen Property,125,text
+IPC,414,317,rejected,new,carried,,,0.5,Assisting in concealment of stolen,Stolen Property,125,text
+IPC,417,318,rejected,new,carried,,,1.0,Punishment for cheating,Cheating,127,text
+IPC,418,318,rejected,new,carried,,,1.0,Cheating with knowledge that,Cheating,127,text
+IPC,426,324,rejected,new,carried,,,1.0,Punishment for mischief,Mischief,130,text
+IPC,427,324,rejected,new,carried,,,1.0,Mischief causing damage to the,Mischief,131,text
+IPC,431,326,rejected,new,carried,,,0.71,"Mischief by injury to public road,","Mischief by injury, inundation, fire or",132,text
+IPC,432,326,rejected,new,carried,,,0.8,Mischief by causing inundation or,"Mischief by injury, inundation, fire or",132,text
+IPC,433,326,rejected,new,carried,,,0.6,"Mischief by destroying, moving or","Mischief by injury, inundation, fire or",132,text
+IPC,434,326,rejected,new,carried,,,0.5,"Mischief by destroying or moving, etc.,","Mischief by injury, inundation, fire or",133,text
+IPC,435,326,rejected,new,carried,,,0.67,Mischief by fire or explosive substance,"Mischief by injury, inundation, fire or",133,text
+IPC,436,326,rejected,new,carried,,,0.8,Mischief by fire or explosive,"Mischief by injury, inundation, fire or",133,text
+IPC,440,324,rejected,new,carried,,,1.0,Mischief committed after preparation,Mischief,131,text
+IPC,442,329,rejected,new,carried,,,0.4,House-trespass,Criminal trespass and house-,134,text
+IPC,447,329,rejected,new,carried,,,0.58,Punishment for criminal trespass,Criminal trespass and house-,134,text
+IPC,448,329,rejected,new,carried,,,0.36,Punishment for house-trespass,Criminal trespass and house-,135,text
+IPC,455,331,rejected,new,carried,,,0.74,Lurking house-trespass or house-,Punishment for house trespass or house,135,text
+IPC,456,331,rejected,new,carried,,,0.76,Punishment for lurking house-trespass,Punishment for house trespass or house,135,text
+IPC,457,331,rejected,new,carried,,,0.74,Lurking house-trespass or house-,Punishment for house trespass or house,135,text
+IPC,458,331,rejected,new,carried,,,0.74,Lurking house-trespass or house-,Punishment for house trespass or house,136,text
+IPC,459,331,rejected,new,carried,,,0.28,Grievous hurt caused whilst,Punishment for house trespass or house,136,text
+IPC,460,331,rejected,new,carried,,,0.23,All persons jointly concerned in,Punishment for house trespass or house,136,text
+IPC,489B,179,rejected,new,carried,,,1.0,"Using as genuine, forged or","Using as genuine, forged or counterfeit",87,text
+IPC,489C,180,rejected,new,carried,,,1.0,Possession of forged or counterfeit,"Possession of forged or counterfeit coin,",89,text
+IPC,489D,181,rejected,new,carried,,,1.0,Making or possessing instruments,Making or possessing instruments or,91,text
+IPC,498,76,rejected,new,carried,,,0.34,Enticing or taking away or detaining,Assault or use of criminal force to,54,text
+IPC,501,356,rejected,new,carried,,,0.26,Printing or engraving matter known to,Defamation,145,text
+IPC,502,356,rejected,new,carried,,,0.13,Sale of printed or engraved substance,Defamation,145,text
+IPC,507,351,rejected,new,carried,,,1.0,Criminal intimidation by an anonymous,Criminal intimidation,138,text
+IPC,53,1,rejected,new,carried,,,0.31,Punishments,"Short title, commencement and",46,text
+IPC,57,4,rejected,new,carried,,,0.47,Fractions of terms of punishment,Punishments,46,text
+IPC,67,6,rejected,new,carried,,,0.27,"Imprisonment for non-payment of fine,",Fractions of terms of punishment,46,text

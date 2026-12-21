@@ -1,0 +1,100 @@
+{"type": "exact", "language": "en", "question": "What is Section 303 of BNS?", "gold_ids": ["BNS-303"], "id": "q001"}
+{"type": "exact", "language": "en", "question": "Explain section 318 of the Bharatiya Nyaya Sanhita", "gold_ids": ["BNS-318"], "id": "q002"}
+{"type": "exact", "language": "en", "question": "BNS 316", "gold_ids": ["BNS-316"], "id": "q003"}
+{"type": "exact", "language": "en", "question": "What is the punishment under section 103 BNS?", "gold_ids": ["BNS-103"], "id": "q004"}
+{"type": "exact", "language": "en", "question": "Section 101 of BNS", "gold_ids": ["BNS-101"], "id": "q005"}
+{"type": "exact", "language": "en", "question": "what does BNS section 100 say", "gold_ids": ["BNS-100"], "id": "q006"}
+{"type": "exact", "language": "en", "question": "What is Section 115 of the Bharatiya Nyaya Sanhita?", "gold_ids": ["BNS-115"], "id": "q007"}
+{"type": "exact", "language": "en", "question": "BNS section 117", "gold_ids": ["BNS-117"], "id": "q008"}
+{"type": "exact", "language": "en", "question": "What is section 63 BNS?", "gold_ids": ["BNS-63"], "id": "q009"}
+{"type": "exact", "language": "en", "question": "Explain sec 64 of BNS", "gold_ids": ["BNS-64"], "id": "q010"}
+{"type": "exact", "language": "en", "question": "Section 74 of BNS", "gold_ids": ["BNS-74"], "id": "q011"}
+{"type": "exact", "language": "en", "question": "What does S. 75 BNS say?", "gold_ids": ["BNS-75"], "id": "q012"}
+{"type": "exact", "language": "en", "question": "BNS section 78", "gold_ids": ["BNS-78"], "id": "q013"}
+{"type": "exact", "language": "en", "question": "What is Section 79 of BNS?", "gold_ids": ["BNS-79"], "id": "q014"}
+{"type": "exact", "language": "en", "question": "Explain section 85 of the BNS", "gold_ids": ["BNS-85"], "id": "q015"}
+{"type": "exact", "language": "en", "question": "BNS 80", "gold_ids": ["BNS-80"], "id": "q016"}
+{"type": "exact", "language": "en", "question": "What is Section 309 of BNS?", "gold_ids": ["BNS-309"], "id": "q017"}
+{"type": "exact", "language": "en", "question": "Section 310 BNS", "gold_ids": ["BNS-310"], "id": "q018"}
+{"type": "exact", "language": "en", "question": "What is Section 308 of BNS?", "gold_ids": ["BNS-308"], "id": "q019"}
+{"type": "exact", "language": "en", "question": "BNS section 356", "gold_ids": ["BNS-356"], "id": "q020"}
+{"type": "exact", "language": "en", "question": "What is Section 173 of BNSS?", "gold_ids": ["BNSS-173"], "id": "q021"}
+{"type": "exact", "language": "en", "question": "BNSS section 35", "gold_ids": ["BNSS-35"], "id": "q022"}
+{"type": "exact", "language": "en", "question": "Explain section 482 of the Bharatiya Nagarik Suraksha Sanhita", "gold_ids": ["BNSS-482"], "id": "q023"}
+{"type": "exact", "language": "en", "question": "BNSS 480", "gold_ids": ["BNSS-480"], "id": "q024"}
+{"type": "exact", "language": "en", "question": "What does section 183 of BNSS say?", "gold_ids": ["BNSS-183"], "id": "q025"}
+{"type": "exact", "language": "en", "question": "Section 528 BNSS", "gold_ids": ["BNSS-528"], "id": "q026"}
+{"type": "exact", "language": "en", "question": "What is Section 66C of the IT Act?", "gold_ids": ["ITA-66C"], "id": "q027"}
+{"type": "exact", "language": "en", "question": "Explain section 66D of the Information Technology Act", "gold_ids": ["ITA-66D"], "id": "q028"}
+{"type": "exact", "language": "en", "question": "IT Act section 66E", "gold_ids": ["ITA-66E"], "id": "q029"}
+{"type": "exact", "language": "en", "question": "What is s. 67 of the IT Act?", "gold_ids": ["ITA-67"], "id": "q030"}
+{"type": "exact", "language": "en", "question": "Section 43 of the Information Technology Act", "gold_ids": ["ITA-43"], "id": "q031"}
+{"type": "exact", "language": "en", "question": "What is section 6 of the RTI Act?", "gold_ids": ["RTI-6"], "id": "q032"}
+{"type": "exact", "language": "en", "question": "RTI Act section 7", "gold_ids": ["RTI-7"], "id": "q033"}
+{"type": "exact", "language": "en", "question": "Explain section 8 of the Right to Information Act", "gold_ids": ["RTI-8"], "id": "q034"}
+{"type": "exact", "language": "en", "question": "What does section 19 of the RTI Act say?", "gold_ids": ["RTI-19"], "id": "q035"}
+{"type": "exact", "language": "en", "question": "What is Section 35 of the Consumer Protection Act?", "gold_ids": ["CPA-35"], "id": "q036"}
+{"type": "exact", "language": "en", "question": "Consumer Protection Act section 69", "gold_ids": ["CPA-69"], "id": "q037"}
+{"type": "exact", "language": "en", "question": "Explain section 89 of the Consumer Protection Act", "gold_ids": ["CPA-89"], "id": "q038"}
+{"type": "exact", "language": "en", "question": "What is section 11 of the Model Tenancy Act?", "gold_ids": ["MTA-11"], "id": "q039"}
+{"type": "exact", "language": "en", "question": "Model Tenancy Act section 21", "gold_ids": ["MTA-21"], "id": "q040"}
+{"type": "mapping", "language": "en", "question": "What is the BNS equivalent of IPC 420?", "gold_ids": ["BNS-318"], "id": "q041"}
+{"type": "mapping", "language": "hinglish", "question": "IPC 302 ab kaunsa section hai?", "gold_ids": ["BNS-103"], "id": "q042"}
+{"type": "mapping", "language": "en", "question": "Which BNS section replaced section 379 IPC", "gold_ids": ["BNS-303"], "id": "q043"}
+{"type": "mapping", "language": "en", "question": "What is IPC 406 called now?", "gold_ids": ["BNS-316"], "id": "q044"}
+{"type": "mapping", "language": "en", "question": "Section 498A IPC is now which section?", "gold_ids": ["BNS-85"], "id": "q045"}
+{"type": "mapping", "language": "hinglish", "question": "IPC 376 ka naya section kya hai?", "gold_ids": ["BNS-64"], "id": "q046"}
+{"type": "mapping", "language": "en", "question": "What is the new section for IPC 354D?", "gold_ids": ["BNS-78"], "id": "q047"}
+{"type": "mapping", "language": "en", "question": "IPC 506 in BNS?", "gold_ids": ["BNS-351"], "id": "q048"}
+{"type": "mapping", "language": "en", "question": "Which section of BNS corresponds to IPC 307?", "gold_ids": ["BNS-109"], "id": "q049"}
+{"type": "mapping", "language": "hinglish", "question": "IPC 304B ab BNS mein kaunsa hai?", "gold_ids": ["BNS-80"], "id": "q050"}
+{"type": "mapping", "language": "en", "question": "What is the BNS equivalent of IPC 392?", "gold_ids": ["BNS-309"], "id": "q051"}
+{"type": "mapping", "language": "en", "question": "IPC 499 corresponds to which BNS section?", "gold_ids": ["BNS-356"], "id": "q052"}
+{"type": "mapping", "language": "en", "question": "New section for IPC 323?", "gold_ids": ["BNS-115"], "id": "q053"}
+{"type": "mapping", "language": "en", "question": "IPC 509 in BNS is which section?", "gold_ids": ["BNS-79"], "id": "q054"}
+{"type": "mapping", "language": "en", "question": "What replaced IPC 304A?", "gold_ids": ["BNS-106"], "id": "q055"}
+{"type": "mapping", "language": "en", "question": "What is the BNSS equivalent of CrPC 438?", "gold_ids": ["BNSS-482"], "id": "q056"}
+{"type": "mapping", "language": "hinglish", "question": "CrPC 154 ab kaunsa section hai?", "gold_ids": ["BNSS-173"], "id": "q057"}
+{"type": "mapping", "language": "en", "question": "Which BNSS section replaced CrPC 41?", "gold_ids": ["BNSS-35"], "id": "q058"}
+{"type": "mapping", "language": "en", "question": "CrPC 125 is now which section of BNSS?", "gold_ids": ["BNSS-144"], "id": "q059"}
+{"type": "mapping", "language": "en", "question": "What is CrPC 482 called in BNSS?", "gold_ids": ["BNSS-528"], "id": "q060"}
+{"type": "situational", "language": "en", "question": "someone cheated me online and took my money", "gold_ids": ["BNS-318", "ITA-66D", "BNS-319"], "id": "q061"}
+{"type": "situational", "language": "en", "question": "a stranger is using my password and identity to take loans in my name", "gold_ids": ["ITA-66C"], "id": "q062"}
+{"type": "situational", "language": "en", "question": "a man keeps following me and messaging me even after I told him to stop", "gold_ids": ["BNS-78"], "id": "q063"}
+{"type": "situational", "language": "en", "question": "someone took my private photos without my knowledge and posted them online", "gold_ids": ["BNS-77", "ITA-66E"], "id": "q064"}
+{"type": "situational", "language": "en", "question": "a man on a bike pulled my phone out of my hand and rode away", "gold_ids": ["BNS-304"], "id": "q065"}
+{"type": "situational", "language": "en", "question": "someone broke into my house at night and stole jewellery", "gold_ids": ["BNS-305", "BNS-331", "BNS-303"], "id": "q066"}
+{"type": "situational", "language": "en", "question": "my employee kept the money I had trusted him with", "gold_ids": ["BNS-316", "BNS-306"], "id": "q067"}
+{"type": "situational", "language": "en", "question": "my landlord is not returning my security deposit", "gold_ids": ["MTA-11", "MTA-24"], "id": "q068"}
+{"type": "situational", "language": "en", "question": "landlord is trying to throw me out in the middle of my agreement", "gold_ids": ["MTA-21"], "id": "q069"}
+{"type": "situational", "language": "en", "question": "my landlord cut off the water and electricity to force me out", "gold_ids": ["MTA-20"], "id": "q070"}
+{"type": "situational", "language": "en", "question": "my landlord walks into my flat whenever he wants without telling me", "gold_ids": ["MTA-17"], "id": "q071"}
+{"type": "situational", "language": "en", "question": "landlord refuses to take my rent, what do I do", "gold_ids": ["MTA-14"], "id": "q072"}
+{"type": "situational", "language": "en", "question": "who pays for repairs in a rented house, tenant or landlord", "gold_ids": ["MTA-15"], "id": "q073"}
+{"type": "situational", "language": "en", "question": "how many months of rent can a landlord ask as advance deposit", "gold_ids": ["MTA-11"], "id": "q074"}
+{"type": "situational", "language": "en", "question": "the shop sold me a defective phone and refuses to refund", "gold_ids": ["CPA-39", "CPA-35", "CPA-34"], "id": "q075"}
+{"type": "situational", "language": "en", "question": "a company is showing a misleading advertisement to sell its product", "gold_ids": ["CPA-89", "CPA-21"], "id": "q076"}
+{"type": "situational", "language": "en", "question": "how do I file a complaint against a seller in consumer court", "gold_ids": ["CPA-35", "CPA-34"], "id": "q077"}
+{"type": "situational", "language": "en", "question": "how long do I have to file a consumer complaint", "gold_ids": ["CPA-69"], "id": "q078"}
+{"type": "situational", "language": "en", "question": "how do I ask a government office for information", "gold_ids": ["RTI-6"], "id": "q079"}
+{"type": "situational", "language": "en", "question": "how many days does a government office have to reply to my RTI application", "gold_ids": ["RTI-7"], "id": "q080"}
+{"type": "situational", "language": "en", "question": "the government office refused to give me information, can I appeal", "gold_ids": ["RTI-19"], "id": "q081"}
+{"type": "situational", "language": "en", "question": "the information officer ignored my RTI request, is there any penalty", "gold_ids": ["RTI-20"], "id": "q082"}
+{"type": "situational", "language": "en", "question": "which information is exempt from disclosure under RTI", "gold_ids": ["RTI-8"], "id": "q083"}
+{"type": "situational", "language": "en", "question": "someone is threatening to kill me over the phone", "gold_ids": ["BNS-351"], "id": "q084"}
+{"type": "situational", "language": "en", "question": "someone is spreading false stories about me to damage my reputation", "gold_ids": ["BNS-356"], "id": "q085"}
+{"type": "situational", "language": "en", "question": "a colleague keeps making sexual remarks at me at work", "gold_ids": ["BNS-75"], "id": "q086"}
+{"type": "situational", "language": "en", "question": "a man robbed me at knife point and took my wallet", "gold_ids": ["BNS-309"], "id": "q087"}
+{"type": "situational", "language": "en", "question": "a driver was driving rashly and caused a death", "gold_ids": ["BNS-106"], "id": "q088"}
+{"type": "situational", "language": "en", "question": "police are refusing to register my complaint", "gold_ids": ["BNSS-173"], "id": "q089"}
+{"type": "situational", "language": "en", "question": "how can I get bail when the offence is non-bailable", "gold_ids": ["BNSS-480"], "id": "q090"}
+{"type": "situational", "language": "en", "question": "when can the police arrest a person without a warrant", "gold_ids": ["BNSS-35"], "id": "q091"}
+{"type": "situational", "language": "en", "question": "wife wants monthly maintenance from her husband", "gold_ids": ["BNSS-144"], "id": "q092"}
+{"type": "situational", "language": "hinglish", "question": "mera landlord deposit wapas nahi de raha", "gold_ids": ["MTA-11", "MTA-24"], "id": "q093"}
+{"type": "situational", "language": "hinglish", "question": "kisi ne online mujhse paise thag liye", "gold_ids": ["BNS-318", "ITA-66D", "BNS-319"], "id": "q094"}
+{"type": "situational", "language": "hinglish", "question": "ek ladka mera peecha karta hai aur baar baar message karta hai", "gold_ids": ["BNS-78"], "id": "q095"}
+{"type": "situational", "language": "hinglish", "question": "bike wale ne mera phone chheen liya", "gold_ids": ["BNS-304"], "id": "q096"}
+{"type": "situational", "language": "hinglish", "question": "sarkari office RTI ka jawab nahi de raha, kya karun", "gold_ids": ["RTI-19", "RTI-20"], "id": "q097"}
+{"type": "situational", "language": "hinglish", "question": "kisi ne phone par mujhe jaan se maarne ki dhamki di", "gold_ids": ["BNS-351"], "id": "q098"}
+{"type": "situational", "language": "hinglish", "question": "police meri FIR likh nahi rahi", "gold_ids": ["BNSS-173"], "id": "q099"}
+{"type": "situational", "language": "hinglish", "question": "sasural wale dahej ke liye meri behen ko pareshan kar rahe hain", "gold_ids": ["BNS-85", "BNS-80"], "id": "q100"}

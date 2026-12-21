@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.ruff_cache
+
+# data: PDFs and caches are big or rebuildable
+data/raw/*.pdf
+data/cache
+data/processed/cache/
+data/processed/feedback.jsonl
+eval/results/

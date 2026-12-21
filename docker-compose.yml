@@ -1,0 +1,35 @@
+# docker compose up --build        -> API on http://localhost:8000/docs
+#
+# The vector database is Pinecone (a managed cloud service), so there is no database container here:
+# the "vector DB" part of the stack is the Pinecone index named in .env.
+# With VECTOR_BACKEND=local the vectors live in ./data/cache/embeddings.npz instead (no Pinecone account needed).
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes:
+      - hf_cache:/models                      # keep downloaded models between restarts
+      - ./data/processed:/srv/data/processed  # sections.jsonl + feedback backup live on your disk
+      - ./data/raw:/srv/data/raw              # uploaded Act PDFs (read-only root filesystem)
+      - ./data/cache:/srv/data/cache          # LLM / response / semantic caches + local embeddings survive restarts
+    restart: unless-stopped
+    read_only: true                           # root filesystem is read-only; writable data/model volumes below
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    pids_limit: 256
+
+  ui:                                         # optional: docker compose --profile ui up
+    profiles: ["ui"]
+    image: python:3.11-slim
+    working_dir: /app
+    volumes: ["./ui:/app"]
+    environment: [API_URL=http://api:8000]
+    command: sh -c "pip install -q streamlit httpx && streamlit run streamlit_app.py --server.port 8501 --server.address 0.0.0.0"
+    ports: ["8501:8501"]
+    depends_on: [api]
+
+volumes:
+  hf_cache:

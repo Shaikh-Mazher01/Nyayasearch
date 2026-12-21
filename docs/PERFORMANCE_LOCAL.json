@@ -1,0 +1,63 @@
+{
+ "env": {
+  "python": "3.10.6",
+  "machine": "AMD64",
+  "cpu_count": 8
+ },
+ "cold": {
+  "docstore_load": {
+   "n": 1,
+   "median_ms": 23.733,
+   "p95_ms": 23.733
+  },
+  "bm25_build": {
+   "n": 1,
+   "median_ms": 233.847,
+   "p95_ms": 233.847
+  },
+  "statute_store_load": {
+   "n": 1,
+   "median_ms": 110.772,
+   "p95_ms": 110.772
+  },
+  "crosswalk_load": {
+   "n": 1,
+   "median_ms": 9.078,
+   "p95_ms": 9.078
+  }
+ },
+ "warm": {
+  "bm25_search_top10_per_5_queries": {
+   "n": 40,
+   "median_ms": 6.942,
+   "p95_ms": 16.797
+  },
+  "rule_route": {
+   "n": 200,
+   "median_ms": 0.015,
+   "p95_ms": 0.028
+  },
+  "parse_subsections_bns318": {
+   "n": 200,
+   "median_ms": 0.538,
+   "p95_ms": 0.572
+  },
+  "crosswalk_lookup": {
+   "n": 500,
+   "median_ms": 0.262,
+   "p95_ms": 0.308
+  },
+  "compare_texts_bns318_vs_self": {
+   "n": 50,
+   "median_ms": 8.492,
+   "p95_ms": 9.813
+  }
+ },
+ "not_measured": [
+  "Groq LLM latency",
+  "Pinecone / local dense retrieval",
+  "cross-encoder rerank",
+  "end-to-end /ask p50/p95",
+  "concurrency under load"
+ ]
+}

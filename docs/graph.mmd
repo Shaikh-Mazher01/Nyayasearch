@@ -1,0 +1,45 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	guard_input(guard_input)
+	understand_language(understand_language)
+	normalise(normalise)
+	router(router)
+	lookup(lookup)
+	mapping(mapping)
+	enhance(enhance)
+	retrieve(retrieve)
+	rerank(rerank)
+	corrective(corrective)
+	generate(generate)
+	guard_output(guard_output)
+	refuse(refuse)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> guard_input;
+	corrective --> retrieve;
+	enhance --> retrieve;
+	generate --> guard_output;
+	guard_input -.-> refuse;
+	guard_input -.-> understand_language;
+	lookup -.-> enhance;
+	lookup -.-> generate;
+	mapping -.-> enhance;
+	mapping -.-> generate;
+	normalise --> router;
+	rerank -.-> corrective;
+	rerank -.-> generate;
+	retrieve --> rerank;
+	router -.-> enhance;
+	router -.-> lookup;
+	router -.-> mapping;
+	router -.-> refuse;
+	understand_language --> normalise;
+	guard_output --> __end__;
+	refuse --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

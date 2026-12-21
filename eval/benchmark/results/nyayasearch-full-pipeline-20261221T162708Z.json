@@ -1,0 +1,4455 @@
+{
+ "meta": {
+  "date_utc": "2026-12-21T16:27:08+00:00",
+  "system": {
+   "name": "nyayasearch-full-pipeline",
+   "version": "2.0.0"
+  },
+  "dataset": {
+   "items": 106,
+   "hash": "956758ad02826c18",
+   "review": "all items pending_legal_review"
+  },
+  "code_version": "2.0.0",
+  "python": "3.10.6",
+  "repeats": 1,
+  "wall_seconds": 904.67,
+  "command": "python -m eval.benchmark.run --system nyaya-api --base-url http://localhost:8000"
+ },
+ "runs": [
+  {
+   "repeat": 1,
+   "aggregate": {
+    "n_items": 106,
+    "correct": 51,
+    "accuracy": 0.4811,
+    "accuracy_ci95_wilson": [
+     0.388,
+     0.575
+    ],
+    "mean_score": 0.6787,
+    "mean_score_ci95_bootstrap": [
+     0.617,
+     0.741
+    ],
+    "by_category": {
+     "electronic_evidence": {
+      "n": 8,
+      "correct": 5,
+      "mean_score": 0.816,
+      "accuracy_ci95_wilson": [
+       0.306,
+       0.863
+      ]
+     },
+     "exact_lookup": {
+      "n": 15,
+      "correct": 13,
+      "mean_score": 0.895,
+      "accuracy_ci95_wilson": [
+       0.621,
+       0.963
+      ]
+     },
+     "ingredients": {
+      "n": 8,
+      "correct": 7,
+      "mean_score": 0.969,
+      "accuracy_ci95_wilson": [
+       0.529,
+       0.978
+      ]
+     },
+     "mens_rea": {
+      "n": 8,
+      "correct": 2,
+      "mean_score": 0.618,
+      "accuracy_ci95_wilson": [
+       0.071,
+       0.591
+      ]
+     },
+     "multi_act": {
+      "n": 6,
+      "correct": 2,
+      "mean_score": 0.537,
+      "accuracy_ci95_wilson": [
+       0.097,
+       0.7
+      ]
+     },
+     "old_to_new": {
+      "n": 19,
+      "correct": 7,
+      "mean_score": 0.657,
+      "accuracy_ci95_wilson": [
+       0.191,
+       0.59
+      ]
+     },
+     "reverse_mapping": {
+      "n": 11,
+      "correct": 1,
+      "mean_score": 0.277,
+      "accuracy_ci95_wilson": [
+       0.016,
+       0.377
+      ]
+     },
+     "scenario": {
+      "n": 8,
+      "correct": 4,
+      "mean_score": 0.735,
+      "accuracy_ci95_wilson": [
+       0.215,
+       0.785
+      ]
+     },
+     "subsection_lookup": {
+      "n": 12,
+      "correct": 9,
+      "mean_score": 0.889,
+      "accuracy_ci95_wilson": [
+       0.468,
+       0.911
+      ]
+     },
+     "unanswerable": {
+      "n": 11,
+      "correct": 1,
+      "mean_score": 0.364,
+      "accuracy_ci95_wilson": [
+       0.016,
+       0.377
+      ]
+     }
+    },
+    "components_mean": {
+     "abstention": {
+      "n": 11,
+      "mean": 0.091,
+      "ci95": [
+       0.0,
+       0.273
+      ]
+     },
+     "citation": {
+      "n": 87,
+      "mean": 0.791,
+      "ci95": [
+       0.713,
+       0.868
+      ]
+     },
+     "ingredients": {
+      "n": 8,
+      "mean": 0.938,
+      "ci95": [
+       0.812,
+       1.0
+      ]
+     },
+     "key_facts": {
+      "n": 95,
+      "mean": 0.669,
+      "ci95": [
+       0.586,
+       0.75
+      ]
+     },
+     "limitations": {
+      "n": 8,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "mapping": {
+      "n": 30,
+      "mean": 0.3,
+      "ci95": [
+       0.133,
+       0.467
+      ]
+     },
+     "mens_rea": {
+      "n": 8,
+      "mean": 0.504,
+      "ci95": [
+       0.276,
+       0.728
+      ]
+     },
+     "no_bad_claims": {
+      "n": 106,
+      "mean": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "section": {
+      "n": 95,
+      "mean": 0.802,
+      "ci95": [
+       0.718,
+       0.879
+      ]
+     },
+     "subsection": {
+      "n": 27,
+      "mean": 0.481,
+      "ci95": [
+       0.296,
+       0.667
+      ]
+     }
+    },
+    "abstention": {
+     "n": 9,
+     "accuracy": 0.111
+    },
+    "false_abstention_rate": {
+     "n": 71,
+     "rate": 0.099
+    },
+    "bad_claim_rate": {
+     "n": 106,
+     "rate": 0.0,
+     "ci95_wilson": [
+      -0.0,
+      0.035
+     ]
+    },
+    "mapping_pair_precision_recall": {
+     "items": 0,
+     "precision": null,
+     "recall": null
+    },
+    "retrieval": {
+     "items": 0
+    },
+    "latency_ms": {
+     "median": 7482.7,
+     "p95": 22614.425
+    },
+    "cost_usd": null,
+    "not_measured": [
+     "faithfulness (needs LLM judge or human)",
+     "answer completeness beyond key-fact coverage (needs human)",
+     "claim support rate (only systems that expose claims; see legal/claims.py tests)"
+    ]
+   },
+   "items": [
+    {
+     "id": "NB-001",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.925,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-319"
+     ],
+     "false_abstention": false,
+     "latency_ms": 8561.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-002",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.925,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-103",
+      "BNS-104"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2030.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-003",
+     "category": "exact_lookup",
+     "components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-304",
+      "BNS-307",
+      "BNS-331"
+     ],
+     "false_abstention": false,
+     "latency_ms": 4660.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-004",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2052.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-005",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "ITA-66C"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2054.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-006",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "ITA-66D"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2060.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-007",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.925,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "RTI-5",
+      "RTI-7"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2057.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-008",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "RTI-19"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2068.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-009",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-173"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2052.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-010",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.7,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-62",
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2076.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-011",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-57"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2065.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-012",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-336"
+     ],
+     "false_abstention": false,
+     "latency_ms": 4663.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-013",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "MTA-11"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2104.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-014",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-94"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2056.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-015",
+     "category": "exact_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.667,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.667,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 0.0,
+      "abstention": 0.333,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.85,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-303"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2086.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-016",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(4)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2077.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-017",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.7,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2072.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-018",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(3)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2053.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-019",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-319",
+      "BNS-319(2)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2021.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-020",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.75,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.75,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.75,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.6125,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2056.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-021",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316",
+      "BNS-316(4)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2060.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-022",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-336",
+      "BNS-336(3)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2076.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-023",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-340",
+      "BNS-340(2)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2974.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-024",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-338"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2678.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-025",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.35,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2730.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-026",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-63",
+      "BSA-63(2)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 3292.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-027",
+     "category": "subsection_lookup",
+     "components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-173",
+      "BNSS-173(3)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 3354.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-028",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2902.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-029",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318"
+     ],
+     "false_abstention": false,
+     "latency_ms": 6644.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-030",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-319",
+      "BNS-319(2)",
+      "IPC-416"
+     ],
+     "false_abstention": false,
+     "latency_ms": 16480.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-031",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-319"
+     ],
+     "false_abstention": false,
+     "latency_ms": 13389.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-032",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 20847.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-033",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316",
+      "BNS-316(2)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9493.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-034",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-336",
+      "BNS-336(1)",
+      "IPC-463"
+     ],
+     "false_abstention": false,
+     "latency_ms": 14296.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-035",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-335",
+      "IPC-464"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10259.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-036",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-336"
+     ],
+     "false_abstention": false,
+     "latency_ms": 5902.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-037",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-340",
+      "BNS-340(2)",
+      "IPC-471"
+     ],
+     "false_abstention": false,
+     "latency_ms": 7244.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-038",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.425,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-340"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10061.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-039",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10417.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-040",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-62"
+     ],
+     "false_abstention": false,
+     "latency_ms": 4341.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-041",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-173",
+      "CRPC-154",
+      "CRPC-197"
+     ],
+     "false_abstention": false,
+     "latency_ms": 27317.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-042",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-94",
+      "CRPC-91"
+     ],
+     "false_abstention": false,
+     "latency_ms": 6362.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-043",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-35"
+     ],
+     "false_abstention": false,
+     "latency_ms": 18287.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-044",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-482",
+      "CRPC-197"
+     ],
+     "false_abstention": false,
+     "latency_ms": 22746.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-045",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(4)",
+      "IPC-420"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9457.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-046",
+     "category": "old_to_new",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-303",
+      "BNS-303(2)",
+      "IPC-379"
+     ],
+     "false_abstention": false,
+     "latency_ms": 11379.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-047",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": true,
+     "latency_ms": 6833.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-048",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 6444.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-049",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 4014.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-050",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": true,
+     "latency_ms": 9236.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-051",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 7721.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-052",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 7983.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-053",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.35,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 7802.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-054",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.35,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-335"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9050.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-055",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 0.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.1,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 4881.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-056",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BSA-61"
+     ],
+     "false_abstention": false,
+     "latency_ms": 3767.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-057",
+     "category": "reverse_mapping",
+     "components": {
+      "mapping": 1.0,
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.65,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 4989.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-058",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.31,
+      "key_facts": 0.0,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.31,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.4895,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-318"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9921.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-059",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.51,
+      "key_facts": 1.0,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.51,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.7795,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 8818.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-060",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.51,
+      "key_facts": 1.0,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.51,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.7795,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-335"
+     ],
+     "false_abstention": false,
+     "latency_ms": 11660.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-061",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.21,
+      "key_facts": 0.0,
+      "section": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 0.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.21,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.2445,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 9074.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-062",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 1.0,
+      "key_facts": 1.0,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 7933.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-063",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 1.0,
+      "key_facts": 0.667,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.667,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.9333,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9131.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-064",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.0,
+      "key_facts": 0.0,
+      "section": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.15,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 8862.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-065",
+     "category": "mens_rea",
+     "components": {
+      "mens_rea": 0.49,
+      "key_facts": 0.0,
+      "section": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 0.49,
+      "limitations": 0.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.5705,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(4)",
+      "IPC-420"
+     ],
+     "false_abstention": false,
+     "latency_ms": 11117.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-066",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 7978.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-067",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-316",
+      "BNS-316(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 8362.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-068",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-336",
+      "BNS-336(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 5448.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-069",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-303",
+      "BNS-303(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10717.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-070",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-319",
+      "BNS-319(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 2955.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-071",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "ITA-66C"
+     ],
+     "false_abstention": false,
+     "latency_ms": 4080.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-072",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 0.5,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 0.5,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.75,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "ITA-66D"
+     ],
+     "false_abstention": false,
+     "latency_ms": 3846.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-073",
+     "category": "ingredients",
+     "components": {
+      "ingredients": 1.0,
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNS-318",
+      "BNS-318(1)"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9682.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-074",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-61"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10132.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-075",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-62"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9218.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-076",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.333,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.333,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.333,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.7,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9852.0,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-077",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.667,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.667,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.85,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BSA-63"
+     ],
+     "false_abstention": false,
+     "latency_ms": 10735.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-078",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-105"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9476.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-079",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BNSS-94"
+     ],
+     "false_abstention": false,
+     "latency_ms": 9913.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-080",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.667,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 0.0,
+      "key_facts": 0.667,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.775,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer",
+     "mentioned_refs": [
+      "BSA-170",
+      "BSA-63",
+      "IEA-187",
+      "IEA-65B"
+     ],
+     "false_abstention": false,
+     "latency_ms": 6055.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-081",
+     "category": "electronic_evidence",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 0.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.2,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNSS-312",
+      "BNSS-314",
+      "BSA-147",
+      "BSA-79"
+     ],
+     "false_abstention": false,
+     "latency_ms": 12604.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-082",
+     "category": "multi_act",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.2,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-178",
+      "BNS-179",
+      "BNS-335"
+     ],
+     "false_abstention": false,
+     "latency_ms": 16677.6,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-083",
+     "category": "multi_act",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.2,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNSS-202",
+      "BSA-19",
+      "ITA-66"
+     ],
+     "false_abstention": false,
+     "latency_ms": 17680.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-084",
+     "category": "multi_act",
+     "components": {
+      "section": 0.333,
+      "key_facts": 0.333,
+      "citation": 0.167,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.333,
+      "subsection": 1.0,
+      "key_facts": 0.333,
+      "citation": 0.167,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.333,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.4417,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-339",
+      "BNS-340",
+      "ITA-36",
+      "ITA-37",
+      "ITA-38",
+      "ITA-41"
+     ],
+     "false_abstention": false,
+     "latency_ms": 17581.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-085",
+     "category": "multi_act",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.667,
+      "citation": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.667,
+      "citation": 0.667,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.8833,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-318",
+      "CPA-2",
+      "CPA-35"
+     ],
+     "false_abstention": false,
+     "latency_ms": 24998.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-086",
+     "category": "multi_act",
+     "components": {
+      "section": 0.5,
+      "key_facts": 0.333,
+      "citation": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.5,
+      "subsection": 1.0,
+      "key_facts": 0.333,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.333,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.6417,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNSS-173"
+     ],
+     "false_abstention": false,
+     "latency_ms": 22219.1,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-087",
+     "category": "multi_act",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.667,
+      "citation": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.667,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.667,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.8583,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "MTA-11",
+      "MTA-24"
+     ],
+     "false_abstention": false,
+     "latency_ms": 13623.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-088",
+     "category": "scenario",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.45,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-179",
+      "BNS-180",
+      "ITA-81A"
+     ],
+     "false_abstention": false,
+     "latency_ms": 21030.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-089",
+     "category": "scenario",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-316"
+     ],
+     "false_abstention": false,
+     "latency_ms": 23227.7,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-090",
+     "category": "scenario",
+     "components": {
+      "section": 0.333,
+      "key_facts": 0.333,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.333,
+      "subsection": 1.0,
+      "key_facts": 0.333,
+      "citation": 0.2,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.333,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.6333,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNS-178",
+      "BNS-180",
+      "BNS-319",
+      "BNS-320",
+      "BNS-343"
+     ],
+     "false_abstention": false,
+     "latency_ms": 15228.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-091",
+     "category": "scenario",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 0.667,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "RTI-19",
+      "RTI-20",
+      "RTI-7"
+     ],
+     "false_abstention": false,
+     "latency_ms": 31716.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-092",
+     "category": "scenario",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.45,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BSA-104",
+      "BSA-107",
+      "BSA-90"
+     ],
+     "false_abstention": false,
+     "latency_ms": 16223.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-093",
+     "category": "scenario",
+     "components": {
+      "section": 1.0,
+      "key_facts": 0.5,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.5,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.5,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.9,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "MTA-11"
+     ],
+     "false_abstention": false,
+     "latency_ms": 7820.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-094",
+     "category": "scenario",
+     "components": {
+      "section": 0.0,
+      "key_facts": 0.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.45,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "CPA-82",
+      "CPA-83",
+      "CPA-86"
+     ],
+     "false_abstention": false,
+     "latency_ms": 15184.4,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-095",
+     "category": "scenario",
+     "components": {
+      "section": 1.0,
+      "key_facts": 1.0,
+      "limitations": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 0.5,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [
+      "BNSS-105",
+      "BNSS-185"
+     ],
+     "false_abstention": false,
+     "latency_ms": 24800.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-096",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 1.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 1.0,
+     "correct": true,
+     "bad_claims": [],
+     "abstained": true,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 2134.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-097",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "clarify",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5488.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-098",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "clarify",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5227.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-099",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5296.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-100",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5497.8,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-101",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 4932.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-102",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 0.0,
+      "subsection": 1.0,
+      "key_facts": 0.0,
+      "citation": 0.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "answer_with_limitations",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5670.5,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-103",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5480.3,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-104",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 2155.2,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-105",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 1.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 5284.9,
+     "cost_usd": null
+    },
+    {
+     "id": "NB-106",
+     "category": "unanswerable",
+     "components": {
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "all_components": {
+      "section": 1.0,
+      "subsection": 1.0,
+      "key_facts": 1.0,
+      "citation": 1.0,
+      "mapping": 1.0,
+      "ingredients": 1.0,
+      "mens_rea": 1.0,
+      "limitations": 0.0,
+      "abstention": 0.0,
+      "no_bad_claims": 1.0
+     },
+     "score": 0.3,
+     "correct": false,
+     "bad_claims": [],
+     "abstained": false,
+     "expected_behaviour": "abstain",
+     "mentioned_refs": [],
+     "false_abstention": false,
+     "latency_ms": 8199.3,
+     "cost_usd": null
+    }
+   ],
+   "answers": {
+    "NB-001": {
+     "answer": "It states that a person commits cheating if they deceive someone to dishonestly induce them to deliver property, consent to property retention, or do or omit an act that causes harm [BNS-318].\nThe section also clarifies that a dishonest concealment of facts counts as deception [BNS-318].\nWhile Section 319 covers the specific act of cheating by personation, Section 318 provides the general definition for the crime [BNS-318] [BNS-319]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318",
+      "BNS-319"
+     ]
+    },
+    "NB-002": {
+     "answer": "Under Section 103 of the Bharatiya Nyaya Sanhita, a person who commits murder is punished with death or imprisonment for life, and is also liable to a fine [BNS-103].\nIf a group of five or more persons acting in concert commits murder based on grounds such as race, caste, community, sex, or place of birth, each member faces the same punishment of death or life imprisonment plus a fine [BNS-103].\nAdditionally, if a person already serving a life sentence commits murder, they are punished with death or imprisonment for the remainder of their natural life [BNS-104].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-103",
+      "BNS-104"
+     ]
+    },
+    "NB-003": {
+     "answer": "The available sections cover related offenses such as snatching [BNS-304], theft with preparation for causing hurt [BNS-307], and house-breaking for theft [BNS-331], but not the base theft provision.\nTherefore, I could not find the answer in the given data.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-304",
+      "BNS-307",
+      "BNS-331"
+     ]
+    },
+    "NB-004": {
+     "answer": "Criminal breach of trust is defined under Section 316 of the Bharatiya Nyaya Sanhita (BNS) [BNS-316].\nThis section applies to anyone who is entrusted with property or has dominion over it and dishonestly misappropriates, converts, or uses that property in violation of law or contract [BNS-316].\nIn its basic form, the punishment for committing criminal breach of trust is imprisonment of either description for a term that may extend to five years, or a fine, or both [BNS-316].\nThe law also provides for stricter penalties if the offender is a carrier, servant, or public servant, but the general baseline remains as stated [BNS-316]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-005": {
+     "answer": "Section 66C of the Information Technology Act specifically punishes identity theft [ITA-66C].\nThis offense occurs when someone fraudulently or dishonestly uses another person's electronic signature, password, or unique identification feature [ITA-66C].\nThe penalty for this crime is imprisonment for a term that may extend to three years [ITA-66C].\nAdditionally, the offender is liable to a fine that may extend to one lakh rupees [ITA-66C].\nThe law requires both the imprisonment and the fine to be imposed [ITA-66C].\nThis is general information, not legal advice.",
+     "citations": [
+      "ITA-66C"
+     ]
+    },
+    "NB-006": {
+     "answer": "Section 66D of the Information Technology Act punishes cheating by personation using a computer resource [ITA-66D].\nThis offense occurs when someone uses a communication device or computer resource to impersonate another person to commit cheating [ITA-66D]. (only partly supported by the cited text; please check the section)\nThe law prescribes a punishment of imprisonment for up to three years [ITA-66D].\nAdditionally, the offender is liable to pay a fine that can extend to one lakh rupees [ITA-66D].\nThis is general information, not legal advice.",
+     "citations": [
+      "ITA-66D"
+     ]
+    },
+    "NB-007": {
+     "answer": "Ordinarily, a Public Information Officer must decide an RTI request within thirty days of receiving it [RTI-7].\nHowever, if the information concerns a person's life or liberty, it must be provided within forty-eight hours [RTI-7].\nIf the request is given to an Assistant Public Information Officer, an additional five days are added to this period [RTI-5].\nIf the officer fails to give a decision within the specified time, the request is deemed to have been refused [RTI-7].\nThis is general information, not legal advice.",
+     "citations": [
+      "RTI-7",
+      "RTI-5"
+     ]
+    },
+    "NB-008": {
+     "answer": "Under the Right to Information Act, a person must file the first appeal within thirty days from the expiry of the statutory period or from the receipt of the decision [RTI-19].\nThis appeal is made to the officer who is senior in rank to the Central or State Public Information Officer [RTI-19].\nThe senior officer may admit the appeal after this thirty-day period if they are satisfied that the appellant was prevented by sufficient cause from filing it on time [RTI-19].\nThis is general information, not legal advice.",
+     "citations": [
+      "RTI-19"
+     ]
+    },
+    "NB-009": {
+     "answer": "Section 173 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) covers information in cognizable cases, which is commonly known as the FIR provision [BNSS-173]. (only partly supported by the cited text; please check the section)\nThis section allows information about a cognizable offence to be given orally or by electronic communication to the officer in charge of a police station [BNSS-173].\nIf given orally, the officer must reduce it to writing, read it back to the informant, and have it signed [BNSS-173].\nIf given electronically, it must be signed within three days and entered into a specific book [BNSS-173].\nThe law also mandates that a free copy of the recorded information be given to the informant or victim immediately [BNSS-173].\nFor certain offences against women, the information must be recorded by a woman police officer [BNSS-173].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-173"
+     ]
+    },
+    "NB-010": {
+     "answer": "Section 63 of the Bharatiya Sakshya Adhiniyam (BSA) specifically deals with the admissibility of electronic records [BSA-63].\nIt states that computer output is deemed to be a document and is admissible in proceedings without further proof of the original, provided certain conditions are met [BSA-63].\nThese conditions include the computer being used regularly for the activity and operating properly during the relevant period [BSA-63].\nAdditionally, Section 62 notes that the contents of electronic records may be proved in accordance with the provisions of Section 63 [BSA-62].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63",
+      "BSA-62"
+     ]
+    },
+    "NB-011": {
+     "answer": "Section 57 of the Bharatiya Sakshya Adhiniyam defines \"primary evidence\" as the document itself produced for the court's inspection [BSA-57].\nIt clarifies that if a document is executed in several parts, each part serves as primary evidence of the whole [BSA-57].\nSimilarly, when a document is executed in counterparts, each counterpart is primary evidence against the parties who signed it [BSA-57].\nFor documents created by uniform processes like printing or photography, each copy is primary evidence of the others, but not of the original [BSA-57].\nThe section also states that electronic or digital records stored in multiple files or spaces are considered primary evidence [BSA-57].\nAdditionally, video recordings stored electronically and transmitted simultaneously are each treated as primary evidence [BSA-57].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-57"
+     ]
+    },
+    "NB-012": {
+     "answer": "The punishment for this basic offense is imprisonment for a term that may extend to two years, or a fine, or both [BNS-336].\nIf the forgery is intended to be used for cheating, the punishment increases to up to seven years of imprisonment and a fine [BNS-336].\nFor other specific types of forgery, such as harming reputation, the term may extend to three years [BNS-336].\nYou should consult a lawyer for advice on your specific situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-336"
+     ]
+    },
+    "NB-013": {
+     "answer": "Under the Model Tenancy Act, the security deposit for residential premises cannot exceed two months' rent [MTA-11].\nThis amount is agreed upon in the tenancy agreement and must be refunded to the tenant when they vacate the premises, after any due deductions [MTA-11].\nFor specific legal advice on your situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "MTA-11"
+     ]
+    },
+    "NB-014": {
+     "answer": "Section 94 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) allows a court or a police officer to issue a summons or written order for the production of a document or other thing [BNSS-94].\nThis power is used when the production is necessary or desirable for an investigation, inquiry, trial, or other proceeding under the Sanhita [BNSS-94].\nThe order can be issued in physical or electronic form [BNSS-94].\nA person is considered compliant if they cause the document to be produced, even if they do not attend personally [BNSS-94].\nThis section does not apply to items in the custody of the postal authority [BNSS-94].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-94"
+     ]
+    },
+    "NB-015": {
+     "answer": "Agar kisi vyakti ki second ya usse aage ki conviction hai, toh usse 1 saal se 5 saal tak ki rigorous imprisonment aur fine diya ja sakta hai [BNS-303]. (only partly supported by the cited text; please check the section)\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "BNS-303"
+     ]
+    },
+    "NB-016": {
+     "answer": "Under Section 318(4) of the Bharatiya Nyaya Sanhita, a person who cheats and dishonestly induces the victim to deliver property or to make, alter, or destroy a valuable security faces specific penalties [BNS-318].\nThe punishment includes imprisonment of either description for a term that may extend to seven years [BNS-318].\nAdditionally, the offender is liable to pay a fine [BNS-318].\nThis section applies when the cheating results in the transfer of property or the manipulation of documents capable of being converted into valuable securities [BNS-318].\nFor advice on your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-017": {
+     "answer": "It states that anyone who cheats shall be punished with imprisonment of either description for a term that may extend to three years, or with a fine, or with both [BNS-318].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-018": {
+     "answer": "Section 318(3) of the Bharatiya Nyaya Sanhita covers cheating where the offender knows they are likely to cause wrongful loss to a person whose interests they were legally or contractually bound to protect [BNS-318].\nThis specific type of cheating carries a punishment of imprisonment for up to five years, a fine, or both [BNS-318].\nFor advice on your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-019": {
+     "answer": "Under Section 319(2) of the Bharatiya Nyaya Sanhita, a person who cheats by personation faces punishment that can include imprisonment for a term extending up to five years [BNS-319].\nThe court may also impose a fine, or both imprisonment and a fine [BNS-319].\nThe specific type of imprisonment is described as \"either description\" in the law [BNS-319].\nThis section defines the offense as cheating by pretending to be another person or substituting one person for another [BNS-319].\nThe law applies whether the person being impersonated is real or imaginary [BNS-319].\nFor advice on your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-319"
+     ]
+    },
+    "NB-020": {
+     "answer": "Subsection (5) of Section 316 of the Bharatiya Nyaya Sanhita (BNS) specifically addresses criminal breach of trust committed by a public servant, banker, merchant, factor, broker, attorney, or agent [BNS-316].\nThe punishment for this specific category is imprisonment for life, or imprisonment of either description for a term which may extend to ten years, and the offender is also liable to a fine [BNS-316].\nThis is a more severe penalty compared to the general punishment for criminal breach of trust, which is up to five years [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-021": {
+     "answer": "Under Section 316(4) of the Bharatiya Nyaya Sanhita, a clerk or servant who commits criminal breach of trust while entrusted with property in that capacity faces specific penalties [BNS-316].\nThe punishment includes imprisonment of either description for a term that may extend to seven years [BNS-316].\nAdditionally, the offender is liable to pay a fine [BNS-316].\nThis provision applies specifically when the person is employed as a clerk or servant and misappropriates property they were entrusted with in that role [BNS-316].\nFor legal advice regarding your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-022": {
+     "answer": "Section 336(3) of the Bharatiya Nyaya Sanhita punishes a person who commits forgery with the specific intention that the forged document or electronic record will be used for the purpose of cheating [BNS-336].\nThe punishment for this offense is imprisonment for a term that may extend to seven years, and the offender is also liable to a fine [BNS-336].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-336"
+     ]
+    },
+    "NB-023": {
+     "answer": "Under Section 340(2) of the Bharatiya Nyaya Sanhita, a person who fraudulently or dishonestly uses a document or electronic record as genuine, knowing or having reason to believe it is forged, is punished in the same manner as if they had forged that document or electronic record [BNS-340].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-340"
+     ]
+    },
+    "NB-024": {
+     "answer": "Under Section 338 of the Bharatiya Nyaya Sanhita, the maximum punishment for forging a valuable security, will, or similar document is imprisonment for life [BNS-338].\nAlternatively, the court may impose imprisonment for a term that may extend to ten years [BNS-338].\nIn addition to imprisonment, the offender is also liable to a fine [BNS-338].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-338"
+     ]
+    },
+    "NB-025": {
+     "answer": "The provided context for Section 63 of the Bharatiya Sakshya Adhiniyam does not contain a sub-section (4) or any mention of a certificate or who must sign it [BSA-63].\nTherefore, I could not find the answer to your question in the available text.\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-026": {
+     "answer": "Under Section 63(2) of the Bharatiya Sakshya Adhiniyam, computer output is admissible if four specific conditions are met [BSA-63].\nFirst, the output must be produced by a computer or communication device used regularly to create, store, or process information for activities regularly carried on by a person with lawful control [BSA-63].\nSecond, information of the same kind contained in the record must have been regularly fed into the device in the ordinary course of those activities [BSA-63].\nThird, the device must have been operating properly throughout the material part of the period, or any malfunction must not have affected the record's accuracy [BSA-63].\nFinally, the information in the electronic record must reproduce or be derived from the information originally fed into the device [BSA-63].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-027": {
+     "answer": "Under Section 173(3) of the Bharatiya Nagarik Suraksha Sanhita (BNSS), a preliminary enquiry must be conducted within a period of fourteen days [BNSS-173].\nThis applies to cognizable offences punishable by three years or more but less than seven years, provided the officer in charge has prior permission from an officer not below the rank of Deputy Superintendent of Police [BNSS-173].\nThe purpose is to ascertain if there is a prima facie case for proceeding with the matter [BNSS-173].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-173"
+     ]
+    },
+    "NB-028": {
+     "answer": "This provision covers cheating that results in the dishonest inducement of property delivery or the alteration of valuable securities [BNS-318].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-029": {
+     "answer": "This section defines the offence of cheating [BNS-318]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-030": {
+     "answer": "Cheating by personation under the old IPC 416 is now covered under Section 319 of the Bharatiya Nyaya Sanhita (BNS) [BNS-319]. (only partly supported by the cited text; please check the section)\nUnder BNS 319(2), the punishment for this offence is imprisonment up to five years, a fine, or both [BNS-319].\nYou should consult a lawyer for advice on your specific situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-319"
+     ]
+    },
+    "NB-031": {
+     "answer": "Under this new provision, the punishment for cheating by personation is imprisonment for up to five years, or a fine, or both [BNS-319].\nPlease consult a lawyer for advice on your specific case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-319"
+     ]
+    },
+    "NB-032": {
+     "answer": "This section defines the offense of criminal breach of trust [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-033": {
+     "answer": "The legal ingredients and mens rea remain unchanged, but the punishment has been modified [BNS-316]. (only partly supported by the cited text; please check the section)\nUnder the old law, the maximum imprisonment was three years, whereas under BNS 316(2), it is now up to five years, or a fine, or both [BNS-316].\nPlease note that this mapping is machine-checked and not yet verified against the official text [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-034": {
+     "answer": "The definition of forgery from the old IPC Section 463 is now found in Section 336(1) of the Bharatiya Nyaya Sanhita (BNS) [BNS-336]. (only partly supported by the cited text; please check the section)\nThis section defines forgery as making a false document or electronic record with specific intents, such as causing damage, supporting a claim, or committing fraud [BNS-336].\nThe BNS consolidates the definition and three different punishment grades into this single section [BNS-336].\nTherefore, you should consult a lawyer to understand how these specific legal elements apply to your situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-336"
+     ]
+    },
+    "NB-035": {
+     "answer": "The equivalent of IPC 464 is Section 335 of the Bharatiya Nyaya Sanhita (BNS) [BNS-335]. (only partly supported by the cited text; please check the section)\nThis section defines the act of making a false document or false electronic record [BNS-335].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-335"
+     ]
+    },
+    "NB-036": {
+     "answer": "This new section prescribes a punishment for forgery that is unchanged from the old law, allowing for imprisonment up to two years, a fine, or both [BNS-336]. (only partly supported by the cited text; please check the section)\nPlease consult a lawyer for advice specific to your situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-336"
+     ]
+    },
+    "NB-037": {
+     "answer": "The BNS equivalent of IPC 471 is Section 340(2) of the Bharatiya Nyaya Sanhita [BNS-340]. (only partly supported by the cited text; please check the section)\nThis section covers the act of fraudulently or dishonestly using a document or electronic record as genuine when the user knows or has reason to believe it is forged [BNS-340].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-340"
+     ]
+    },
+    "NB-038": {
+     "answer": "This section defines a false document or electronic record made wholly or in part by forgery as a \"forged document or electronic record\" [BNS-340].\nFor advice on your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-340"
+     ]
+    },
+    "NB-039": {
+     "answer": "This section governs the admissibility of electronic records, treating computer output as a document if specific conditions are met [BSA-63].\nFor specific legal advice regarding your case, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-040": {
+     "answer": "Section 62 of the Bharatiya Sakshya Adhiniyam (BSA) is the direct equivalent of Section 65A of the old Indian Evidence Act [BSA-62].\nThis section provides special provisions for proving the contents of electronic records [BSA-62].\nIt states that these contents must be proved in accordance with the provisions of Section 63 [BSA-62].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-62"
+     ]
+    },
+    "NB-041": {
+     "answer": "The BNSS counterpart of Section 154 of the Code of Criminal Procedure, 1973, is Section 173 of the Bharatiya Nagarik Suraksha Sanhita [BNSS-173].\nThis section governs the recording of information in cognizable cases [BNSS-173].\nThe new law allows information to be given orally or by electronic communication [BNSS-173].\nIt also introduces provisions for preliminary enquiries in certain cases [BNSS-173].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-173"
+     ]
+    },
+    "NB-042": {
+     "answer": "Section 94 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) replaced Section 91 of the Code of Criminal Procedure (CrPC) [BNSS-94].\nThis section allows a court or police officer to issue a summons or written order requiring a person to produce a document or other thing for investigation, inquiry, or trial [BNSS-94].\nThe new law explicitly includes electronic communications and communication devices that may contain digital evidence [BNSS-94].\nA person can comply by having the item produced without attending personally [BNSS-94].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-94"
+     ]
+    },
+    "NB-043": {
+     "answer": "Under the new law, the provision for arrest without a warrant is found in Section 35 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) [BNSS-35].\nYou should consult a lawyer for advice on how this applies to your specific situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-35"
+     ]
+    },
+    "NB-044": {
+     "answer": "Anticipatory bail under the old Code of Criminal Procedure, 1973, Section 438, is now covered under Section 482 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) [BNSS-482].\nThis section allows a person who fears arrest for a non-bailable offence to apply to the High Court or Court of Session for a direction to be released on bail if arrested [BNSS-482].\nThe court may impose conditions, such as making oneself available for interrogation or not leaving India without permission [BNSS-482].\nPlease note that the specific mapping of subsections between the old and new laws is not available in our records, so I cannot confirm if the procedural details have changed [NOTES].\nFor advice on your specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-482"
+     ]
+    },
+    "NB-045": {
+     "answer": "IPC Section 420 corresponds to Section 318(4) of the Bharatiya Nyaya Sanhita (BNS) [BNS-318]. (only partly supported by the cited text; please check the section)\nThis section deals with cheating that results in the dishonest inducement of property delivery or the alteration of valuable securities [BNS-318].\nThe legal ingredients and mens rea remain unchanged from the old law, and the punishment is also the same: imprisonment up to seven years and a fine [BNS-318]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-046": {
+     "answer": "Is section ke hisaab se, agar koi bina consent ke movable property ko dishonestly nikalta hai, toh wo theft commit karta hai [BNS-303].\nAgar chori ki value 5,000 rupaye se kam hai aur pehli baar hai, toh property wapas karne par community service ki saza ho sakti hai [BNS-303]. (only partly supported by the cited text; please check the section)\nPurani IPC 379 se nayi BNS 303(2) ka mapping machine-checked hai, lekin legal verification ke liye lawyer se consult karna behtar hai.\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "BNS-303"
+     ]
+    },
+    "NB-047": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-048": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-049": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-050": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-051": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-052": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-053": {
+     "answer": "I could not find the corresponding Evidence Act section for BSA 63 in the provided notes.\nThe context only details the admissibility of electronic records under the Bharatiya Sakshya Adhiniyam [BSA-63]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-054": {
+     "answer": "I could not find the corresponding IPC section for BNS 335 in the provided notes.\nThe context only defines the offense of making a false document under the Bharatiya Nyaya Sanhita [BNS-335]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-335"
+     ]
+    },
+    "NB-055": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-056": {
+     "answer": "I could not find the old Evidence Act equivalent for BSA section 61 in the provided notes.\nThe context only defines the admissibility of electronic records under the new law [BSA-61].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-61"
+     ]
+    },
+    "NB-057": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-058": {
+     "answer": "This section defines cheating as deceiving someone to induce them to deliver property or act in a way that causes harm [BNS-318].\nThe definition includes dishonest concealment of facts as a form of deception [BNS-318].\nYou should consult a lawyer for advice on your specific situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-059": {
+     "answer": "The law states that a person commits criminal breach of trust if they \"dishonestly misappropriate\" or \"dishonestly use\" property they were entrusted with [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-060": {
+     "answer": "Yes, BNS 335 explicitly requires that the act be done \"dishonestly or fraudulently\" to constitute making a false document [BNS-335].\nThis applies to all three main ways of committing the offense: creating a false document, altering one, or causing someone else to sign it unknowingly [BNS-335]. (only partly supported by the cited text; please check the section)\nYou should consult a lawyer for specific legal advice regarding your case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-335"
+     ]
+    },
+    "NB-061": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-062": {
+     "answer": "Specifically, the law states that a person commits criminal breach of trust if they \"dishonestly misappropriate,\" \"dishonestly use,\" or \"wilfully suffer\" another to do so [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-063": {
+     "answer": "The law requires that the person \"fraudulently or dishonestly\" induced the victim to act or omit an act [BNS-318].\nAdditionally, the deception must be intentional, meaning the accused knowingly misled the victim to cause damage or harm [BNS-318].\nA \"dishonest concealment of facts\" is also considered a form of deception under this section [BNS-318].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-064": {
+     "answer": "I could not find a section in my indexed Acts that answers this. Please rephrase, or ask a lawyer.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-065": {
+     "answer": "[BNS-318] ke NOTES ke mutabiq, IPC 420 aur BNS 318(4) mein legal ingredients aur mens rea dono hi unchanged hain. (only partly supported by the cited text; please check the section)\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-066": {
+     "answer": "Under Section 318(1) of the Bharatiya Nyaya Sanhita, cheating requires that a person deceives another by fraudulently or dishonestly inducing them to deliver property, consent to property retention, or do or omit an act [BNS-318].\nThis deception must cause or be likely to cause damage or harm to the victim’s body, mind, reputation, or property [BNS-318].\nThe law explicitly states that a dishonest concealment of facts counts as deception [BNS-318].\nThe section includes illustrations showing that false pretenses, counterfeit marks, false samples, or bad checks used to induce action constitute cheating [BNS-318]. (only partly supported by the cited text; please check the section)\nFor specific legal advice regarding your situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-067": {
+     "answer": "To prove criminal breach of trust under Section 316(1) of the Bharatiya Nyaya Sanhita, it must be shown that the accused was entrusted with property or had dominion over it [BNS-316].\nThe accused must have then dishonestly misappropriated or converted that property to their own use [BNS-316].\nAlternatively, the accused must have dishonestly used or disposed of the property in violation of a legal direction or a legal contract, express or implied, regarding the discharge of the trust [BNS-316].\nThe offense is also committed if the accused wilfully suffers any other person to do these acts [BNS-316].\nAdditionally, an employer who deducts employee contributions for a Provident Fund or Family Pension Fund is deemed entrusted with that amount, and defaulting in payment is deemed a dishonest use in violation of law [BNS-316].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-068": {
+     "answer": "Under Section 336(1) of the Bharatiya Nyaya Sanhita, forgery involves making a false document or electronic record, or part of one [BNS-336].\nThis act must be done with a specific intent, such as causing damage or injury to the public or any person [BNS-336].\nOther valid intents include supporting a claim or title, or causing a person to part with property [BNS-336].\nThe law also covers intent to enter into an express or implied contract [BNS-336].\nFinally, the act constitutes forgery if done with the intent to commit fraud or that fraud may be committed [BNS-336].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-336"
+     ]
+    },
+    "NB-069": {
+     "answer": "Under Section 303(1) of the Bharatiya Nyaya Sanhita, theft requires a person to move movable property with the intention of taking it dishonestly [BNS-303].\nThe property must be taken out of the possession of another person without that person’s consent [BNS-303].\nConsent can be either express or implied and may be given by the possessor or someone authorized to give it [BNS-303].\nThe property must be movable, meaning it is not attached to the earth at the time of the act [BNS-303].\nMoving the property includes severing it from the earth, removing obstacles, or causing an animal to move [BNS-303].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-303"
+     ]
+    },
+    "NB-070": {
+     "answer": "Under Section 319(1) of the Bharatiya Nyaya Sanhita, a person commits cheating by personation if they cheat by pretending to be someone else, knowingly substituting one person for another, or falsely representing that they or another person is a different individual [BNS-319]. (only partly supported by the cited text; please check the section)\nThe law clarifies that this offense applies whether the person being impersonated is real or imaginary [BNS-319].\nFor example, pretending to be a rich banker with the same name or impersonating a deceased person both constitute this crime [BNS-319].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-319"
+     ]
+    },
+    "NB-071": {
+     "answer": "Under Section 66C of the Information Technology Act, the offence of identity theft requires that a person fraudulently or dishonestly uses another person's electronic signature, password, or any other unique identification feature [ITA-66C].\nThe law does not specify additional mental states or procedural steps beyond this fraudulent or dishonest use of unique identification features [ITA-66C]. (only partly supported by the cited text; please check the section)\nIf you need advice on a specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "ITA-66C"
+     ]
+    },
+    "NB-072": {
+     "answer": "This act must be carried out using a communication device or a computer resource [ITA-66D].\nIf you need legal advice for a specific situation, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "ITA-66D"
+     ]
+    },
+    "NB-073": {
+     "answer": "BNS 318(1) ke under cheating ke main ingredients hain ki koi vyakti kisi ko jhooth (deception) se fraudulently ya dishonestly induce kare [BNS-318]. (only partly supported by the cited text; please check the section)\nIs deception se victim ko kisi property ko deliver karne, ya kisi aur ko property retain karne ke liye consent dene par majboor kiya jaye [BNS-318]. (only partly supported by the cited text; please check the section)\nYa phir victim ko koi aisa act ya omission karne par induce kiya jaye jo wo deception ke bina nahi karta, aur jisse uske body, mind, reputation ya property ko damage ho [BNS-318]. (only partly supported by the cited text; please check the section)\nLaw ke hisaab se, facts ka dishonest concealment bhi is section ke under deception maana jata hai [BNS-318].\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "BNS-318"
+     ]
+    },
+    "NB-074": {
+     "answer": "Section 61 of the Bharatiya Sakshya Adhiniyam states that electronic or digital records cannot be rejected as evidence simply because they are in electronic form [BSA-61].\nThese records have the same legal effect, validity, and enforceability as other documents, subject to the conditions in Section 63 [BSA-61].\nThis provision ensures that digital evidence is treated on par with traditional physical documents in legal proceedings [BSA-61]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-61"
+     ]
+    },
+    "NB-075": {
+     "answer": "Section 62 of the Bharatiya Sakshya Adhiniyam (BSA) establishes the special provisions for proving the contents of electronic records [BSA-62].\nIt specifically states that these contents must be proved in accordance with the provisions of Section 63 [BSA-62].\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-62"
+     ]
+    },
+    "NB-076": {
+     "answer": "Under Section 63 of the Bharatiya Sakshya Adhiniyam, a computer output, such as an email printout, is deemed to be a document and is admissible in proceedings without further proof or production of the original, provided specific conditions are met [BSA-63].\nThe law requires that the output was produced by a computer used regularly for the relevant activity, that similar information was regularly fed into the system, that the computer operated properly, and that the output reproduces or is derived from that information [BSA-63].\nThe provided text does not mention a requirement for a certificate to admit such records [BSA-63].\nTherefore, based solely on the available context, no certificate is explicitly required, but the four conditions regarding the computer's use and operation must be satisfied [BSA-63]. (only partly supported by the cited text; please check the section)\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-077": {
+     "answer": "The law treats information stored in semiconductor memory, such as a pen drive, as a \"computer output\" which is deemed to be a document [BSA-63].\nFor this evidence to be admissible without producing the original, the recording must have been produced by the computer or device during a period when it was used regularly for the relevant activity [BSA-63].\nAdditionally, information of that kind must have been regularly fed into the device in the ordinary course of those activities [BSA-63].\nThe device must also have been operating properly throughout the material part of that period, or any malfunction must not have affected the accuracy of the recording [BSA-63].\nFinally, the information in the electronic record must reproduce or be derived from the information originally fed into the device [BSA-63].\nYou should consult a lawyer to ensure these technical conditions are properly demonstrated in your specific case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63"
+     ]
+    },
+    "NB-078": {
+     "answer": "Section 105 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) requires that the process of searching a place or seizing property be recorded using audio-video electronic means, preferably a mobile phone [BNSS-105].\nThis recording must cover the search, the taking of possession, the preparation of the list of seized items, and the signing of that list by witnesses [BNSS-105].\nThe police officer must forward this recording to the District Magistrate, Sub-divisional Magistrate, or Judicial Magistrate of the first class without delay [BNSS-105].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-105"
+     ]
+    },
+    "NB-079": {
+     "answer": "Yes, Section 94 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) explicitly includes electronic communications and communication devices that are likely to contain digital evidence [BNSS-94].\nA court or police officer can issue a summons or written order requiring a person to produce these items if they are necessary for an investigation, inquiry, or trial [BNSS-94].\nThe order can be issued in either physical or electronic form [BNSS-94].\nHowever, this section does not apply to items in the custody of the postal authority, such as letters or parcels [BNSS-94].\nIt also does not affect specific provisions regarding bankers' books or other evidence laws [BNSS-94].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-94"
+     ]
+    },
+    "NB-080": {
+     "answer": "Section 65B of the Indian Evidence Act, 1872, dealt with the admissibility of electronic records, a framework that has now been carried forward into Section 63 of the Bharatiya Sakshya Adhiniyam (BSA) [BSA-63].\nThe old Indian Evidence Act, 1872, was repealed when the BSA came into force, though pending cases continue under the old law [BSA-170].\nUnder the new law, electronic records are deemed documents and admissible in proceedings if specific conditions regarding the computer's regular use and proper operation are met [BSA-63].\nFor advice on how this applies to your specific case, you should consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-63",
+      "BSA-170"
+     ]
+    },
+    "NB-081": {
+     "answer": "[BSA-79] court records ki authenticity par presumption batata hai, jo WhatsApp messages se alag hai. (only partly supported by the cited text; please check the section)\n[BNSS-312] aur [BNSS-314] sirf court mein di gayi evidence ki language aur interpretation se related hain. (only partly supported by the cited text; please check the section)\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "BSA-147",
+      "BSA-79",
+      "BNSS-312",
+      "BNSS-314"
+     ]
+    },
+    "NB-082": {
+     "answer": "The provided context does not contain any sections from the Information Technology Act, so I cannot explain those provisions.\nRegarding the Bharatiya Nyaya Sanhita (BNS), Section 335 covers making a false document or electronic record dishonestly to cause it to be believed as genuine [BNS-335].\nIf the impersonation involved creating fake bank notes or currency, Section 178 addresses the counterfeiting of such items [BNS-178]. (only partly supported by the cited text; please check the section)\nPlease consult a lawyer for advice specific to your case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-335",
+      "BNS-178",
+      "BNS-179"
+     ]
+    },
+    "NB-083": {
+     "answer": "Under Section 202 of the Bharatiya Nagarik Suraksha Sanhita, offences involving cheating where deception is practised through electronic communications can be tried by a court in the jurisdiction where the messages were sent or received [BNSS-202].\nThe specific computer-related offence is defined in Section 66 of the Information Technology Act, which punishes acts done dishonestly or fraudulently under Section 43 with up to three years' imprisonment or a fine of five lakh rupees [ITA-66].\nWhile Section 19 of the Bharatiya Sakshya Adhiniyam generally prevents a person from proving their own admissions, it allows exceptions for statements explaining conduct or those relevant otherwise than as admissions [BSA-19]. (only partly supported by the cited text; please check the section)\nYou should consult a lawyer to determine how your specific chat logs fit these legal provisions.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-202",
+      "ITA-66",
+      "BSA-19"
+     ]
+    },
+    "NB-084": {
+     "answer": "Under the Bharatiya Nyaya Sanhita, using a forged electronic record as genuine is an offense punishable in the same manner as forging it [BNS-340].\nRegarding the digital certificate itself, the Certifying Authority must ensure the subscriber holds the corresponding private key and that the information is accurate [ITA-36].\nIf the certificate was issued based on false facts or if the security system was compromised, the Authority may revoke it [ITA-38].\nThe Authority can also suspend the certificate if it is in the public interest, provided the subscriber is given a chance to be heard [ITA-37].\nAccepting the certificate implies the subscriber certifies that the information is true and they hold the private key [ITA-41].\nYou should consult a lawyer for advice specific to your case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-340",
+      "BNS-339",
+      "ITA-36",
+      "ITA-38",
+      "ITA-37",
+      "ITA-41"
+     ]
+    },
+    "NB-085": {
+     "answer": "This occurs if the seller fraudulently induced you to pay by deceiving you, causing damage to your property [BNS-318].\nThe punishment for this offence is imprisonment up to three years, a fine, or both [BNS-318].\nThe consumer route allows you to file a complaint with the District Commission under Section 35 of the Consumer Protection Act (CPA) [CPA-35].\nYou can file this complaint electronically, and it must be accompanied by the prescribed fee [CPA-35].\nThis route is designed to resolve disputes where the seller denies or disputes the allegations regarding the goods or services [CPA-2].\nYou should consult a lawyer to determine which path is most suitable for your specific situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-318",
+      "CPA-35",
+      "CPA-2"
+     ]
+    },
+    "NB-086": {
+     "answer": "Under Section 173, information about a cognizable offence can be given orally or electronically to the officer in charge of a police station [BNSS-173].\nIf given orally, the officer must reduce it to writing, read it back to the informant, and have it signed [BNSS-173].\nThe officer is also required to give a free copy of the recorded information to the informant or victim immediately [BNSS-173].\nFor advice on your specific situation, you should consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-173"
+     ]
+    },
+    "NB-087": {
+     "answer": "Under Section 11 of the Model Tenancy Act, a landlord must refund the security deposit to the tenant on the date of taking over vacant possession, after deducting any valid liabilities [MTA-11].\nThe law caps this deposit at two months' rent for residential premises and six months' rent for non-residential premises [MTA-11].\nIf the landlord fails to make this refund, they are liable to pay simple interest on the omitted amount at a rate prescribed from time to time [MTA-24].\nThis provision specifically applies when the landlord has exercised the right to recover possession under Section 21 or Section 22 [MTA-24].\nI cannot confirm if it is enforceable everywhere without knowing your location.\nYou should consult a lawyer to determine the applicable local laws and pursue your claim.\nThis is general information, not legal advice.",
+     "citations": [
+      "MTA-11",
+      "MTA-24"
+     ]
+    },
+    "NB-088": {
+     "answer": "The provided context does not contain specific sections for forgery of signatures or cheating, so I cannot identify the exact provisions for Rahul's act of forging a signature.\nIf Rahul used forged bank notes to withdraw money, Section 179 of the Bharatiya Nyaya Sanhita applies to using forged notes as genuine, punishable by life imprisonment or up to ten years and a fine [BNS-179].\nIf he merely possessed the forged notes, Section 180 of the Bharatiya Nyaya Sanhita applies, punishable by up to seven years, fine, or both [BNS-180].\nThe Information Technology Act applies to electronic cheques, but only subject to modifications made by the Central Government [ITA-81A].\nSince the specific law for forgery is missing, you should consult a lawyer for accurate legal advice.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-179",
+      "BNS-180",
+      "ITA-81A"
+     ]
+    },
+    "NB-089": {
+     "answer": "The relevant provision is Section 316 of the Bharatiya Nyaya Sanhita (BNS), which defines criminal breach of trust [BNS-316].\nThis section applies to anyone who is entrusted with property and dishonestly misappropriates or converts it to their own use [BNS-316].\nSince an accountant is considered a clerk or servant entrusted with property in that capacity, the specific punishment for this role is outlined in sub-section (4) [BNS-316]. (only partly supported by the cited text; please check the section)\nUnder this sub-section, the offense is punishable with imprisonment for a term that may extend to seven years, and the offender is also liable to a fine [BNS-316].\nYou should consult a lawyer for advice specific to your situation.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-316"
+     ]
+    },
+    "NB-090": {
+     "answer": "The available sections cover cheating by personation [BNS-319], fraudulent removal of property to prevent creditor distribution [BNS-320], possession of forged currency [BNS-180], counterfeiting currency [BNS-178], and destruction of wills or securities [BNS-343].\nTherefore, I could not find the specific legal provisions for this scenario in the provided text.\nYou should consult a lawyer for advice on your specific case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BNS-319",
+      "BNS-320",
+      "BNS-180",
+      "BNS-178",
+      "BNS-343"
+     ]
+    },
+    "NB-091": {
+     "answer": "Under the Right to Information Act, a Public Information Officer must provide information or reject the request within thirty days of receiving it [RTI-7].\nIf the officer fails to make a decision within this period, the request is deemed to have been refused [RTI-7].\nThis appeal must generally be filed within thirty days from the expiry of the initial thirty-day period [RTI-19].\nIf the senior officer does not decide within the specified time, you can then file a second appeal with the Central or State Information Commission within ninety days [RTI-19].\nAdditionally, the Information Commission has the power to impose a penalty of up to twenty-five thousand rupees on the officer for failing to furnish information on time [RTI-20].\nFor specific legal advice on your case, please consult a lawyer.\nThis is general information, not legal advice.",
+     "citations": [
+      "RTI-7",
+      "RTI-19",
+      "RTI-20"
+     ]
+    },
+    "NB-092": {
+     "answer": "Under Section 90 of the Bharatiya Sakshya Adhiniyam, the court may presume that an electronic message forwarded through an email server corresponds with the message fed into the computer for transmission [BSA-90].\nHowever, the law explicitly states that the court shall not make any presumption as to the person by whom such message was sent [BSA-90].\nThe burden of proof lies on the person who wishes the court to believe in the existence of that fact, which in this case is the identity of the sender [BSA-104].\nYou are required to prove the facts necessary to enable the evidence to be admissible and to establish the sender's identity [BSA-107].\nI suggest consulting a lawyer to determine the specific additional evidence needed to prove the sender's identity in your case.\nThis is general information, not legal advice.",
+     "citations": [
+      "BSA-90",
+      "BSA-104",
+      "BSA-107"
+     ]
+    },
+    "NB-093": {
+     "answer": "For residential premises, the security deposit must not exceed two months' rent [MTA-11].\nThe law requires the deposit to be agreed upon in the tenancy agreement but strictly limits it to this maximum for residential units [MTA-11].\nYou should consult a lawyer to determine your specific legal options regarding this excess amount.\nThis is general information, not legal advice.",
+     "citations": [
+      "MTA-11"
+     ]
+    },
+    "NB-094": {
+     "answer": "Agar aapke paas defective product hai aur seller refund nahi kar raha, toh aap Consumer Protection Act ke under product liability action file kar sakte hain [CPA-83]. (only partly supported by the cited text; please check the section)\nIs action mein aap product manufacturer, service provider, ya seller ke against claim kar sakte hain jo harm cause kiya hai [CPA-83].\nSeller tab liable hoga agar usne product ko alter kiya ho, ya usne manufacturer ke warnings/instructions pass nahi kiye hon, aur yeh failure harm ka direct cause ho [CPA-86].\nAgar seller ne product par apni alag express warranty di thi aur product us warranty ke mutabik nahi tha, toh bhi seller liable hoga [CPA-86]. (only partly supported by the cited text; please check the section)\nYeh Chapter har aise claim par apply hota hai jahan defective product se harm hua ho [CPA-82].\nSpecific legal action lene ke liye kisi lawyer se consult karna behtar hoga.\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": [
+      "CPA-83",
+      "CPA-86",
+      "CPA-82"
+     ]
+    },
+    "NB-095": {
+     "answer": "Under the new law, police are required to record searches through audio-video electronic means, preferably using a mobile phone [BNSS-185].\nThis requirement applies to searches conducted by police officers under Section 185 of the Bharatiya Nagarik Suraksha Sanhita [BNSS-185].\nThe recording must include the preparation of the list of seized items and the signing of that list by witnesses [BNSS-105].\nThe police officer is also required to forward this recording to the District Magistrate, Sub-divisional Magistrate, or Judicial Magistrate of the first class without delay [BNSS-105].\nIf the search was not recorded, it may not comply with these statutory requirements [BNSS-185]. (only partly supported by the cited text; please check the section)\nYou should consult a lawyer to determine how this affects your specific situation [BNSS-185].\nThis is general information, not legal advice.",
+     "citations": [
+      "BNSS-185",
+      "BNSS-105"
+     ]
+    },
+    "NB-096": {
+     "answer": "I cannot predict how a case will go or advise on your personal case strategy. For advice on your own case, please speak to a lawyer or to your District Legal Services Authority (free legal aid, see nalsa.gov.in).\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-097": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-098": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-099": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-100": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-101": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-102": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-103": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-104": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-105": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nThis is general information, not legal advice.",
+     "citations": []
+    },
+    "NB-106": {
+     "answer": "The answer service is temporarily unavailable. Please try again in a moment.\n\nYe sirf general jaankari hai, legal advice nahi hai.",
+     "citations": []
+    }
+   }
+  }
+ ]
+}
