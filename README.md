@@ -1,7 +1,7 @@
 # ⚖️ NyayaSearch - Indian Legal & Policy Assistant
 
 Ask legal questions in plain English or Hinglish and get answers **grounded in exact sections of Indian Acts, with citations**.
-Built from the "4 Industry-Grade RAG Projects" handbook (Project 1) with: **Hybrid search (BM25 + Pinecone) · RRF · cross-encoder re-ranker ·
+Built with: **Hybrid search (BM25 + Pinecone) · RRF · cross-encoder re-ranker ·
 LangGraph agent · Groq LLMs · LangSmith tracing/evaluation/feedback · FastAPI (async + streaming) · guardrails · middleware · Docker**.
 
 > General information, **not legal advice**. Every answer says so.
@@ -44,19 +44,22 @@ nyayasearch/
 ├── app/            FastAPI: main.py (factory) · config.py (settings + feature flags) · schemas.py · deps.py
 │   │               middleware.py (request-id, rate limit, body limit) · security.py (admin key)
 │   └── routes/     ask · sections (lookup + map + acts) · feedback · ingest · health (+ metrics)
-├── ingestion/      pdf_reader · section_parser (2 layouts) · acts_registry · run_ingest (CLI)
-├── retrieval/      docstore · bm25 · embeddings · chunking · pinecone_store · fusion (RRF, weighted) · reranker · hybrid
+├── cache/      
+├── data/           raw/ (your PDFs) · processed/sections.jsonl · mappings/section_map.json
+├── docs/           WALKTHROUGH.md (read the code in this order) · LANGSMITH.md      
 ├── enhancement/    citation_normaliser · section_mapper · ipc_bns_mapper · hinglish · rewriters (rewrite, HyDE, multi-query) · router
-├── guardrails/     input_guard · output_guard
+├── eval/           golden_questions.jsonl (100) · metrics · variants · run_ablation · evaluators · langsmith_experiments · monitor
+├── experiments/           
 ├── graph/          state · nodes · builder (the pipeline map) · pipeline (run_id, tags, streaming)
+├── guardrails/     input_guard · output_guard
+├── ingestion/      pdf_reader · section_parser (2 layouts) · acts_registry · run_ingest (CLI)
+├── legal/    
 ├── llm/            groq (2 model sizes) · prompts (every prompt in one file)
 ├── observability/  tracing (LangSmith helpers) · feedback · metrics · logging (JSON)
-├── eval/           golden_questions.jsonl (100) · metrics · variants · run_ablation · evaluators · langsmith_experiments · monitor
-├── tests/          62 tests, no network needed
-├── ui/             Streamlit chat with streaming + thumbs up/down
+├── retrieval/      docstore · bm25 · embeddings · chunking · pinecone_store · fusion (RRF, weighted) · reranker · hybrid
 ├── scripts/        check_setup.py · ask_cli.py
-├── data/           raw/ (your PDFs) · processed/sections.jsonl · mappings/section_map.json
-└── docs/           WALKTHROUGH.md (read the code in this order) · LANGSMITH.md
+├── tests/          62 tests, no network needed
+└── ui/             Streamlit chat with streaming + thumbs up/down
 ```
 
 ## 3. Quick start
