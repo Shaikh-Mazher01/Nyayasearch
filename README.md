@@ -55,7 +55,7 @@ flowchart TD
     G1 -- blocked --> R[refuse]
     G1 --> L[understand_language<br/>detect Hinglish/Hindi, translate, re-run guard]
     L -- blocked --> R
-    L --> N[normalise<br/>"S. 420 IPC" -> Section 420 Indian Penal Code<br/>old->new and new->old crosswalk notes]
+    L --> N["normalise<br/>&quot;S. 420 IPC&quot; -> Section 420 Indian Penal Code<br/>old->new and new->old crosswalk notes"]
     N --> RT{router}
     RT -- lookup --> LK[exact section fetch]
     RT -- mapping --> MP[crosswalk sections]
