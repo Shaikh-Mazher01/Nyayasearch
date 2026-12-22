@@ -1,12 +1,19 @@
 [project]
 name = "nyayasearch"
-version = "1.2.0"
+version = "2.1.0"
 description = "Grounded, cited answers about Indian law (BNS, BNSS, BSA, IT Act, Consumer Protection Act, RTI, Model Tenancy Act)."
-requires-python = ">=3.11"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
 
 [tool.ruff]
 line-length = 120
 extend-exclude = ["experiments"]
 
 [tool.ruff.lint]
-select = ["E9", "F", "W6"]      # real errors only: syntax errors, unused/undefined names, deprecated constructs
+select = ["E9", "E7", "F", "W6", "B", "I", "UP006", "UP007"]   # errors, bug-prone patterns, import order, modern typing
+ignore = ["B008", "B904", "B905", "E731", "E741"]       # FastAPI Depends() defaults, re-raise style, short loop names (l)
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "cache", "enhancement", "eval", "graph", "guardrails", "ingestion", "legal", "llm",
+                     "observability", "retrieval", "scripts", "ui"]

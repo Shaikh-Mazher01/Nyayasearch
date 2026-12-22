@@ -52,6 +52,28 @@ def _trace_summary(final: dict) -> tuple[list[str], dict]:
     return tags, meta
 
 
+async def _with_deadline(agen, deadline: float | None):
+    """Iterates an async generator under one overall time budget. Works on Python 3.10+ (`asyncio.timeout` needs 3.11):
+    each step waits at most the time that is left, and raises asyncio.TimeoutError when the budget is used up."""
+    loop = asyncio.get_running_loop()
+    end = loop.time() + deadline if deadline else None
+    it = agen.__aiter__()
+    try:
+        while True:
+            remaining = None if end is None else end - loop.time()
+            if remaining is not None and remaining <= 0:
+                raise asyncio.TimeoutError
+            try:
+                item = await asyncio.wait_for(it.__anext__(), remaining)
+            except StopAsyncIteration:
+                return
+            yield item
+    finally:
+        aclose = getattr(it, "aclose", None)
+        if aclose:
+            await aclose()
+
+
 @traced("nyayasearch_ask")
 async def _run_graph(graph, state: dict) -> dict:
     final = await graph.ainvoke(state)
@@ -179,10 +201,12 @@ class NyayaPipeline:
 
     # ---- public API ---------------------------------------------------------------
     async def ask(self, question: str, *, session_id: str | None = None, filters: dict | None = None,
-                  config_overrides: dict | None = None, debug: bool = False) -> AskResult:
+                  config_overrides: dict | None = None, debug: bool = False, use_cache: bool = True) -> AskResult:
         started = time.perf_counter()
         cfg = self._config(config_overrides)
-        payload, kind, similarity, scope = self._cache_get(question, cfg, filters)
+        # cache lookups embed the question (CPU work): keep them off the event loop
+        payload, kind, similarity, scope = await asyncio.to_thread(self._cache_get, question, cfg, filters) \
+            if use_cache else (None, None, None, None)
         if payload is not None:
             return self._from_cache(payload, kind, similarity, started, debug)
         run_id, state, extra = self._prepare(question, session_id, filters, config_overrides)
@@ -196,18 +220,21 @@ class NyayaPipeline:
                 self.metrics.record_error()
             raise
         result = self._result(final, run_id, started, debug=True)       # debug data is needed to store context_ids
-        self._cache_put(question, cfg, filters, scope, result)
+        await asyncio.to_thread(self._cache_put, question, cfg, filters, scope, result)
         if not debug:
             result.debug = None
         return result
 
     async def ask_stream(self, question: str, *, session_id: str | None = None, filters: dict | None = None,
-                         config_overrides: dict | None = None, debug: bool = False) -> AsyncIterator[dict]:
-        """Yields: meta -> step* -> token* -> final.  The final event holds the GUARDED answer,
-        so a client should replace the streamed text with it (the guard may remove or add text)."""
+                         config_overrides: dict | None = None, debug: bool = False,
+                         use_cache: bool = True) -> AsyncIterator[dict]:
+        """Yields: meta -> step* -> [token* only when STREAM_DRAFT_TOKENS=true] -> final.  The final event holds the
+        GUARDED answer. Draft tokens (marked "draft": true) have NOT been through the output guard or the claim
+        check, so they are off by default: a user should never read an unchecked legal answer."""
         started = time.perf_counter()
         cfg = self._config(config_overrides)
-        payload, kind, similarity, scope = self._cache_get(question, cfg, filters)
+        payload, kind, similarity, scope = await asyncio.to_thread(self._cache_get, question, cfg, filters) \
+            if use_cache else (None, None, None, None)
         if payload is not None:                                           # cached answer: no streaming needed
             hit = self._from_cache(payload, kind, similarity, started, debug)
             yield {"type": "meta", "run_id": hit.run_id}
@@ -218,19 +245,30 @@ class NyayaPipeline:
         run_id, state, extra = self._prepare(question, session_id, filters, config_overrides)
         yield {"type": "meta", "run_id": str(run_id)}
         final: dict = {}
+        deadline = getattr(self.deps.settings, "request_deadline_s", 0) or None
+        drafts = getattr(self.deps.settings, "stream_draft_tokens", False)
         try:
-            async for event in _stream_graph(self.graph, state, langsmith_extra=extra):
+            async for event in _with_deadline(_stream_graph(self.graph, state, langsmith_extra=extra), deadline):
                 if event["type"] == "state":
                     final = event["state"]
+                elif event["type"] == "token":
+                    if drafts:
+                        yield {**event, "draft": True}
                 else:
                     yield event
+        except asyncio.TimeoutError:
+            result = self._deadline_result(state, run_id, started)
+            yield {"type": "final", "answer": result.answer, "citations": [], "route": result.route,
+                   "language": result.language, "flags": result.flags, "run_id": result.run_id,
+                   "latency_ms": result.latency_ms, "debug": None}
+            return
         except Exception:
             if self.metrics:
                 self.metrics.record_error()
             yield {"type": "error", "message": "Something went wrong. Please try again."}
             return
         result = self._result(final, run_id, started, debug=True)
-        self._cache_put(question, cfg, filters, scope, result)
+        await asyncio.to_thread(self._cache_put, question, cfg, filters, scope, result)
         if not debug:
             result.debug = None
         yield {"type": "final", "answer": result.answer, "citations": result.citations, "route": result.route,

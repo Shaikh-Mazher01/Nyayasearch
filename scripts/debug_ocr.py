@@ -1,5 +1,8 @@
-import sys, pdfplumber
-from scripts.extract_mapping import words_from_text_layer, words_from_ocr, find_headings, _lines
+import sys
+
+import pdfplumber
+
+from scripts.extract_mapping import _lines, find_headings, words_from_ocr, words_from_text_layer
 
 pdf = pdfplumber.open("data/raw/ipc_bns_comparison.pdf")
 scanned = [i + 1 for i, p in enumerate(pdf.pages) if len(words_from_text_layer(p)) < 20]

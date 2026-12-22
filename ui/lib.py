@@ -27,7 +27,7 @@ def badge_help(status: str) -> str:
 class Api:
     def __init__(self, base: str = API_URL, client: httpx.Client | None = None):
         self.base = base.rstrip("/")
-        self.c = client or httpx.Client(timeout=30)
+        self.c = client or httpx.Client(timeout=30, headers={"X-API-Key": os.environ["API_KEY"]} if os.getenv("API_KEY") else {})
 
     def get(self, path: str, **params):
         r = self.c.get(self.base + path, params={k: v for k, v in params.items() if v not in (None, "")})

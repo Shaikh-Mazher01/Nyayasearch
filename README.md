@@ -1,176 +1,221 @@
-# ⚖️ NyayaSearch - Indian Legal & Policy Assistant
+# NyayaSearch
 
-Ask legal questions in plain English or Hinglish and get answers **grounded in exact sections of Indian Acts, with citations**.
-Built with: **Hybrid search (BM25 + Pinecone) · RRF · cross-encoder re-ranker ·
-LangGraph agent · Groq LLMs · LangSmith tracing/evaluation/feedback · FastAPI (async + streaming) · guardrails · middleware · Docker**.
+[![CI](https://github.com/Shaikh-Mazher01/Nyayasearch/actions/workflows/ci.yml/badge.svg)](https://github.com/Shaikh-Mazher01/Nyayasearch/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-> General information, **not legal advice**. Every answer says so.
+Ask questions about Indian law in **English, Hinglish or Hindi** and get short answers that are **grounded in the exact
+text of the Acts, with section citations**. Covers the BNS, BNSS, BSA, IT Act, Consumer Protection Act, RTI Act and
+Model Tenancy Act (1,368 sections), plus an IPC / CrPC / Evidence Act to BNS / BNSS / BSA crosswalk.
+
+> **General information, not legal advice.** The old-to-new section mappings are machine-checked drafts: **none has been
+> confirmed by a lawyer yet** (see [Data status](#data-status)). The UI and API label them that way.
+
+**Stack:** FastAPI (async + SSE streaming) - LangGraph pipeline - hybrid retrieval (BM25 + dense, RRF) - cross-encoder
+re-ranker - Groq LLMs - Pinecone *or* a local numpy index - LangSmith tracing - Streamlit UI - Docker.
 
 ---
 
-## 1. Architecture
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+cp .env.example .env                                   # add GROQ_API_KEY (Pinecone is optional, see below)
+```
+
+```bash
+# Option A - no Pinecone account: vectors are kept in a local file
+echo "VECTOR_BACKEND=local" >> .env
+make index-local                       # embeds the 1,368 sections once (needs the embedding model download)
+make run                               # API  -> http://localhost:8000/docs
+make ui                                # UI   -> http://localhost:8501
+
+# Option B - Pinecone
+make ingest                            # parse PDFs in data/raw + embed + upload   (see "Adding or refreshing an Act")
+```
+
+`data/processed/sections.jsonl` and `data/statutes/provisions.jsonl` are already in the repo, so search and the
+`/section`, `/map` and `/v1/*` endpoints work immediately. Only answering needs a Groq key.
+
+```bash
+python -m scripts.ask_cli "my landlord is not returning my deposit" --debug
+python -m scripts.check_setup          # checks Groq, Pinecone, LangSmith and the models one by one
+docker compose up --build              # API in a hardened container (read-only filesystem, no capabilities)
+```
+
+> **Models.** Groq shut down `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` on 2026-08-16. Defaults are now
+> `openai/gpt-oss-20b` (helpers) and `qwen/qwen3.8-27b` (answers, a *Preview* model on Groq). For production prefer
+> `GROQ_MODEL_ANSWER=openai/gpt-oss-120b`. Check <https://console.groq.com/docs/models> if a call fails.
+
+## How a question is answered
 
 ```mermaid
 flowchart TD
-    U[User question] --> G1[guard_input<br/>length, injection, unsafe, PII masking]
+    U[Question] --> G1[guard_input<br/>length, injection, unsafe, PII masking]
     G1 -- blocked --> R[refuse]
-    G1 --> L[understand_language<br/>detect Hinglish -> translate]
-    L --> N[normalise<br/>citation normaliser + IPC→BNS mapper]
+    G1 --> L[understand_language<br/>detect Hinglish/Hindi, translate, re-run guard]
+    L -- blocked --> R
+    L --> N[normalise<br/>"S. 420 IPC" -> Section 420 Indian Penal Code<br/>old->new and new->old crosswalk notes]
     N --> RT{router}
-    RT -- lookup --> LK[lookup<br/>exact section fetch]
-    RT -- mapping --> MP[mapping<br/>old law → new law]
-    RT -- situational --> E[enhance<br/>rewrite ‖ HyDE ‖ multi-query]
+    RT -- lookup --> LK[exact section fetch]
+    RT -- mapping --> MP[crosswalk sections]
+    RT -- situational --> E[rewrite + HyDE + multi-query]
     RT -- refused --> R
-    E --> RE[retrieve<br/>BM25 + Pinecone → RRF]
-    RE --> RR[rerank<br/>cross-encoder]
+    E --> RE[BM25 + dense -> RRF] --> RR[cross-encoder rerank]
     RR -- weak scores, once --> C[corrective rewrite] --> RE
     RR --> GEN
-    LK --> GEN[generate<br/>Groq, strict citation prompt]
+    LK --> GEN[generate<br/>strict citation prompt]
     MP --> GEN
-    GEN --> G2[guard_output<br/>remove fake citations, disclaimer]
-    G2 --> A[Answer + citations + run_id]
+    GEN --> G2[guard_output<br/>citation check + claim check + disclaimer]
+    G2 --> A[answer + citations + run_id]
     R --> A
 ```
 
-Each box is a LangGraph node and a child run in LangSmith. `lookup`/`mapping` are the fast paths (no search, one LLM call);
-if they find nothing they fall back to the full `situational` path.
+* **Fast paths.** "What is Section 318 of BNS?" (lookup) and "IPC 420 now?" / "BNS 318 replaced which IPC section?"
+  (mapping) skip search entirely; if they find nothing they fall back to the full search path.
+* **Output guard.** Every `[BNS-318]` in an answer must be a section that was actually retrieved; invented ones are
+  removed; an answer with no valid citation is replaced by a safe "could not find" message.
+* **Claim check** (`legal/claims.py`) goes sentence by sentence: numbers and durations must appear in the cited text, key
+  legal words must be there, a *negated* claim needs a negation in the source, and "IPC 420 is now BNS 318(4)" must
+  match the crosswalk notes. For **Hindi/Hinglish** answers (which cannot be word-matched to English statute text)
+  only the language-independent checks run (valid citation, numbers) and the sentence is flagged
+  `claim_check_limited_language`. It is a *support check*, not a proof of legal correctness: it will not catch a
+  fluent sentence that is wrong in a way that reuses the statute's own words.
+* **Streaming** sends only the guarded `final` answer by default. Set `STREAM_DRAFT_TOKENS=true` to also stream
+  unchecked draft tokens (each marked `"draft": true`).
 
-**Storage:** vectors in **Pinecone**; full section text in `data/processed/sections.jsonl` (the *docstore*); BM25 is built in memory from it at startup.
-
-## 2. Folder structure
-
-```
-nyayasearch/
-├── app/            FastAPI: main.py (factory) · config.py (settings + feature flags) · schemas.py · deps.py
-│   │               middleware.py (request-id, rate limit, body limit) · security.py (admin key)
-│   └── routes/     ask · sections (lookup + map + acts) · feedback · ingest · health (+ metrics)
-├── cache/      
-├── data/           raw/ (your PDFs) · processed/sections.jsonl · mappings/section_map.json
-├── docs/           WALKTHROUGH.md (read the code in this order) · LANGSMITH.md      
-├── enhancement/    citation_normaliser · section_mapper · ipc_bns_mapper · hinglish · rewriters (rewrite, HyDE, multi-query) · router
-├── eval/           golden_questions.jsonl (100) · metrics · variants · run_ablation · evaluators · langsmith_experiments · monitor
-├── experiments/           
-├── graph/          state · nodes · builder (the pipeline map) · pipeline (run_id, tags, streaming)
-├── guardrails/     input_guard · output_guard
-├── ingestion/      pdf_reader · section_parser (2 layouts) · acts_registry · run_ingest (CLI)
-├── legal/    
-├── llm/            groq (2 model sizes) · prompts (every prompt in one file)
-├── observability/  tracing (LangSmith helpers) · feedback · metrics · logging (JSON)
-├── retrieval/      docstore · bm25 · embeddings · chunking · pinecone_store · fusion (RRF, weighted) · reranker · hybrid
-├── scripts/        check_setup.py · ask_cli.py
-├── tests/          62 tests, no network needed
-└── ui/             Streamlit chat with streaming + thumbs up/down
-```
-
-## 3. Quick start
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate            # Windows      (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements-dev.txt
-copy .env.example .env             # Mac/Linux: cp .env.example .env     then fill in the keys
-```
-
-```bash
-python -m ingestion.run_ingest --parse-only   # PDFs in data/raw -> data/processed/sections.jsonl  (no keys needed)
-python -m scripts.check_setup                 # checks Groq, Pinecone, LangSmith, embedding model one by one
-python -m ingestion.run_ingest                # same + embeds and uploads vectors to Pinecone (creates the index)
-uvicorn app.main:app --reload                 # API -> http://localhost:8000/docs
-streamlit run ui/streamlit_app.py             # optional UI -> http://localhost:8501
-python -m pytest -q                           # 62 tests
-python -m scripts.ask_cli "my landlord is not returning my deposit" --debug
-```
-
-PDF file names expected in `data/raw/` (see `ingestion/acts_registry.py`):
-`bns_2023.pdf bnss_2023.pdf bsa_2023.pdf cpa_2019.pdf it_act_2000.pdf rti_2005.pdf mta_2021.pdf` (+ `ipc_bns_comparison.pdf`, not parsed yet).
-Missing files are skipped with a warning. Docker: `docker compose up --build`.
-
-## 4. API
+## API
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /ask` | Answer + citations + `run_id` (+ `debug` when asked) |
-| `POST /ask/stream` | Server-Sent Events: `meta → step* → token* → final` (replace streamed text with `final.answer`) |
-| `GET /section/{act}/{no}` | Direct section lookup, no LLM |
-| `GET /map/{ipc\|crpc\|iea}/{no}` | Old law → new law (`/map/ipc/420` → BNS 318) |
-| `POST /ingest` 🔒 | Upload an Act PDF: parse → BM25 + Pinecone |
-| `POST /feedback` | Thumbs up/down → LangSmith (`create_feedback(run_id, ...)`) |
-| `GET /acts` · `GET /health` · `GET /metrics` 🔒 | Indexed Acts · liveness/readiness · counters, zero-citation rate, p50/p95 |
+| `POST /ask` | Answer + citations + `run_id` (+ `debug`) |
+| `POST /ask/stream` | Server-Sent Events: `meta -> step* -> final` (`token` events only with `STREAM_DRAFT_TOKENS=true`) |
+| `GET /section/{act}/{no}` | Section text, no LLM |
+| `GET /map/{ipc\|crpc\|iea}/{no}` | Old law -> new law (`/map/ipc/420` -> BNS 318(4)) |
+| `GET /acts` | Indexed Acts and section counts |
+| `POST /feedback` | Thumbs up/down attached to the LangSmith trace |
+| `GET /v1/provisions`, `/v1/crosswalk*`, `/v1/compare/...`, `/v1/regime`, `/v1/scenario`, `/v1/review/queue` | Research API (provisions, crosswalk with verification status, old/new comparison, review queue) |
+| `GET /health`, `/health/live`, `/health/ready` | Liveness / readiness (local checks only) |
+| `POST /ingest` (admin), `GET /metrics` (admin) | Upload an Act PDF; counters, p50/p95 latency, zero-citation rate, cache hit rate |
 
-🔒 = header `X-API-Key: <ADMIN_API_KEY>`; if the key is not configured these routes are locked.
+Admin routes need `X-API-Key: <ADMIN_API_KEY>` (placeholder or short keys are refused). Set `API_KEYS=key1,key2` to
+protect `/ask`, `/ask/stream` and `/v1/*` too (open when empty).
 
-## 5. Techniques and their on/off switches (`app/config.py → PipelineConfig`)
+## Configuration
 
-Every technique is one flag, so an ablation run is a config change, not a code change (`--off hyde rewrite` in `ask_cli`, `config_overrides` in the API).
+Everything is an environment variable (see [`.env.example`](.env.example)); pipeline techniques are flags in
+`app/config.py -> PipelineConfig` so an ablation is a config change.
 
-| Flag | Technique | File |
+| Variable | Default | Meaning |
 |---|---|---|
-| `use_citation_normaliser` | "S. 420 IPC" → "Section 420 Indian Penal Code" | `enhancement/citation_normaliser.py` |
-| `use_ipc_mapper` | IPC/CrPC/IEA → BNS/BNSS/BSA, searched together | `enhancement/ipc_bns_mapper.py`, `data/mappings/section_map.json` |
-| `use_rewrite` | lay → legal wording (LLM) | `enhancement/rewriters.py` |
-| `use_hyde` | embed a hypothetical statute paragraph | `enhancement/rewriters.py` |
-| `use_multi_query` | 3 paraphrases, fused with RRF | `enhancement/rewriters.py` |
-| `use_router` | lookup / mapping / situational / refused | `enhancement/router.py` |
-| `use_hinglish` | detect + translate, answer in the user's language | `enhancement/hinglish.py` |
-| `use_corrective_retry` | weak re-rank scores → rewrite and search once more | `graph/builder.py` |
-| `use_bm25` · `use_dense` · `fusion` (`rrf`/`weighted`) · `use_rerank` | the hybrid retrieval stack | `retrieval/` |
+| `GROQ_API_KEY`, `GROQ_MODEL_FAST`, `GROQ_MODEL_ANSWER` | - | LLM access and models |
+| `VECTOR_BACKEND` | `pinecone` | `local` = numpy index on disk (fine for ~1.4k sections) |
+| `API_KEYS` | empty | Comma-separated keys for `/ask`, `/v1/*`; empty = open |
+| `ADMIN_API_KEY` | empty | Required for `/ingest`, `/metrics` (>= 16 chars, not a placeholder) |
+| `RATE_LIMIT_PER_MINUTE` | 30 | Per client, in memory (single instance) |
+| `TRUSTED_PROXY_HEADER`, `TRUSTED_PROXY_HOPS` | empty, 1 | Behind your own proxy only: the client is the Nth address **from the right** |
+| `REQUEST_DEADLINE_S` | 45 | Hard time limit per question (also applies to streaming) |
+| `CACHE_MODE` | `full` | `off` / `llm` / `full`, see [docs/CACHING.md](docs/CACHING.md) |
+| `ALLOW_CONFIG_OVERRIDES` | false | Evaluation only: lets a request change pipeline flags and bypass the cache |
+| `STREAM_DRAFT_TOKENS` | false | Stream unchecked draft tokens |
+| `MAX_UPLOAD_MB` | 120 | `/ingest` PDF size limit |
 
-## 6. Where each handbook requirement lives
+## Safety and privacy
 
-| Handbook requirement | Done in |
-|---|---|
-| Section-aware chunking, metadata (act, section, chapter*, year, old equivalent) | `ingestion/section_parser.py`, `ingestion/models.py` |
-| BM25 + dense + RRF (+ weighted experiment) + cross-encoder + metadata filters | `retrieval/*`, `retrieval/filters.py` |
-| 6 query enhancements for Project 1 (normaliser+IPC→BNS, rewrite, HyDE, multi-query, router, Hinglish) | `enhancement/*` |
-| FastAPI: Pydantic, async, streaming, `/docs`, all 5 Project-1 endpoints + `/health` | `app/` |
-| LangGraph orchestration | `graph/` |
-| LangSmith tracing, child runs named `citation_normaliser, ipc_bns_mapper, hyde, bm25_search, dense_search, rrf, rerank, llm_answer`, tags `route`/`language` | `observability/tracing.py`, `graph/pipeline.py` |
-| Custom evaluator "citation accuracy", dataset of 100 (40/40/20), experiments per variant | `eval/evaluators.py`, `eval/golden_questions.jsonl`, `eval/langsmith_experiments.py` |
-| Alert on answers with zero citations | `eval/monitor.py`, `docs/LANGSMITH.md`, `/metrics` |
-| `/feedback` → `client.create_feedback(run_id, ...)` | `app/routes/feedback.py`, `observability/feedback.py` |
-| Ablation table (dense / BM25 / hybrid / +rerank / +enhancement; quality, latency, cost) | `eval/run_ablation.py`, `eval/variants.py` |
-| Dockerfile + docker-compose, `.env`, README with diagram | root files |
-| Extras: guardrails, middleware, PII masking, rate limit, admin key, graceful degradation, JSON logs | `guardrails/`, `app/middleware.py`, `app/security.py` |
+* **Input guard:** length limit, prompt-injection phrases (re-checked after Hinglish/Hindi translation), clear requests
+  for help committing a crime, and **PII masking** (Aadhaar with checksum or an "Aadhaar" keyword, PAN, phone, email, UPI id)
+  *before* anything reaches the LLM, the cache or a trace.
+* **Untrusted text:** statute text and uploaded PDFs are treated as data: PDFs are scanned at ingest and suspicious
+  sections quarantined; links and images are stripped from answers.
+* **API hardening:** per-client rate limit, request-size limits that cannot be bypassed with chunked bodies, security
+  headers, constant-time key comparison, one ingest at a time, rollback if vector indexing fails.
+* **Refusals:** out-of-scope questions and "will I win my case?" get a refusal with a legal-aid pointer
+  (NALSA, nalsa.gov.in). "How do I file a case?" is answered (it asks for procedure, not a prediction).
 
-\* `chapter` is not extracted yet (needs tracking "CHAPTER X" lines) - see limitations.
-
-## 7. Guardrails and middleware
-
-* **Input guard** - length, control characters, prompt-injection phrases, clear crime-facilitation requests, **PII masking** (Aadhaar, PAN, phone, email) *before* anything reaches the LLM or a LangSmith trace.
-* **Output guard** - every `[ID]` in an answer must be a section that was actually retrieved; fake ones are removed; no valid citation → safe "could not find" message; disclaimer always added; unretrieved section numbers are flagged.
-* **Router refusals** - out-of-scope questions and "will I win my case?" get a safe answer with a legal-aid pointer.
-* **Middleware** - request id + timing header, JSON access log, per-IP rate limit, request body limit, CORS. **Graceful degradation**: Pinecone down → BM25-only with a `dense_unavailable` flag; Groq down → friendly message.
-
-## 8. Monitoring in LangSmith (what to show in the demo)
-
-Open one trace of `nyayasearch_ask`: question → `guard_input` → `understand_language` → `normalise` (`citation_normaliser`, `ipc_bns_mapper`) → `router` → `enhance` (`query_rewriter`, `hyde`) → `retrieve` (`bm25_search`, `dense_search`, `rrf`) → `rerank` → `generate` (`llm_answer`) → `guard_output`, with latency and tokens per step.
-Tags: `route:*`, `lang:*`, `flag:*`. Metadata: detected refs, number of queries, top re-rank score, `zero_citations`. Details and alert setup: `docs/LANGSMITH.md`.
-
-## 9. Evaluation
+## Evaluation
 
 ```bash
-python -m eval.build_golden                       # rebuild the 100-question golden set from the parsed data
-python -m eval.run_ablation                       # 5 core rows (retrieval only, cheap)
-python -m eval.run_ablation --all                 # + leave-one-out row for every technique
-python -m eval.langsmith_experiments --retrieval-only    # dataset + one LangSmith experiment per variant
+make test            # 334 tests, no network or keys needed (~7 s), CI enforces >= 75% coverage (81% today)
+make bench           # offline benchmark: rule-based reference system, 106 questions
+make bench-api       # full pipeline against a running API (needs Groq; server with ALLOW_CONFIG_OVERRIDES=true)
+python -m eval.run_ablation            # retrieval ablation: dense / BM25 / hybrid / +rerank / +enhancement
 ```
 
-**Numbers I measured offline** on the real parsed Acts (BM25 only, no LLM, no Pinecone - the only part that can run without keys), hit@5 on the golden set:
+The benchmark ([`eval/benchmark/`](eval/benchmark)) has 106 questions in 10 categories and is scored by
+deterministic rubrics (no LLM judge). **All gold answers are author-drafted and still pending legal review**, so treat
+scores as an engineering regression signal, not a legal accuracy claim. Service outages are reported as
+*infrastructure failures* and are never counted as wrong answers.
 
-| variant | exact | situational | mapping |
-|---|---|---|---|
-| BM25 only, no enhancement | 0.55 | 0.62 | 0.00 |
-| + router + citation normaliser + IPC→BNS mapper | **1.00** | 0.62 | **1.00** |
+Last measured full-pipeline run (2026-12-21, **before** the v2.1 validator and reverse-mapping fixes):
 
-Situational questions are expected to improve with dense search, HyDE, rewrite and the re-ranker - **those rows need your keys, run `eval.run_ablation` to get them.** The table is the project's core deliverable.
+| | correct | note |
+|---|---|---|
+| All items | 51 / 106 = 48.1% | 10 answers were Groq outages ("service unavailable") |
+| Excluding outages | 51 / 96 = 53.1% | |
+| exact lookup / subsection lookup | 13/15, 9/12 | |
+| old -> new mapping / reverse mapping | 7/19, 1/11 | the two weak spots that v2.1 targets |
+| Latency | median 7.5 s, p95 22.6 s | |
 
-## 10. Honest notes and limitations
+The rule-based reference scores 70/106 (66%) offline, but its patterns were written against this benchmark's phrasing,
+so it is an upper bound for rules, not a fair competitor. **Re-run `make bench-api` to measure v2.1**; see
+[CHANGELOG.md](CHANGELOG.md) for what changed and [`eval/benchmark/results/REPORT.md`](eval/benchmark/results/REPORT.md)
+for the generated report.
 
-* **Tested here:** 62 unit/integration tests with fake LLMs/Pinecone/re-ranker (parser, normaliser, guardrails, router, whole graph, streaming, API, eval code), the parser on the real PDFs, and BM25 on the golden set. **Not tested here (no keys/network):** real Groq, Pinecone, LangSmith, the embedding model and the cross-encoder. Run `python -m scripts.check_setup` first.
-* **BSA** is configured but its PDF was not available when this was built, so it is not in `sections.jsonl`. Put `bsa_2023.pdf` in `data/raw/` and re-run ingestion; check the section count (expected ~170, set in `acts_registry.py`).
-* **Mapping table:** IPC→BNS (107) and CrPC→BNSS (28) were checked against section titles parsed from the PDFs. **Evidence Act→BSA (9) is NOT verified** and is flagged `verified: false`. Always confirm against the official table (`ipc_bns_comparison.pdf`, still unparsed - half its pages are scans).
-* **Model Tenancy Act** is a *model law* template for states, not a central Act; its PDF has margin headings that remain inside chunk text.
-* `chapter` metadata is not extracted. The Constitution ("Article 21") is detected but not indexed.
-* `grade_threshold` (-2.0) for the corrective retry is a starting guess - tune it on your golden set.
-* Rate limiting is in-memory (one instance). No chat memory across turns (`session_id` is only a trace tag).
-* Groq model names change; check `console.groq.com/docs/models` if a call fails.
+## Data status
+
+| | |
+|---|---|
+| Sections indexed | BNSS 531, BNS 358, BSA 170, ITA 124, CPA 107, MTA 47, RTI 31 (as on dates in the parsed PDFs) |
+| Crosswalk entries | 394 (IPC 212, CrPC 87, Evidence Act 93, new provisions 2) |
+| Verification | **0 human-verified**, 168 machine-checked, 226 unverified. Machine-checked means the new-law side exists and the headings look alike: *not* legal verification |
+| Status | 142 direct equivalent, 29 modified, 219 `not_yet_verified`, 2 no direct equivalent, 2 new provision |
+| OCR | 406 automatic text corrections are logged in `data/review/ocr_corrections.jsonl`, pending review |
+
+To raise these numbers a reviewer must sign off entries against the official text:
+`make review-pack` exports a CSV, the decision goes into `data/review/crosswalk_reviews.jsonl`,
+`make check-reviews` validates it. Details: [docs/DATA_VERIFICATION.md](docs/DATA_VERIFICATION.md).
+
+## Adding or refreshing an Act
+
+```bash
+python -m ingestion.run_ingest --acts BNS RTI          # from PDFs in data/raw (names in ingestion/acts_registry.py)
+curl -H "X-API-Key: $ADMIN_API_KEY" -F file=@act.pdf -F short=XYZ -F act_name="..." -F year=2024 \
+     -F replace=true http://localhost:8000/ingest      # replace=true backs up sections.jsonl and clears the old vectors
+```
+
+The source PDFs are not stored in the repository (`data/raw/*.pdf` is git-ignored); download them from
+[India Code](https://www.indiacode.nic.in). The IPC-BNS comparison PDF is large and half scanned.
+
+## Known limitations
+
+* Mappings are unreviewed (above). Old-law (IPC/CrPC/Evidence Act) *text* is not ingested, so "did the punishment
+  change?" is answered only from reviewed change facts, otherwise the answer says it cannot be determined.
+* Case law, amendments after the PDF dates, and the Constitution are not indexed.
+* Claim check is lexical (see above); Hindi/Hinglish answers get fewer checks than English ones.
+* Rate limiting and caches are per process; run one instance, or move them to Redis before scaling out.
+* `chapter` metadata is not extracted. No conversation memory (`session_id` is only a trace tag).
+* Latency is dominated by 3-5 LLM calls (median ~7.5 s measured on Groq).
+
+## Repository map
+
+```
+app/            FastAPI app: routes, middleware, security, settings (+ PipelineConfig feature flags)
+graph/          LangGraph pipeline: nodes, builder (the map), pipeline (run ids, streaming, caching, deadline)
+enhancement/    citation normaliser, IPC<->BNS mapping, Hinglish, query rewriting, router
+retrieval/      docstore, BM25, embeddings, Pinecone + local store, RRF fusion, re-ranker
+guardrails/     input guard (PII, injection), output guard (citations), untrusted-text defences
+legal/          statutes, crosswalk v2, claim validator, comparison, review log
+cache/          KV cache, semantic cache, manager      llm/  Groq clients + prompts
+ingestion/      PDF -> sections          scripts/  CLI tools (setup check, review packet, index build ...)
+eval/           benchmark (106 q), golden set, ablation, RAGAS, LangSmith experiments
+ui/             Streamlit chat + research pages      tests/  334 offline tests      docs/  see below
+```
+
+Docs: [WALKTHROUGH](docs/WALKTHROUGH.md) (read the code in this order) - [CACHING](docs/CACHING.md) -
+[LANGSMITH](docs/LANGSMITH.md) (tracing, alerts) - [DATA_VERIFICATION](docs/DATA_VERIFICATION.md) -
+[CHANGELOG](CHANGELOG.md).
+
+## License
+
+Code: [MIT](LICENSE). The statute texts in `data/` are public Government of India documents, included for convenience;
+they are not an official source. Always check the official text before relying on anything here.

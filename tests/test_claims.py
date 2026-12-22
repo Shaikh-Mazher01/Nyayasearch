@@ -1,4 +1,4 @@
-from legal.claims import quantities, validate_answer, should_abstain
+from legal.claims import quantities, should_abstain, validate_answer
 
 P = {"BNS-318": "318. Cheating.\u2014(1) Whoever, by deceiving any person, fraudulently or dishonestly induces delivery of property, is said to cheat. "
                 "(2) Whoever cheats shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both. "

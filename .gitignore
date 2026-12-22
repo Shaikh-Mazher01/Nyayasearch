@@ -13,3 +13,10 @@ data/cache
 data/processed/cache/
 data/processed/feedback.jsonl
 eval/results/
+
+# local build / tooling
+.coverage
+htmlcov/
+data/review/review_packet.csv
+*.zip
+*.bak

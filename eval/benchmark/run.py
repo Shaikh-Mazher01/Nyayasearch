@@ -1,10 +1,12 @@
 """python -m eval.benchmark.run --system deterministic [--repeats N] [--out DIR]
+python -m eval.benchmark.run --system nyaya-api --base-url http://localhost:8000 --pause 2   (needs ALLOW_CONFIG_OVERRIDES=true)
 
 Writes results/<system>-<UTC time>.json containing dataset hash, system info, per-item scores and aggregates with 95% CIs.
 Reports are produced from these files only (report.py)."""
 import argparse
 import hashlib
 import json
+import os
 import platform
 import statistics
 import sys
@@ -15,11 +17,11 @@ from pathlib import Path
 
 from eval.benchmark.questions import ITEMS
 from eval.benchmark.scoring import mapping_precision_recall, retrieval_metrics, score
-from eval.benchmark.systems import BM25Only, Deterministic, NyayaAPI, OpenAICompat, Replay
+from eval.benchmark.systems import BM25Only, Deterministic, NyayaAPI, OpenAICompat, Replay, ServiceUnavailable
 from observability.stats import bootstrap_ci, wilson_interval
 
 RESULTS = Path(__file__).resolve().parent / "results"
-CODE_VERSION = "2.0.0"
+CODE_VERSION = "2.1.0"
 
 
 def _pct(values, p):
@@ -34,7 +36,7 @@ def dataset_hash() -> str:
     return hashlib.sha256(json.dumps([i.model_dump(mode="json") for i in ITEMS], sort_keys=True).encode()).hexdigest()[:16]
 
 
-def aggregate(scored: list[dict], outputs: dict, items) -> dict:
+def aggregate(scored: list[dict], outputs: dict, items, infra_failures: list[dict] | None = None) -> dict:
     n = len(scored)
     ok = sum(s["correct"] for s in scored)
     lo, hi = wilson_interval(ok, n)
@@ -51,6 +53,8 @@ def aggregate(scored: list[dict], outputs: dict, items) -> dict:
     costs = [s["cost_usd"] for s in scored if s["cost_usd"] is not None]
     ci = lambda vals: [round(x, 3) for x in bootstrap_ci(vals)] if len(vals) > 1 else None
     return {
+        "infrastructure_failures": {"n": len(infra_failures or []), "items": infra_failures or [],
+                                    "note": "not scored: the system was unavailable, which says nothing about answer quality"},
         "n_items": n, "correct": ok, "accuracy": round(ok / n, 4), "accuracy_ci95_wilson": [round(lo, 4), round(hi, 4)],
         "mean_score": round(statistics.mean(s["score"] for s in scored), 4), "mean_score_ci95_bootstrap": ci([s["score"] for s in scored]),
         "by_category": {c: {"n": len(v), "correct": sum(x["correct"] for x in v), "mean_score": round(statistics.mean(x["score"] for x in v), 3),
@@ -77,7 +81,7 @@ def build_system(args):
     if args.system == "openai":
         return OpenAICompat(args.model, args.base_url, args.key_env, args.price_in, args.price_out, args.temperature)
     if args.system == "nyaya-api":
-        return NyayaAPI(args.base_url)
+        return NyayaAPI(args.base_url, os.environ.get(args.nyaya_key_env, ""), args.retries, pause_s=args.pause)
     if args.system == "replay":
         return Replay(args.model, Path(args.replay_file))
     raise SystemExit(f"unknown system {args.system}")
@@ -86,12 +90,17 @@ def build_system(args):
 def run(system, items, repeats: int = 1) -> dict:
     all_runs = []
     for rep in range(repeats):
-        outputs, scored = {}, []
+        outputs, scored, failed = {}, [], []
         for it in items:
-            out = system.answer_for(it.id) if hasattr(system, "answer_for") else system.answer(it.question)
+            try:
+                out = system.answer_for(it.id) if hasattr(system, "answer_for") else system.answer(it.question)
+            except ServiceUnavailable as exc:
+                failed.append({"id": it.id, "category": it.category, "error": str(exc)})
+                continue
             outputs[it.id] = out
             scored.append(score(it, out))
-        all_runs.append({"repeat": rep + 1, "aggregate": aggregate(scored, outputs, items), "items": scored,
+        answered = [it for it in items if it.id in outputs]
+        all_runs.append({"repeat": rep + 1, "aggregate": aggregate(scored, outputs, answered, failed), "items": scored,
                          "answers": {k: {"answer": v.answer, "citations": v.citations} for k, v in outputs.items()}})
     return {"runs": all_runs}
 
@@ -103,6 +112,9 @@ def main(argv=None) -> Path:
     ap.add_argument("--key-env", default="OPENAI_API_KEY"), ap.add_argument("--price-in", type=float, default=0.0)
     ap.add_argument("--price-out", type=float, default=0.0), ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--replay-file", default=""), ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--nyaya-key-env", default="NYAYA_API_KEY", help="env var holding the X-API-Key for --system nyaya-api")
+    ap.add_argument("--retries", type=int, default=4, help="nyaya-api: retries per question on 429/5xx/llm_error")
+    ap.add_argument("--pause", type=float, default=0.0, help="nyaya-api: seconds to wait after each question (rate limits)")
     ap.add_argument("--out", default=str(RESULTS))
     args = ap.parse_args(argv)
     system = build_system(args)
@@ -118,7 +130,9 @@ def main(argv=None) -> Path:
     path = out_dir / f"{safe}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json"
     path.write_text(json.dumps({"meta": meta, **body}, indent=1, ensure_ascii=False), encoding="utf-8")
     a = body["runs"][0]["aggregate"]
-    print(f"{system.name}: accuracy {a['accuracy']} CI95 {a['accuracy_ci95_wilson']} mean_score {a['mean_score']} -> {path}")
+    skipped = a["infrastructure_failures"]["n"]
+    print(f"{system.name}: accuracy {a['accuracy']} CI95 {a['accuracy_ci95_wilson']} mean_score {a['mean_score']} "
+          f"(scored {a['n_items']}, infrastructure failures {skipped}) -> {path}")
     return path
 
 

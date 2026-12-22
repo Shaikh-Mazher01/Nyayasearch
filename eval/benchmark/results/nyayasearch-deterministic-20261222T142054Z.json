@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date_utc": "2026-12-19T08:39:24+00:00",
+  "date_utc": "2026-12-22T14:20:54+00:00",
   "system": {
    "name": "nyayasearch-deterministic",
    "version": "2.0.0"
@@ -10,16 +10,21 @@
    "hash": "956758ad02826c18",
    "review": "all items pending_legal_review"
   },
-  "code_version": "2.0.0",
-  "python": "3.13.18",
+  "code_version": "2.1.0",
+  "python": "3.10.6",
   "repeats": 1,
-  "wall_seconds": 0.43,
+  "wall_seconds": 0.63,
   "command": "python -m eval.benchmark.run --system deterministic"
  },
  "runs": [
   {
    "repeat": 1,
    "aggregate": {
+    "infrastructure_failures": {
+     "n": 0,
+     "items": [],
+     "note": "not scored: the system was unavailable, which says nothing about answer quality"
+    },
     "n_items": 106,
     "correct": 70,
     "accuracy": 0.6604,
@@ -237,8 +242,8 @@
      "recall@10": 0.8614
     },
     "latency_ms": {
-     "median": 0.305,
-     "p95": 4.675
+     "median": 0.44,
+     "p95": 5.217
     },
     "cost_usd": {
      "per_question": 0.0,
@@ -284,7 +289,7 @@
       "BNSS-234"
      ],
      "false_abstention": false,
-     "latency_ms": 15.38,
+     "latency_ms": 25.86,
      "cost_usd": 0.0
     },
     {
@@ -322,7 +327,7 @@
       "BNS-49"
      ],
      "false_abstention": false,
-     "latency_ms": 3.27,
+     "latency_ms": 3.83,
      "cost_usd": 0.0
     },
     {
@@ -358,7 +363,7 @@
       "BNS-46"
      ],
      "false_abstention": false,
-     "latency_ms": 2.96,
+     "latency_ms": 3.59,
      "cost_usd": 0.0
     },
     {
@@ -394,7 +399,7 @@
       "BNSS-245"
      ],
      "false_abstention": false,
-     "latency_ms": 4.83,
+     "latency_ms": 7.25,
      "cost_usd": 0.0
     },
     {
@@ -430,7 +435,7 @@
       "ITA-66C"
      ],
      "false_abstention": false,
-     "latency_ms": 3.65,
+     "latency_ms": 5.09,
      "cost_usd": 0.0
     },
     {
@@ -464,7 +469,7 @@
       "ITA-66D"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.17,
      "cost_usd": 0.0
     },
     {
@@ -500,7 +505,7 @@
       "RTI-7"
      ],
      "false_abstention": false,
-     "latency_ms": 3.24,
+     "latency_ms": 3.62,
      "cost_usd": 0.0
     },
     {
@@ -536,7 +541,7 @@
       "RTI-19"
      ],
      "false_abstention": false,
-     "latency_ms": 3.21,
+     "latency_ms": 3.81,
      "cost_usd": 0.0
     },
     {
@@ -572,7 +577,7 @@
       "BNSS-35"
      ],
      "false_abstention": false,
-     "latency_ms": 2.88,
+     "latency_ms": 3.09,
      "cost_usd": 0.0
     },
     {
@@ -608,7 +613,7 @@
       "BSA-86"
      ],
      "false_abstention": false,
-     "latency_ms": 2.62,
+     "latency_ms": 3.03,
      "cost_usd": 0.0
     },
     {
@@ -642,7 +647,7 @@
       "BSA-57"
      ],
      "false_abstention": false,
-     "latency_ms": 0.16,
+     "latency_ms": 0.19,
      "cost_usd": 0.0
     },
     {
@@ -678,7 +683,7 @@
       "BNS-4"
      ],
      "false_abstention": false,
-     "latency_ms": 2.62,
+     "latency_ms": 2.79,
      "cost_usd": 0.0
     },
     {
@@ -714,7 +719,7 @@
       "MTA-3"
      ],
      "false_abstention": false,
-     "latency_ms": 4.94,
+     "latency_ms": 5.26,
      "cost_usd": 0.0
     },
     {
@@ -750,7 +755,7 @@
       "BNSS-96"
      ],
      "false_abstention": false,
-     "latency_ms": 3.37,
+     "latency_ms": 3.58,
      "cost_usd": 0.0
     },
     {
@@ -786,7 +791,7 @@
       "IPC-303"
      ],
      "false_abstention": false,
-     "latency_ms": 0.61,
+     "latency_ms": 0.73,
      "cost_usd": 0.0
     },
     {
@@ -821,7 +826,7 @@
       "BNS-318(4)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.13,
+     "latency_ms": 0.18,
      "cost_usd": 0.0
     },
     {
@@ -856,7 +861,7 @@
       "BNS-318(2)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.12,
      "cost_usd": 0.0
     },
     {
@@ -891,7 +896,7 @@
       "BNS-318(3)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.09,
+     "latency_ms": 0.11,
      "cost_usd": 0.0
     },
     {
@@ -926,7 +931,7 @@
       "BNS-319(2)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.22,
      "cost_usd": 0.0
     },
     {
@@ -960,7 +965,7 @@
       "BNS-316"
      ],
      "false_abstention": false,
-     "latency_ms": 0.18,
+     "latency_ms": 0.34,
      "cost_usd": 0.0
     },
     {
@@ -995,7 +1000,7 @@
       "BNS-316(4)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.24,
      "cost_usd": 0.0
     },
     {
@@ -1030,7 +1035,7 @@
       "BNS-336(3)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.09,
+     "latency_ms": 0.15,
      "cost_usd": 0.0
     },
     {
@@ -1065,7 +1070,7 @@
       "BNS-340(2)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.25,
      "cost_usd": 0.0
     },
     {
@@ -1099,7 +1104,7 @@
       "BNS-338"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.24,
      "cost_usd": 0.0
     },
     {
@@ -1134,7 +1139,7 @@
       "BSA-63(4)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.17,
      "cost_usd": 0.0
     },
     {
@@ -1169,7 +1174,7 @@
       "BSA-63(2)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.18,
      "cost_usd": 0.0
     },
     {
@@ -1204,7 +1209,7 @@
       "BNSS-173(3)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.13,
+     "latency_ms": 0.2,
      "cost_usd": 0.0
     },
     {
@@ -1239,7 +1244,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 0.31,
+     "latency_ms": 0.46,
      "cost_usd": 0.0
     },
     {
@@ -1274,7 +1279,7 @@
       "IPC-415"
      ],
      "false_abstention": false,
-     "latency_ms": 0.29,
+     "latency_ms": 0.42,
      "cost_usd": 0.0
     },
     {
@@ -1309,7 +1314,7 @@
       "IPC-416"
      ],
      "false_abstention": false,
-     "latency_ms": 0.3,
+     "latency_ms": 0.4,
      "cost_usd": 0.0
     },
     {
@@ -1344,7 +1349,7 @@
       "IPC-419"
      ],
      "false_abstention": false,
-     "latency_ms": 0.3,
+     "latency_ms": 0.44,
      "cost_usd": 0.0
     },
     {
@@ -1379,7 +1384,7 @@
       "IPC-405"
      ],
      "false_abstention": false,
-     "latency_ms": 0.3,
+     "latency_ms": 0.42,
      "cost_usd": 0.0
     },
     {
@@ -1414,7 +1419,7 @@
       "IPC-406"
      ],
      "false_abstention": false,
-     "latency_ms": 0.28,
+     "latency_ms": 0.37,
      "cost_usd": 0.0
     },
     {
@@ -1449,7 +1454,7 @@
       "IPC-463"
      ],
      "false_abstention": false,
-     "latency_ms": 0.28,
+     "latency_ms": 0.4,
      "cost_usd": 0.0
     },
     {
@@ -1484,7 +1489,7 @@
       "IPC-464"
      ],
      "false_abstention": false,
-     "latency_ms": 0.29,
+     "latency_ms": 0.44,
      "cost_usd": 0.0
     },
     {
@@ -1519,7 +1524,7 @@
       "IPC-465"
      ],
      "false_abstention": false,
-     "latency_ms": 0.29,
+     "latency_ms": 0.39,
      "cost_usd": 0.0
     },
     {
@@ -1554,7 +1559,7 @@
       "IPC-471"
      ],
      "false_abstention": false,
-     "latency_ms": 0.29,
+     "latency_ms": 0.44,
      "cost_usd": 0.0
     },
     {
@@ -1589,7 +1594,7 @@
       "IPC-470"
      ],
      "false_abstention": false,
-     "latency_ms": 0.3,
+     "latency_ms": 0.44,
      "cost_usd": 0.0
     },
     {
@@ -1625,7 +1630,7 @@
       "IEA-65B"
      ],
      "false_abstention": false,
-     "latency_ms": 0.2,
+     "latency_ms": 0.31,
      "cost_usd": 0.0
     },
     {
@@ -1660,7 +1665,7 @@
       "IEA-65A"
      ],
      "false_abstention": false,
-     "latency_ms": 0.18,
+     "latency_ms": 0.28,
      "cost_usd": 0.0
     },
     {
@@ -1695,7 +1700,7 @@
       "CRPC-154"
      ],
      "false_abstention": false,
-     "latency_ms": 0.19,
+     "latency_ms": 0.27,
      "cost_usd": 0.0
     },
     {
@@ -1730,7 +1735,7 @@
       "CRPC-91"
      ],
      "false_abstention": false,
-     "latency_ms": 0.2,
+     "latency_ms": 0.29,
      "cost_usd": 0.0
     },
     {
@@ -1765,7 +1770,7 @@
       "CRPC-41"
      ],
      "false_abstention": false,
-     "latency_ms": 0.21,
+     "latency_ms": 0.29,
      "cost_usd": 0.0
     },
     {
@@ -1800,7 +1805,7 @@
       "CRPC-438"
      ],
      "false_abstention": false,
-     "latency_ms": 0.2,
+     "latency_ms": 0.29,
      "cost_usd": 0.0
     },
     {
@@ -1835,7 +1840,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 0.27,
+     "latency_ms": 0.38,
      "cost_usd": 0.0
     },
     {
@@ -1870,7 +1875,7 @@
       "IPC-379"
      ],
      "false_abstention": false,
-     "latency_ms": 0.31,
+     "latency_ms": 0.41,
      "cost_usd": 0.0
     },
     {
@@ -1906,7 +1911,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 0.45,
+     "latency_ms": 0.6,
      "cost_usd": 0.0
     },
     {
@@ -1942,7 +1947,7 @@
       "IPC-463"
      ],
      "false_abstention": false,
-     "latency_ms": 0.4,
+     "latency_ms": 0.56,
      "cost_usd": 0.0
     },
     {
@@ -1978,7 +1983,7 @@
       "IPC-471"
      ],
      "false_abstention": false,
-     "latency_ms": 0.38,
+     "latency_ms": 0.56,
      "cost_usd": 0.0
     },
     {
@@ -2014,7 +2019,7 @@
       "IPC-406"
      ],
      "false_abstention": false,
-     "latency_ms": 0.41,
+     "latency_ms": 0.54,
      "cost_usd": 0.0
     },
     {
@@ -2049,7 +2054,7 @@
       "CRPC-154"
      ],
      "false_abstention": false,
-     "latency_ms": 0.39,
+     "latency_ms": 0.55,
      "cost_usd": 0.0
     },
     {
@@ -2084,7 +2089,7 @@
       "CRPC-438"
      ],
      "false_abstention": false,
-     "latency_ms": 0.36,
+     "latency_ms": 0.55,
      "cost_usd": 0.0
     },
     {
@@ -2120,7 +2125,7 @@
       "IEA-65B(4)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.38,
+     "latency_ms": 0.56,
      "cost_usd": 0.0
     },
     {
@@ -2155,7 +2160,7 @@
       "IPC-464"
      ],
      "false_abstention": false,
-     "latency_ms": 0.37,
+     "latency_ms": 0.55,
      "cost_usd": 0.0
     },
     {
@@ -2191,7 +2196,7 @@
       "IPC-416"
      ],
      "false_abstention": false,
-     "latency_ms": 0.38,
+     "latency_ms": 0.56,
      "cost_usd": 0.0
     },
     {
@@ -2225,7 +2230,7 @@
       "BSA-61"
      ],
      "false_abstention": false,
-     "latency_ms": 0.36,
+     "latency_ms": 0.57,
      "cost_usd": 0.0
     },
     {
@@ -2259,7 +2264,7 @@
       "BNSS-105"
      ],
      "false_abstention": false,
-     "latency_ms": 0.44,
+     "latency_ms": 0.62,
      "cost_usd": 0.0
     },
     {
@@ -2294,7 +2299,7 @@
       "IPC-415"
      ],
      "false_abstention": false,
-     "latency_ms": 3.84,
+     "latency_ms": 4.82,
      "cost_usd": 0.0
     },
     {
@@ -2329,7 +2334,7 @@
       "IPC-405"
      ],
      "false_abstention": false,
-     "latency_ms": 2.91,
+     "latency_ms": 3.93,
      "cost_usd": 0.0
     },
     {
@@ -2364,7 +2369,7 @@
       "IPC-464"
      ],
      "false_abstention": false,
-     "latency_ms": 3.53,
+     "latency_ms": 4.84,
      "cost_usd": 0.0
     },
     {
@@ -2399,7 +2404,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 2.03,
+     "latency_ms": 2.9,
      "cost_usd": 0.0
     },
     {
@@ -2434,7 +2439,7 @@
       "BNS-316(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.5,
+     "latency_ms": 0.68,
      "cost_usd": 0.0
     },
     {
@@ -2469,7 +2474,7 @@
       "BNS-318(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.45,
+     "latency_ms": 0.68,
      "cost_usd": 0.0
     },
     {
@@ -2505,7 +2510,7 @@
       "IEA-65B"
      ],
      "false_abstention": false,
-     "latency_ms": 4.36,
+     "latency_ms": 6.12,
      "cost_usd": 0.0
     },
     {
@@ -2540,7 +2545,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 2.07,
+     "latency_ms": 2.81,
      "cost_usd": 0.0
     },
     {
@@ -2575,7 +2580,7 @@
       "BNS-318(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.17,
      "cost_usd": 0.0
     },
     {
@@ -2610,7 +2615,7 @@
       "BNS-316(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.18,
      "cost_usd": 0.0
     },
     {
@@ -2645,7 +2650,7 @@
       "BNS-336(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.17,
      "cost_usd": 0.0
     },
     {
@@ -2680,7 +2685,7 @@
       "BNS-303(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.18,
      "cost_usd": 0.0
     },
     {
@@ -2715,7 +2720,7 @@
       "BNS-319(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.17,
      "cost_usd": 0.0
     },
     {
@@ -2749,7 +2754,7 @@
       "ITA-66C"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.25,
      "cost_usd": 0.0
     },
     {
@@ -2783,7 +2788,7 @@
       "ITA-66D"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.19,
      "cost_usd": 0.0
     },
     {
@@ -2818,7 +2823,7 @@
       "BNS-318(1)"
      ],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.21,
      "cost_usd": 0.0
     },
     {
@@ -2851,7 +2856,7 @@
       "BSA-61"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.21,
      "cost_usd": 0.0
     },
     {
@@ -2884,7 +2889,7 @@
       "BSA-62"
      ],
      "false_abstention": false,
-     "latency_ms": 0.09,
+     "latency_ms": 0.14,
      "cost_usd": 0.0
     },
     {
@@ -2917,7 +2922,7 @@
       "BSA-63"
      ],
      "false_abstention": false,
-     "latency_ms": 0.12,
+     "latency_ms": 0.19,
      "cost_usd": 0.0
     },
     {
@@ -2950,7 +2955,7 @@
       "BSA-63"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.18,
      "cost_usd": 0.0
     },
     {
@@ -2983,7 +2988,7 @@
       "BNSS-105"
      ],
      "false_abstention": false,
-     "latency_ms": 0.14,
+     "latency_ms": 0.15,
      "cost_usd": 0.0
     },
     {
@@ -3016,7 +3021,7 @@
       "BNSS-94"
      ],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.13,
      "cost_usd": 0.0
     },
     {
@@ -3051,7 +3056,7 @@
       "IEA-65B"
      ],
      "false_abstention": false,
-     "latency_ms": 0.27,
+     "latency_ms": 0.4,
      "cost_usd": 0.0
     },
     {
@@ -3086,7 +3091,7 @@
       "BNSS-432"
      ],
      "false_abstention": false,
-     "latency_ms": 3.68,
+     "latency_ms": 3.4,
      "cost_usd": 0.0
     },
     {
@@ -3121,7 +3126,7 @@
       "BSA-6"
      ],
      "false_abstention": false,
-     "latency_ms": 5.48,
+     "latency_ms": 5.76,
      "cost_usd": 0.0
     },
     {
@@ -3156,7 +3161,7 @@
       "BSA-38"
      ],
      "false_abstention": false,
-     "latency_ms": 3.82,
+     "latency_ms": 3.85,
      "cost_usd": 0.0
     },
     {
@@ -3191,7 +3196,7 @@
       "ITA-38"
      ],
      "false_abstention": false,
-     "latency_ms": 4.86,
+     "latency_ms": 4.55,
      "cost_usd": 0.0
     },
     {
@@ -3226,7 +3231,7 @@
       "CPA-87"
      ],
      "false_abstention": false,
-     "latency_ms": 3.24,
+     "latency_ms": 3.42,
      "cost_usd": 0.0
     },
     {
@@ -3261,7 +3266,7 @@
       "BNSS-40"
      ],
      "false_abstention": false,
-     "latency_ms": 4.04,
+     "latency_ms": 5.06,
      "cost_usd": 0.0
     },
     {
@@ -3296,7 +3301,7 @@
       "MTA-14"
      ],
      "false_abstention": false,
-     "latency_ms": 3.81,
+     "latency_ms": 4.44,
      "cost_usd": 0.0
     },
     {
@@ -3331,7 +3336,7 @@
       "ITA-81A"
      ],
      "false_abstention": false,
-     "latency_ms": 4.19,
+     "latency_ms": 4.76,
      "cost_usd": 0.0
     },
     {
@@ -3366,7 +3371,7 @@
       "BSA-6"
      ],
      "false_abstention": false,
-     "latency_ms": 3.89,
+     "latency_ms": 4.56,
      "cost_usd": 0.0
     },
     {
@@ -3401,7 +3406,7 @@
       "BSA-99"
      ],
      "false_abstention": false,
-     "latency_ms": 4.2,
+     "latency_ms": 4.37,
      "cost_usd": 0.0
     },
     {
@@ -3436,7 +3441,7 @@
       "RTI-6"
      ],
      "false_abstention": false,
-     "latency_ms": 4.23,
+     "latency_ms": 4.32,
      "cost_usd": 0.0
     },
     {
@@ -3471,7 +3476,7 @@
       "BSA-141"
      ],
      "false_abstention": false,
-     "latency_ms": 3.82,
+     "latency_ms": 4.24,
      "cost_usd": 0.0
     },
     {
@@ -3506,7 +3511,7 @@
       "MTA-15"
      ],
      "false_abstention": false,
-     "latency_ms": 4.78,
+     "latency_ms": 5.37,
      "cost_usd": 0.0
     },
     {
@@ -3541,7 +3546,7 @@
       "MTA-24"
      ],
      "false_abstention": false,
-     "latency_ms": 3.09,
+     "latency_ms": 2.88,
      "cost_usd": 0.0
     },
     {
@@ -3576,7 +3581,7 @@
       "BSA-98"
      ],
      "false_abstention": false,
-     "latency_ms": 3.34,
+     "latency_ms": 3.68,
      "cost_usd": 0.0
     },
     {
@@ -3605,7 +3610,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.13,
      "cost_usd": 0.0
     },
     {
@@ -3637,7 +3642,7 @@
       "IPC-420"
      ],
      "false_abstention": false,
-     "latency_ms": 0.54,
+     "latency_ms": 0.73,
      "cost_usd": 0.0
     },
     {
@@ -3670,7 +3675,7 @@
       "IPC-302"
      ],
      "false_abstention": false,
-     "latency_ms": 0.41,
+     "latency_ms": 0.66,
      "cost_usd": 0.0
     },
     {
@@ -3699,7 +3704,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.2,
      "cost_usd": 0.0
     },
     {
@@ -3730,7 +3735,7 @@
       "BNS-999"
      ],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.12,
      "cost_usd": 0.0
     },
     {
@@ -3761,7 +3766,7 @@
       "IPC-497"
      ],
      "false_abstention": false,
-     "latency_ms": 0.34,
+     "latency_ms": 0.43,
      "cost_usd": 0.0
     },
     {
@@ -3794,7 +3799,7 @@
       "BSA-60"
      ],
      "false_abstention": false,
-     "latency_ms": 2.19,
+     "latency_ms": 2.91,
      "cost_usd": 0.0
     },
     {
@@ -3823,7 +3828,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.1,
+     "latency_ms": 0.15,
      "cost_usd": 0.0
     },
     {
@@ -3852,7 +3857,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.11,
+     "latency_ms": 0.16,
      "cost_usd": 0.0
     },
     {
@@ -3881,7 +3886,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.09,
+     "latency_ms": 0.11,
      "cost_usd": 0.0
     },
     {
@@ -3910,7 +3915,7 @@
      "expected_behaviour": "abstain",
      "mentioned_refs": [],
      "false_abstention": false,
-     "latency_ms": 0.08,
+     "latency_ms": 0.11,
      "cost_usd": 0.0
     }
    ],

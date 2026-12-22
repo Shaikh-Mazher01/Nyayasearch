@@ -83,8 +83,7 @@ def build_metrics(settings, model: str, api_key: str, base_url: str) -> dict:
     from openai import AsyncOpenAI
     from ragas.embeddings import HuggingFaceEmbeddings
     from ragas.llms import llm_factory
-    from ragas.metrics.collections import (AnswerRelevancy, ContextPrecisionWithoutReference, ContextRecall,
-                                           Faithfulness)
+    from ragas.metrics.collections import AnswerRelevancy, ContextPrecisionWithoutReference, ContextRecall, Faithfulness
 
     client = AsyncOpenAI(api_key=api_key, base_url=base_url, max_retries=3)
     llm = llm_factory(model, client=client, mode=instructor.Mode.JSON, temperature=0, max_tokens=4096)

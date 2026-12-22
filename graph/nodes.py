@@ -12,12 +12,12 @@ from app.config import PipelineConfig, Settings
 from enhancement.citation_normaliser import ACT_NAMES, INDEXED_ACTS, Ref, normalise_citations
 from enhancement.hinglish import detect_language, to_english
 from enhancement.hinglish_terms import expand as expand_terms
-from enhancement.ipc_bns_mapper import map_old_refs
+from enhancement.ipc_bns_mapper import map_new_refs, map_old_refs, wants_reverse
 from enhancement.rewriters import corrective_rewrite, hyde, multi_query, rewrite_query
 from enhancement.router import route_query
 from enhancement.section_mapper import SectionMapper
-from guardrails.input_guard import check_input
 from guardrails.context_guard import sanitise_output
+from guardrails.input_guard import check_input
 from guardrails.output_guard import DISCLAIMER, apply_output_guard
 from legal.claims import validate_answer
 from legal.subsections import parse_subsections
@@ -123,6 +123,12 @@ def build_nodes(deps: GraphDeps) -> dict:
             english, applied = expand_terms(english)          # deterministic, query side only
             if applied:
                 flags.append("hinglish_terms_expanded")
+            # the input guard only knows English phrases: run it again on the translation so a Hindi/Hinglish
+            # injection or crime request is refused too
+            again = check_input(english, max_chars=10_000)
+            if not again.allowed and again.reason in ("injection", "unsafe"):
+                return {"blocked": True, "refusal_reason": again.reason, "route": "refused", "route_reason": again.reason,
+                        "language": language, "english_question": english, "flags": flags + again.flags}
         return {"language": language, "english_question": english, "flags": flags}
 
     # 3 ------------------------------------------------------------------------------
@@ -137,6 +143,10 @@ def build_nodes(deps: GraphDeps) -> dict:
             if cfg.use_ipc_mapper:
                 mapped = map_old_refs(deps.mapper, result.refs, deps.crosswalk if cfg.use_crosswalk else None)
                 mapped_refs, notes = [asdict(r) for r in mapped.new_refs], mapped.notes
+                if wants_reverse(english) and cfg.use_crosswalk:
+                    reverse = map_new_refs(deps.crosswalk, result.refs)       # BNS 318 -> IPC 420
+                    notes = notes + reverse.notes
+                    mapped.unverified = mapped.unverified or reverse.unverified
                 if mapped.unverified:
                     flags.append("mapping_unverified")
         return {"normalised_question": normalised, "refs": refs, "mapped_refs": mapped_refs,

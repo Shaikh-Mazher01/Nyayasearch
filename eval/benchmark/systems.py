@@ -11,6 +11,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -223,22 +224,57 @@ class OpenAICompat(System):
                             cost_usd=cost, meta={"usage": u, "model_returned": data.get("model")})
 
 
-class NyayaAPI(System):
-    """The full running NyayaSearch /ask endpoint (Groq + vector store). Optional integration run."""
+class ServiceUnavailable(RuntimeError):
+    """The system could not answer for infrastructure reasons (rate limit, outage, timeout). Such an item says nothing
+    about answer quality, so the runner reports it separately instead of scoring it as a wrong answer."""
 
-    def __init__(self, base_url: str = "http://localhost:8000"):
+
+class NyayaAPI(System):
+    """The full running NyayaSearch /ask endpoint (Groq + vector store). Optional integration run.
+
+    Retries with exponential backoff on HTTP 429/5xx and on the API's own `llm_error` / `deadline_exceeded` flags, then
+    raises ServiceUnavailable. `use_cache: false` only takes effect when the server runs with ALLOW_CONFIG_OVERRIDES=true."""
+
+    RETRY_FLAGS = {"llm_error", "deadline_exceeded"}
+
+    def __init__(self, base_url: str = "http://localhost:8000", api_key: str = "", retries: int = 4,
+                 backoff_s: float = 2.0, pause_s: float = 0.0):
         self.base_url = base_url.rstrip("/")
-        self.name, self.version = "nyayasearch-full-pipeline", "2.0.0"
+        self.api_key, self.retries, self.backoff_s, self.pause_s = api_key, retries, backoff_s, pause_s
+        self.name, self.version = "nyayasearch-full-pipeline", "2.1.0"
+
+    def _call(self, question: str) -> dict:
+        headers = {"Content-Type": "application/json", **({"X-API-Key": self.api_key} if self.api_key else {})}
+        req = urllib.request.Request(f"{self.base_url}/ask", json.dumps({"question": question, "use_cache": False}).encode(),
+                                     headers)
+        with urllib.request.urlopen(req, timeout=120) as r:           # noqa: S310
+            return json.loads(r.read())
 
     def answer(self, question: str) -> SystemOutput:
-        req = urllib.request.Request(f"{self.base_url}/ask", json.dumps({"question": question, "use_cache": False}).encode(),
-                                     {"Content-Type": "application/json"})
-        t0 = time.perf_counter()
-        with urllib.request.urlopen(req, timeout=120) as r:           # noqa: S310
-            d = json.loads(r.read())
-        cites = [f"{c['short']}-{c['section_no']}" for c in d.get("citations", []) if c.get("short")]
-        return SystemOutput(d["answer"], cites, abstained="abstained_unsupported" in d.get("flags", []),
-                            latency_ms=round((time.perf_counter() - t0) * 1000, 1), meta={"flags": d.get("flags")})
+        t0, last = time.perf_counter(), "unknown"
+        for attempt in range(self.retries + 1):
+            if attempt:
+                time.sleep(self.backoff_s * 2 ** (attempt - 1))
+            try:
+                d = self._call(question)
+            except urllib.error.HTTPError as exc:
+                last = f"HTTP {exc.code}"
+                if exc.code in (429, 500, 502, 503, 504):
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+                last = f"{type(exc).__name__}: {exc}"
+                continue
+            flags = set(d.get("flags", []))
+            if flags & self.RETRY_FLAGS:
+                last = ",".join(sorted(flags & self.RETRY_FLAGS))
+                continue
+            cites = [f"{c['short']}-{c['section_no']}" for c in d.get("citations", []) if c.get("short")]
+            if self.pause_s:
+                time.sleep(self.pause_s)                               # stay under the provider's rate limit
+            return SystemOutput(d["answer"], cites, abstained="abstained_unsupported" in flags,
+                                latency_ms=round((time.perf_counter() - t0) * 1000, 1), meta={"flags": sorted(flags)})
+        raise ServiceUnavailable(f"gave up after {self.retries + 1} attempts ({last})")
 
 
 class Replay(System):

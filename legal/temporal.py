@@ -21,7 +21,7 @@ def applicable_regime(event_date: date, store=None) -> dict:
         "savings_text": {},
     }
     if store is not None:
-        for short, (pid, _) in REPEAL_PROVISIONS.items():
+        for pid, _ in REPEAL_PROVISIONS.values():
             p = store.get(pid)
             if p:
                 out["savings_text"][pid] = p.text_retrieval

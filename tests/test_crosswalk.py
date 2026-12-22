@@ -1,6 +1,5 @@
 import json
 
-
 from legal.crosswalk import Crosswalk, content_hash
 from legal.models import MAPPING_STATUSES
 from legal.review import ReviewLog

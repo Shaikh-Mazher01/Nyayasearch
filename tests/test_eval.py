@@ -1,12 +1,12 @@
 from types import SimpleNamespace
 
+from app.config import PipelineConfig
 from eval.build_golden import build
 from eval.evaluators import citation_accuracy, has_disclaimer, retrieval_hit, zero_citation
 from eval.metrics import hit_rate_at_k, mrr, ndcg_at_k, recall_at_k
 from eval.monitor import summarise_runs
 from eval.run_ablation import load_golden, summarise, to_markdown
 from eval.variants import ALL, CORE, llm_helper_calls
-from app.config import PipelineConfig
 
 
 def test_metrics():

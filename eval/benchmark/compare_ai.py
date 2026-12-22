@@ -56,9 +56,14 @@ def unblind(scores: Path, key: Path) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    e = sub.add_parser("export-questions"); e.add_argument("--out", default="eval/benchmark/comparison")
-    b = sub.add_parser("blind-packet"); b.add_argument("files", nargs="+"); b.add_argument("--out", default="eval/benchmark/comparison")
-    u = sub.add_parser("unblind"); u.add_argument("scores"); u.add_argument("key")
+    e = sub.add_parser("export-questions")
+    e.add_argument("--out", default="eval/benchmark/comparison")
+    b = sub.add_parser("blind-packet")
+    b.add_argument("files", nargs="+")
+    b.add_argument("--out", default="eval/benchmark/comparison")
+    u = sub.add_parser("unblind")
+    u.add_argument("scores")
+    u.add_argument("key")
     a = ap.parse_args()
     if a.cmd == "export-questions":
         export_questions(Path(a.out))

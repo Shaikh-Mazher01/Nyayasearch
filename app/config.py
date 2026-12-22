@@ -53,12 +53,12 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     app_env: str = "dev"
-    app_version: str = "2.0.0"
+    app_version: str = "2.1.0"
 
     # LLM (Groq). Model names change over time: check console.groq.com/docs/models
     groq_api_key: str = ""
     groq_model_fast: str = "openai/gpt-oss-20b"       # router, rewrite, HyDE, translation
-    groq_model_answer: str = "qwen/qwen3.8-27b"  # final answer
+    groq_model_answer: str = "qwen/qwen3.8-27b"       # final answer (Preview on Groq: switch to openai/gpt-oss-120b for production)
 
     # Vector DB (Pinecone, serverless)
     pinecone_api_key: str = ""
@@ -96,11 +96,14 @@ class Settings(BaseSettings):
     max_question_chars: int = 1000
     cors_origins: str = "http://localhost:8501"          # comma separated
     trusted_proxy_header: str = ""                      # e.g. "x-forwarded-for" ONLY behind your own reverse proxy
-    api_keys: str = ""                                   # optional, comma separated: protects /v1 research routes
+    trusted_proxy_hops: int = 1                         # proxies you control: the client is the Nth address from the RIGHT
+    api_keys: str = ""                                   # optional, comma separated: protects /ask, /ask/stream and the /v1 research routes
     request_deadline_s: float = 45.0                    # overall budget for one /ask
     llm_timeout_s: float = 20.0
     llm_max_retries: int = 1
-    allow_config_overrides: bool = False                 # let a request change PipelineConfig (eval only)
+    allow_config_overrides: bool = False                 # let a request change PipelineConfig / bypass the cache (eval only)
+    max_upload_mb: int = 120                             # /ingest PDF size limit
+    stream_draft_tokens: bool = False                    # True = /ask/stream also sends UNCHECKED draft tokens (flagged draft)
 
     legal_aid_text: str = (
         "For advice on your own case, please speak to a lawyer or to your District Legal "

@@ -15,6 +15,7 @@ from ingestion.models import Section
 class DocStore:
     def __init__(self, sections: list[Section] | None = None):
         self._by_id: dict[str, Section] = {}
+        self._fingerprint: tuple[int, int] | None = None
         for s in sections or []:
             self._by_id[s.id] = s
 
@@ -40,11 +41,19 @@ class DocStore:
     def add_many(self, sections: list[Section]) -> None:
         for s in sections:
             self._by_id[s.id] = s
+        self._fingerprint = None
+
+    def fingerprint(self) -> tuple[int, int]:
+        """(number of sections, total characters): cheap corpus version for cache scopes, recomputed only after a change."""
+        if self._fingerprint is None:
+            self._fingerprint = (len(self._by_id), sum(len(s.text) for s in self._by_id.values()))
+        return self._fingerprint
 
     def remove_act(self, short: str) -> int:
         gone = [i for i, x in self._by_id.items() if x.short == short.upper()]
         for i in gone:
             del self._by_id[i]
+        self._fingerprint = None
         return len(gone)
 
     def all(self) -> list[Section]:

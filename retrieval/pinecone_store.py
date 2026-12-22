@@ -85,6 +85,16 @@ class PineconeStore:
             log.info("upserted %d / %d vectors", min(i + batch_size, len(rows)), len(rows))
         return len(rows)
 
+    def delete_act(self, short: str) -> int:
+        """Removes every vector of one Act (ids look like "BNS-318#0"). Used before a replace-ingest, because serverless
+        indexes cannot delete by metadata filter."""
+        ns, prefix, ids = self.settings.pinecone_namespace, f"{short.upper()}-", []
+        for page in self.index.list(prefix=prefix, namespace=ns):
+            ids.extend(page)
+        for i in range(0, len(ids), 1000):
+            self.index.delete(ids=ids[i:i + 1000], namespace=ns)
+        return len(ids)
+
     # ---- reading ----------------------------------------------------------------
     def search(self, text: str, k: int, filters: SearchFilters, is_hypothetical: bool = False) -> list[Hit]:
         vector = self.embedder.embed_query(text, is_hypothetical=is_hypothetical)

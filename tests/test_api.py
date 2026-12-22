@@ -58,7 +58,7 @@ def test_ask_stream_sse(services):
         text = "".join(r.iter_text())
     events = [json.loads(l[6:]) for l in text.splitlines() if l.startswith("data: ")]
     assert events[0]["type"] == "meta" and events[-1]["type"] == "final"
-    assert any(e["type"] == "token" for e in events)
+    assert events[-1]["type"] == "final" and not any(e["type"] == "token" for e in events)
 
 
 def test_feedback_is_stored(services, tmp_path):

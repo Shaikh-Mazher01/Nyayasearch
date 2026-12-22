@@ -95,12 +95,14 @@ def test_review_queue_lists_unverified_first(legal_client):
 
 def test_v1_returns_503_when_legal_data_missing(services):
     from fastapi.testclient import TestClient
+
     from app.main import create_app
     assert TestClient(create_app(services)).get("/v1/provisions/BNS/318").status_code == 503
 
 
 def test_readiness_and_liveness(legal_client, services):
     from fastapi.testclient import TestClient
+
     from app.main import create_app
     assert legal_client.get("/health/live").json() == {"status": "alive"}
     assert legal_client.get("/health/ready").status_code == 200

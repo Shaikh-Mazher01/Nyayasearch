@@ -42,7 +42,7 @@ def write_jsonl(sections: list[Section], path: Path) -> None:
 
 
 def main() -> None:
-    from app.config import get_settings   # imported here so parsing works without API keys
+    from app.config import get_settings  # imported here so parsing works without API keys
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     ap = argparse.ArgumentParser()

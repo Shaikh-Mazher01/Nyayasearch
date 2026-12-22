@@ -1,11 +1,10 @@
 """Headless UI tests: every page runs against the real /v1 API (in-process) with no network."""
+from pathlib import Path  # noqa: E402
+
 import pytest
-
-
 from streamlit.testing.v1 import AppTest
 
 import ui.lib as lib  # noqa: E402
-from pathlib import Path  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

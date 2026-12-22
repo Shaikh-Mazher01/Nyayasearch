@@ -1,4 +1,4 @@
-.PHONY: install parse ingest index-local run test lint ci golden ablation ablation-all ablation-vectorless ragas eval experiments monitor ui docker clean-cache
+.PHONY: cov review-pack check-reviews install parse ingest index-local run test lint ci golden ablation ablation-all ablation-vectorless ragas eval experiments monitor ui docker clean-cache
 
 install:      ## install everything (needs a venv)
 	pip install -r requirements-dev.txt
@@ -21,7 +21,16 @@ test:
 lint:
 	ruff check .
 
-ci: lint test ## what GitHub Actions runs
+cov:          ## tests with a coverage report
+	python -m pytest -q --cov=. --cov-report=term-missing:skip-covered
+
+review-pack:  ## CSV for a legal reviewer: crosswalk entries that are not human-verified yet
+	python -m scripts.review_pack
+
+check-reviews: ## validate data/review/crosswalk_reviews.jsonl
+	python -m scripts.check_reviews
+
+ci: lint test check-reviews ## the same checks as .github/workflows/ci.yml (that file uses requirements-ci.txt)
 
 golden:       ## rebuild eval/golden_questions.jsonl
 	python -m eval.build_golden
@@ -56,7 +65,10 @@ clean-cache:  ## forget every cached LLM reply, re-rank score, response and loca
 	rm -rf data/cache
 
 bench:        ## deterministic benchmark + generated report (offline)
-	python -m eval.benchmark.validate && python -m eval.benchmark.run --system deterministic && python -m eval.benchmark.report eval/benchmark/results/*.json > eval/benchmark/results/REPORT.md
+	python -m eval.benchmark.validate && python -m eval.benchmark.run --system deterministic && python -m eval.benchmark.report eval/benchmark/results/*.json --out eval/benchmark/results/REPORT.md
+
+bench-api:    ## full pipeline against a running API (server needs ALLOW_CONFIG_OVERRIDES=true; set NYAYA_API_KEY if API_KEYS is on)
+	python -m eval.benchmark.run --system nyaya-api --base-url http://localhost:8000 --pause 2
 
 bench-local:  ## cold/warm timings of local components
 	python -m scripts.bench_local

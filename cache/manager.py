@@ -47,7 +47,8 @@ class CacheManager:
 
     # ---- scope -------------------------------------------------------------------
     def scope(self, cfg, filters, settings: Settings, docstore, legal_digest: str = "") -> str:
-        corpus = (len(docstore), sum(len(s.text) for s in docstore.all()))
+        corpus = docstore.fingerprint() if hasattr(docstore, "fingerprint") else \
+            (len(docstore), sum(len(s.text) for s in docstore.all()))
         return KVCache.key("scope", SCHEMA, cfg.model_dump(), filters or {}, settings.groq_model_fast,
                            settings.groq_model_answer, corpus, legal_digest)
 

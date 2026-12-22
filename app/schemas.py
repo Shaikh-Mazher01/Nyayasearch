@@ -20,6 +20,8 @@ class AskRequest(BaseModel):
                                    description="Groups requests of one user session in LangSmith")
     filters: AskFilters | None = Field(default=None, examples=[{"acts": ["BNS", "ITA"]}])
     debug: bool = Field(default=False, description="Return rewritten queries, retrieved ids and timings")
+    use_cache: bool = Field(default=True, description="False skips the response caches. Honoured only when "
+                                                       "ALLOW_CONFIG_OVERRIDES=true (benchmarks), so callers cannot raise your LLM bill")
     config_overrides: dict | None = Field(
         default=None, description="Change PipelineConfig flags for one request. Ignored unless ALLOW_CONFIG_OVERRIDES=true")
 

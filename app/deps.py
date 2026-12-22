@@ -7,9 +7,9 @@ from app.config import PipelineConfig, Settings
 from cache.manager import CacheManager, build_cache
 from enhancement.section_mapper import SectionMapper
 from graph.nodes import GraphDeps
+from graph.pipeline import NyayaPipeline
 from legal.crosswalk import Crosswalk
 from legal.statutes import StatuteStore
-from graph.pipeline import NyayaPipeline
 from llm.groq import build_llms
 from observability.feedback import FeedbackService
 from observability.metrics import Metrics

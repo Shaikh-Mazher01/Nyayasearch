@@ -43,18 +43,24 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
     """Sliding window per client. Memory is bounded (LRU of `max_clients` windows). With `trust_proxy_header`
-    set (e.g. "x-forwarded-for") the FIRST address of that header is the client: enable it only behind a proxy you
-    control, otherwise clients can spoof it."""
+    set (e.g. "x-forwarded-for") the client is the `trusted_proxy_hops`-th address from the RIGHT of that header (the one
+    your own proxy appended). Enable it only behind a proxy you control; the left-most entries can be forged."""
 
-    def __init__(self, app, per_minute: int = 30, max_clients: int = 10_000, trust_proxy_header: str = ""):
+    def __init__(self, app, per_minute: int = 30, max_clients: int = 10_000, trust_proxy_header: str = "",
+                 trusted_proxy_hops: int = 1):
         super().__init__(app)
         self.per_minute, self.max_clients = per_minute, max_clients
         self.header = trust_proxy_header.lower().strip()
+        self.hops = max(1, trusted_proxy_hops)
         self.hits: "OrderedDict[str, deque]" = OrderedDict()
 
     def client_id(self, request: Request) -> str:
         if self.header and request.headers.get(self.header):
-            return request.headers[self.header].split(",")[0].strip()[:64]
+            # Each proxy APPENDS the address it saw, so only the entries added by OUR proxies can be trusted. The client
+            # is the Nth address from the right; anything the caller put further left is attacker-controlled.
+            parts = [p.strip() for p in request.headers[self.header].split(",") if p.strip()]
+            if len(parts) >= self.hops:
+                return parts[-self.hops][:64]
         return request.client.host if request.client else "unknown"
 
     async def dispatch(self, request: Request, call_next):

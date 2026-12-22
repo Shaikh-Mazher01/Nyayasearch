@@ -6,8 +6,8 @@ wrapper with the (run, example) signature that LangSmith experiments expect.
 """
 import re
 
-from guardrails.output_guard import DISCLAIMER
 from eval.metrics import hit_rate_at_k, mrr
+from guardrails.output_guard import DISCLAIMER
 
 
 def citation_accuracy(outputs: dict) -> float:

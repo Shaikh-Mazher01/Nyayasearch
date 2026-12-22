@@ -80,8 +80,29 @@ async def test_ablation_flags_change_behaviour(pipeline):
 async def test_streaming_events(pipeline):
     events = [e async for e in pipeline.ask_stream("What is Section 318 of BNS?")]
     kinds = [e["type"] for e in events]
-    assert kinds[0] == "meta" and kinds[-1] == "final" and "step" in kinds and "token" in kinds
+    assert kinds[0] == "meta" and kinds[-1] == "final" and "step" in kinds
+    assert "token" not in kinds                      # unchecked draft text is not sent by default
     assert events[-1]["citations"][0]["id"] == "BNS-318"
+
+
+async def test_draft_tokens_are_opt_in_and_marked(pipeline):
+    pipeline.deps.settings.stream_draft_tokens = True
+    events = [e async for e in pipeline.ask_stream("What is Section 318 of BNS?")]
+    tokens = [e for e in events if e["type"] == "token"]
+    assert tokens and all(t["draft"] is True for t in tokens) and events[-1]["type"] == "final"
+
+
+async def test_stream_deadline_returns_a_final_event():
+    import asyncio
+
+    class Slow:
+        async def ainvoke(self, prompt, config=None):
+            await asyncio.sleep(5)
+
+    pipe = build_pipeline(dense=FakeDense(), reranker=FakeReranker(), answer_llm=Slow())
+    pipe.deps.settings.request_deadline_s = 0.3
+    events = [e async for e in pipe.ask_stream("What is Section 318 of BNS?")]
+    assert events[-1]["type"] == "final" and "deadline_exceeded" in events[-1]["flags"]
 
 
 async def test_metrics_zero_citation_rate():

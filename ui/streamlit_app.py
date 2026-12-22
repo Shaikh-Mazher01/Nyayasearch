@@ -6,6 +6,7 @@ import httpx
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
+HEADERS = {"X-API-Key": os.environ["API_KEY"]} if os.getenv("API_KEY") else {}      # needed when the API sets API_KEYS
 st.set_page_config(page_title="NyayaSearch", page_icon="⚖️", layout="wide")
 st.title("⚖️ NyayaSearch")
 st.caption("Indian law in plain English or Hinglish, with section citations. General information, not legal advice.")
@@ -34,7 +35,7 @@ def render_assistant(msg: dict, index: int) -> None:
     cols = st.columns([1, 1, 8])
     for col, label, score in ((cols[0], "👍", 1), (cols[1], "👎", 0)):
         if col.button(label, key=f"fb{index}{score}"):
-            httpx.post(f"{API_URL}/feedback", json={"run_id": msg["run_id"], "score": score}, timeout=10)
+            httpx.post(f"{API_URL}/feedback", json={"run_id": msg["run_id"], "score": score}, headers=HEADERS, timeout=10)
             st.toast("Thanks for the feedback!")
 
 
@@ -54,21 +55,24 @@ if question := st.chat_input("Ask a legal question"):
         final = None
         if stream:
             placeholder, text = st.empty(), ""
-            with httpx.stream("POST", f"{API_URL}/ask/stream", json=body, timeout=120) as r:
+            placeholder.caption("Searching the Acts and checking the answer against the statute text...")
+            with httpx.stream("POST", f"{API_URL}/ask/stream", json=body, headers=HEADERS, timeout=120) as r:
                 for line in r.iter_lines():
                     if not line.startswith("data: "):
                         continue
                     event = json.loads(line[6:])
-                    if event["type"] == "token":
+                    if event["type"] == "step":
+                        placeholder.caption(f"Working: {event['node'].replace('_', ' ')} ...")
+                    elif event["type"] == "token":          # only when the API runs with STREAM_DRAFT_TOKENS=true
                         text += event["text"]
-                        placeholder.markdown(text + "▌")
+                        placeholder.markdown("*Draft, not yet checked against the statute:*\n\n" + text + "▌")
                     elif event["type"] == "final":
                         final = event
                     elif event["type"] == "error":
                         st.error(event["message"])
             placeholder.empty()
         else:
-            final = httpx.post(f"{API_URL}/ask", json=body, timeout=120).json()
+            final = httpx.post(f"{API_URL}/ask", json=body, headers=HEADERS, timeout=120).json()
         if final:
             msg = {"role": "assistant", **final}
             st.session_state.messages.append(msg)

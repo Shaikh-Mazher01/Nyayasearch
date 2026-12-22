@@ -1,7 +1,7 @@
 """Query router. Decides which path the question takes through the graph:
 
   lookup       "What is Section 318 of BNS?"            -> fetch that section directly (fast path)
-  mapping      "What is IPC 420 now?"                   -> old-law -> new-law table
+  mapping      "What is IPC 420 now?"                   -> old-law -> new-law table (and the reverse: "BNS 318 replaced which IPC section?")
   situational  "my landlord is not returning my deposit" -> full pipeline (rewrite, HyDE, hybrid search ...)
   refused      out of scope, or "will I win my case?"   -> safe refusal
 
@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 
 from enhancement.citation_normaliser import INDEXED_ACTS, OLD_ACTS, Ref
+from enhancement.ipc_bns_mapper import wants_reverse
 from llm import prompts
 from observability.tracing import traced
 
@@ -33,7 +34,7 @@ MAPPING_HINTS = re.compile(
     r"\b(equivalent|corresponding|replace[sd]?|new section|old section|now called|called now|renumbered|"
     r"naya section|purana section|ab kaunsa|kaunsi dhara|bns mein|bnss mein|in bns|in bnss|under bns)\b", re.I)
 NEEDS_LAWYER = re.compile(
-    r"\b(will i (win|lose|go to jail|get bail|be convicted)|should i (sue|plead|settle|file a case)|"
+    r"\b(will i (win|lose|go to jail|get bail|be convicted)|should i (sue|plead|settle)|"
     r"can you (represent|be my lawyer)|am i guilty|my chances of|kya main jeet|jail jaunga)\b", re.I)
 
 
@@ -54,6 +55,8 @@ def rule_route(question: str, refs: list[Ref]) -> RouteDecision | None:
 
     if old and (MAPPING_HINTS.search(question) or len(words) <= 8):
         return RouteDecision("mapping", "mapping_ref")
+    if new and wants_reverse(question) and short:
+        return RouteDecision("mapping", "reverse_mapping_ref")        # BNS 318 -> which IPC section did it replace?
     if new and short and not SITUATIONAL_HINTS.search(question):
         return RouteDecision("lookup", "lookup_ref")
     if refs or LEGAL_WORDS & set(words):

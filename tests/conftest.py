@@ -163,6 +163,7 @@ ROOT_REVIEWS_EMPTY = "/nonexistent/reviews.jsonl"
 @pytest.fixture
 def legal_client(tmp_path, statutes, crosswalk):
     from fastapi.testclient import TestClient
+
     from app.main import create_app
     pipe = build_pipeline(metrics=Metrics())
     d = pipe.deps

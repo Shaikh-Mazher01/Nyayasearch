@@ -67,6 +67,10 @@ class LocalVectorStore:
         self._ensure()
         return sum(len(split_for_embedding(s)) for s in sections)
 
+    def delete_act(self, short: str) -> int:
+        self._matrix = None                         # nothing stored remotely: the next search rebuilds from the docstore
+        return 0
+
     def vector_count(self) -> int:
         self._ensure()
         return len(self._ids or [])

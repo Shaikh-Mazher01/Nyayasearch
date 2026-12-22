@@ -88,7 +88,7 @@ def to_markdown(results: dict[str, dict]) -> str:
     ]
     for name, summary in results.items():
         sit = summary.get("situational")
-        g = lambda t, m: f"{summary[t][m]:.2f}" if t in summary else "-"
+        g = lambda t, m, summary=summary: f"{summary[t][m]:.2f}" if t in summary else "-"
         if sit:
             lo, hi = sit.get(f"hit@{K}_ci95", [0, 0])
             hit = f"{sit[f'hit@{K}']:.2f} [{lo:.2f}-{hi:.2f}]"

@@ -9,8 +9,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import get_settings
 from app.deps import Services, build_services
-from app.middleware import (BodySizeLimitMiddleware, RateLimitMiddleware, RequestContextMiddleware,
-                            SecurityHeadersMiddleware)
+from app.middleware import (
+    BodySizeLimitMiddleware,
+    RateLimitMiddleware,
+    RequestContextMiddleware,
+    SecurityHeadersMiddleware,
+)
 from app.routes import ask, feedback, health, ingest, sections, v1
 from observability.logging import request_id_var, setup_logging
 
@@ -39,9 +43,9 @@ def create_app(services: Services | None = None) -> FastAPI:
         app.state.services = services
 
     # Middleware: the LAST one added is the OUTERMOST (runs first).
-    app.add_middleware(BodySizeLimitMiddleware)
+    app.add_middleware(BodySizeLimitMiddleware, upload_max_bytes=settings.max_upload_mb * 1_000_000)
     app.add_middleware(RateLimitMiddleware, per_minute=settings.rate_limit_per_minute,
-                       trust_proxy_header=settings.trusted_proxy_header)
+                       trust_proxy_header=settings.trusted_proxy_header, trusted_proxy_hops=settings.trusted_proxy_hops)
     app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in settings.cors_origins.split(",")],

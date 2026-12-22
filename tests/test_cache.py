@@ -3,7 +3,7 @@ import pytest
 from langchain_core.messages import AIMessage
 from langchain_core.prompts import ChatPromptTemplate
 
-from cache import CacheManager, CachedLLM, KVCache, SemanticCache
+from cache import CachedLLM, CacheManager, KVCache, SemanticCache
 from tests.conftest import FailingLLM, FakeDense, FakeReranker, HashEmbedder, PromptAwareLLM, build_pipeline
 
 SITUATIONAL = "someone cheated me online by pretending to be my bank"

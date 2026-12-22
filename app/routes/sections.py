@@ -1,7 +1,7 @@
 """Direct lookups. No LLM, no vector search - just the local section store."""
-from fastapi import APIRouter, HTTPException, Request
-
 from dataclasses import asdict
+
+from fastapi import APIRouter, HTTPException, Request
 
 from app.schemas import MappingResponse, SectionBrief, SubsectionMapping
 from ingestion.models import Section

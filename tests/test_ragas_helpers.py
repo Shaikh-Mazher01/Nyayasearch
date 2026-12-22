@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from eval.run_ragas import (DailyLimitReached, expected_metrics, is_daily_limit, missing_metrics, score_missing)
+from eval.run_ragas import DailyLimitReached, expected_metrics, is_daily_limit, missing_metrics, score_missing
 
 TPD = ("Error code: 429 - Rate limit reached for model `m` in organization `o` service tier `on_demand` "
        "on tokens per day (TPD): Limit 200000, Used 198971, Requested 4000")

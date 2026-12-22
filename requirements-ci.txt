@@ -1,0 +1,22 @@
+# Everything the test-suite needs WITHOUT the large ML downloads (torch, sentence-transformers, ragas).
+# The tests use fake LLMs, a fake vector store and a fake re-ranker, so CI stays fast.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+python-multipart>=0.0.9
+httpx>=0.27
+langgraph>=1.0
+langchain-core>=1.0
+langchain-groq>=1.0
+langsmith>=0.4
+numpy>=1.26
+pinecone>=5.0
+streamlit>=1.40
+rank-bm25>=0.2.2
+pdfplumber>=0.11
+pytest>=8
+pytest-asyncio>=0.23
+pytest-cov>=5
+ruff>=0.6

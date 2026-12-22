@@ -25,7 +25,9 @@ def build_graph(deps: GraphDeps):
     g.add_conditional_edges(
         "guard_input", lambda s: "refuse" if s.get("blocked") else "understand_language",
         {"refuse": "refuse", "understand_language": "understand_language"})
-    g.add_edge("understand_language", "normalise")
+    g.add_conditional_edges(
+        "understand_language", lambda s: "refuse" if s.get("blocked") else "normalise",
+        {"refuse": "refuse", "normalise": "normalise"})
     g.add_edge("normalise", "router")
     g.add_conditional_edges("router", lambda s: ROUTE_TO_NODE[s["route"]], {v: v for v in ROUTE_TO_NODE.values()})
 

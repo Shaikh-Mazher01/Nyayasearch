@@ -1,8 +1,10 @@
 """POST /ingest (admin only): upload a new Act PDF -> parse sections -> add to BM25 and Pinecone."""
 import asyncio
 import io
+import logging
 import re
 import shutil
+import threading
 import time
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
@@ -16,6 +18,8 @@ from ingestion.section_parser import find_missing, parse_act
 from ingestion.text_clean import clean_sections
 
 router = APIRouter(tags=["admin"], dependencies=[Depends(require_admin)])
+log = logging.getLogger("ingest")
+_INGEST_LOCK = threading.Lock()          # one ingest at a time: parse, docstore write and vector upsert must not interleave
 
 
 MAX_PAGES = 1500
@@ -37,6 +41,15 @@ def _validate_pdf(content: bytes) -> None:
 
 
 def _ingest_sync(services, content: bytes, spec: ActSpec, replace: bool = False) -> IngestResponse:
+    if not _INGEST_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "Another ingest is already running. Try again when it has finished.")
+    try:
+        return _ingest_locked(services, content, spec, replace)
+    finally:
+        _INGEST_LOCK.release()
+
+
+def _ingest_locked(services, content: bytes, spec: ActSpec, replace: bool = False) -> IngestResponse:
     settings = services.settings
     _validate_pdf(content)
     existing = [s for s in services.docstore.all() if s.short == spec.short]
@@ -72,8 +85,19 @@ def _ingest_sync(services, content: bytes, spec: ActSpec, replace: bool = False)
     vectors = 0
     dense = services.retriever.dense
     if dense is not None:
-        dense.ensure_index()
-        vectors = dense.upsert_sections(sections)
+        try:
+            dense.ensure_index()
+            if replace and hasattr(dense, "delete_act"):
+                dense.delete_act(spec.short)            # old vectors would otherwise keep matching the OLD text
+            vectors = dense.upsert_sections(sections)
+        except Exception as exc:                        # keep text and vectors in step: undo the text change
+            log.error("vector indexing failed, rolling back %s: %s", spec.short, exc)
+            services.docstore.remove_act(spec.short)
+            services.docstore.add_many(existing)
+            services.docstore.save(settings.sections_path)
+            services.rebuild_bm25()
+            raise HTTPException(502, "Vector indexing failed; the previous index was restored. Check the vector store "
+                                     "and try again.") from exc
     return IngestResponse(short=spec.short, sections=len(sections), missing_sections=missing, vectors_indexed=vectors,
                           quarantined=quarantined, backup=backup)
 

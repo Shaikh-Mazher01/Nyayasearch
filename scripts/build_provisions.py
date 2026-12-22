@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from legal.models import Provision, SourceRef
-from legal.ocr import build_vocab, repair_text, _lower_counts
+from legal.ocr import _lower_counts, build_vocab, repair_text
 from legal.statutes import PROVISIONS_PATH, ROOT, parse_as_on, sha256
 from legal.subsections import parse_subsections
 

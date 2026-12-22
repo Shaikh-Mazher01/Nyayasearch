@@ -1,5 +1,6 @@
 """Adds the NEW-law reference when the user types an OLD-law reference.
 "Section 420 IPC" -> also search "Section 318 Bharatiya Nyaya Sanhita"."""
+import re
 from dataclasses import dataclass, field
 
 from enhancement.citation_normaliser import ACT_NAMES, OLD_ACTS, Ref
@@ -49,4 +50,44 @@ def map_old_refs(mapper: SectionMapper, refs: list[Ref], crosswalk=None) -> Mapp
             result.notes.append(f"{ref.act} {ref.section} ({ACT_NAMES[ref.act]}) is now {sections}{extra}. "
                                 "The new subsection is not in our table; do not guess it.")
         result.unverified |= not m.verified
+    return result
+
+
+# "which IPC section did BNS 318 replace?", "BNS 103 ka purana section", "previously called ..."
+REVERSE_HINTS = re.compile(
+    r"\b(previously|formerly|earlier|used to be|derived from|replaced (?:which|what)|what did .{0,40} replace|"
+    r"old (?:law|section|provision|equivalent|number)|which (?:ipc|crpc|cr\.p\.c|iea|evidence act|old)|"
+    r"(?:ipc|crpc|iea) (?:equivalent|counterpart|section)|counterpart|purana|pehle|pehle kya|ka old)\b", re.I)
+
+
+def wants_reverse(question: str) -> bool:
+    return bool(REVERSE_HINTS.search(question))
+
+
+@traced("bns_ipc_reverse_mapper")
+def map_new_refs(crosswalk, refs: list[Ref]) -> MappedRefs:
+    """New-law reference -> the old-law provision it replaced (crosswalk v2 only). Notes carry both numbers, so the claim
+    validator can confirm a sentence like "BNS 318 replaces IPC 420" against them."""
+    result = MappedRefs()
+    if crosswalk is None:
+        return result
+    for ref in refs:
+        if ref.act in OLD_ACTS:
+            continue
+        entries = crosswalk.to_old(ref.act, ref.section)
+        if not entries:
+            result.notes.append(f"{ref.act} {ref.section}: no old-law counterpart is recorded in our crosswalk; "
+                                "do not guess one.")
+            result.unverified = True
+            continue
+        for e in entries:
+            if e.status == "new_provision" or not e.old:
+                result.notes.append(f"{ref.act} {ref.section} is a new provision with no old-law equivalent. {e.reason}")
+            else:
+                result.notes.append(
+                    f"Crosswalk v2: {e.label} is {e.status.replace('_', ' ')}; verification: {e.verification_status}"
+                    + (" (machine check only, not a legal verification)" if e.verification_status == "machine_checked" else "")
+                    + f". {e.reason}")
+            if e.verification_status != "human_verified":
+                result.unverified = True
     return result

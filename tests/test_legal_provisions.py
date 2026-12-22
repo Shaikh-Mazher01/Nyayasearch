@@ -1,8 +1,7 @@
 import json
 from pathlib import Path
 
-
-from legal.ocr import build_vocab, repair_text, _lower_counts
+from legal.ocr import _lower_counts, build_vocab, repair_text
 from legal.statutes import parse_as_on
 from legal.subsections import parse_subsections
 
