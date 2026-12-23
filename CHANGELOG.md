@@ -39,7 +39,9 @@ A quality, safety and repository-hygiene release. The live benchmark has not bee
   stricter ruff rules, the missing docs, and `make review-pack` / `make check-reviews` for legal review.
 * Corrected `.env.example` (Groq retired the old default models) and the README (it was out of date).
 * Streaming deadline works on Python 3.10 (an early build used `asyncio.timeout`, which needs 3.11); CI now tests 3.10, 3.11 and 3.12.
-* Tests: 280 -> 334.
+* `scripts/demo_offline.py` (9-step offline demo), `scripts/version_probe.py` + `scripts/compare_versions.py` (same 18 checks on any
+  checkout, side-by-side table: `docs/VERSION_COMPARISON.md`).
+* Tests: 280 -> 348 (coverage 79% -> 81%).
 
 ## 2.0.0
 Initial public snapshot: hybrid retrieval, LangGraph pipeline, guardrails, crosswalk v2, benchmark.

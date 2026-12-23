@@ -3,7 +3,7 @@
 NO_ENHANCEMENT = dict(use_router=False, use_citation_normaliser=False, use_ipc_mapper=False, use_hinglish=False,
                       use_rewrite=False, use_hyde=False, use_multi_query=False, use_corrective_retry=False)
 
-# The five rows the handbook asks for
+# Core ablation variants
 CORE = {
     "1_dense_only": dict(NO_ENHANCEMENT, use_bm25=False, use_dense=True, use_rerank=False),
     "2_bm25_only": dict(NO_ENHANCEMENT, use_bm25=True, use_dense=False, use_rerank=False),
@@ -26,7 +26,7 @@ LEAVE_ONE_OUT = {
     "full_weighted_fusion_a07": dict(fusion="weighted", alpha=0.7),
 }
 
-# Rows that answer concrete design questions. Not part of the handbook's five - run with --all or --only <name>.
+# Additional design-question variants (excluded from the core five - run with --all or --only <name>).
 EXTRA = {
     # "vectorless": keeps everything except dense search (no embeddings, no Pinecone). Measures what dense is worth.
     "extra_vectorless_rerank_enhanced": dict(use_dense=False),

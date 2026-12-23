@@ -1,4 +1,4 @@
-"""The three LLM query-enhancement techniques from the handbook, one small function each.
+"""The three LLM query-enhancement techniques used in the pipeline, one small function each.
 
   rewrite_query  - lay words -> legal words           ("landlord not returning deposit" -> "refund of security deposit")
   hyde           - write a fake statute paragraph and search with THAT (lay text matches legal text better)

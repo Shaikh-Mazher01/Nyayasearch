@@ -1,5 +1,5 @@
 """Cold/warm timings of the LOCAL components only. LLM (Groq), dense retrieval and cross-encoder are NOT measured here
-(no network/keys in the build sandbox); the 22.87 s median in the v1.3 README is therefore neither confirmed nor refuted.
+(offline, without network access or API keys); the 22.87 s median from the v1.3 README is therefore not re-measured here.
 python -m scripts.bench_local [--out docs/PERFORMANCE_LOCAL.json]"""
 import argparse
 import json

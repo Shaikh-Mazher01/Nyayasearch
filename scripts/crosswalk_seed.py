@@ -1,6 +1,6 @@
 """Engineering-draft crosswalk seed. NOT legal authority.
 
-Every row was written by the engineering team from secondary knowledge of the old Acts. It is used only as a candidate:
+Every row was manually drafted from secondary knowledge of the old Acts. It is used only as a candidate:
 scripts/build_crosswalk.py checks the NEW-law side against the ingested BNS / BNSS / BSA text (section exists, subsection
 marker exists, heading similarity). Nothing here is `human_verified`; a qualified reviewer must confirm each row against
 the Gazette text (docs/DATA_VERIFICATION.md).

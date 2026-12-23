@@ -1,6 +1,6 @@
 """Tiny in-process metrics, shown at GET /metrics.
 LangSmith has the full per-request detail; this gives a quick health picture
-(and the zero-citation rate the handbook asks us to watch)."""
+(including the zero-citation rate)."""
 import threading
 from collections import Counter, deque
 
