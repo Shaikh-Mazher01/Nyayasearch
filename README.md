@@ -55,7 +55,8 @@ flowchart TD
     G1 -- blocked --> R[refuse]
     G1 --> L[understand_language<br/>detect Hinglish/Hindi, translate, re-run guard]
     L -- blocked --> R
-    L --> N["normalise<br/>'S. 420 IPC' to Section 420 IPC<br/>old-to-new and new-to-old notes"]    N --> RT{router}
+    L --> N["normalise<br/>'S. 420 IPC' to Section 420 IPC<br/>old-to-new and new-to-old notes"]    
+    N --> RT{router}
     RT -- lookup --> LK[exact section fetch]
     RT -- mapping --> MP[crosswalk sections]
     RT -- situational --> E[rewrite + HyDE + multi-query]
